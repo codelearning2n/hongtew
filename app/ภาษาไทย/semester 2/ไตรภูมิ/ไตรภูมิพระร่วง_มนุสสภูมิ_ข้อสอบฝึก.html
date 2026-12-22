@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ไตรภูมิพระร่วง ตอน มนุสสภูมิ — ข้อสอบฝึก</title>
+<style>
+/* ============================================================================
+   สร้างอัตโนมัติจาก exam-maker/build_exam.py — แก้ที่ไฟล์ topic .md แล้ว build ใหม่ (อย่าแก้ไฟล์นี้ตรง ๆ)
+   กติกาที่ต้องไม่พลาดซ้ำ (ดู Logs/2026-08-04.md):
+   ① ชื่อตัวแปรห้ามทับ token ของ _kit (--card --ink --line --ok --bg --muted --soft)
+   ② @media print ทับแค่ "ค่าตัวแปร" ห้ามเขียนสีสว่างตรง ๆ
+   ③ rem ทั้งหมด  ④ ลูก grid ใส่ min-width:0
+   ⑤ สีเน้นสว่างที่ใช้เป็นพื้น ใช้ background-image:linear-gradient(สี,สี)
+   ========================================================================== */
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-text-size-adjust:100%; }
+:root{
+  --pg:#f2f5f3; --cd:#ffffff; --cd2:#f7faf8;
+  --tx:#1f2a25; --strong:#0d1512; --mut:#5d6b64; --bd:#dbe4df;
+  --ac:#0d7a5f; --acbg:#e9f7f1; --acbd:#b6e0d0; --achd:#0a5c47;
+  --gd:#b8860b; --hl:#fdf0a8; --hlink:#5e4708;
+  --good:#15803d; --goodbg:#e9f9ef; --wrong:#b91c1c; --wrongbg:#fdeceb;
+  --sh:0 1px 3px rgba(15,35,28,.08);
+}
+:root[data-theme="dark"]{
+  --pg:#080d0b; --cd:#121a16; --cd2:#18221d;
+  --tx:#e4ede8; --strong:#f4faf7; --mut:#93a49b; --bd:#26332c;
+  --ac:#4bd6a8; --acbg:#08281e; --acbd:#175946; --achd:#7fe8c4;
+  --gd:#e8c25a; --hl:#453a06; --hlink:#fde68a;
+  --good:#86efac; --goodbg:#0d2a1a; --wrong:#fca5a5; --wrongbg:#2c1414;
+  --sh:0 1px 3px rgba(0,0,0,.55);
+}
+html{ background:var(--pg); }
+body{ font-family:'Leelawadee UI','Sarabun','Noto Sans Thai','Tahoma',sans-serif;
+  background:var(--pg); color:var(--tx); line-height:1.75; font-size:1rem; padding-bottom:4rem; }
+.wrap{ max-width:58rem; margin:0 auto; padding:0 .7rem; }
+
+.cover{ text-align:center; padding:1rem 0 .7rem; border-bottom:3px solid var(--ac); margin-bottom:.5rem; }
+.cover h1{ font-size:1.3rem; color:var(--strong); }
+.cover .sub{ color:var(--mut); font-size:.84rem; margin-top:.2rem; }
+.cover .tag{ display:inline-block; font-size:.74rem; background:var(--acbg); color:var(--achd);
+  border:1px solid var(--acbd); border-radius:1.2rem; padding:.12rem .75rem; margin-top:.4rem; }
+
+.tabs{ position:sticky; top:0; z-index:30; background:var(--pg); margin:0 -.7rem;
+  padding:.5rem .7rem; border-bottom:1px solid var(--bd);
+  display:flex; gap:.32rem; overflow-x:auto; scrollbar-width:none; }
+.tabs::-webkit-scrollbar{ display:none; }
+.tab{ flex:0 0 auto; font:inherit; font-size:.8rem; cursor:pointer; white-space:nowrap;
+  background:var(--cd); color:var(--tx); border:1px solid var(--bd);
+  border-radius:1.2rem; padding:.3rem .68rem; box-shadow:var(--sh); }
+/* ⚠️ ปุ่มที่ "มีตัวหนังสือ" ห้ามใช้พื้นสีสว่างในโหมดมืด
+   เหตุผล: ถ้าทำพื้นด้วย background-image (gradient) เพื่อเลี่ยงไม่ให้ elementFix กดสีพื้น
+   elementFix จะอ่านพื้นไม่เห็น -> เข้าใจว่าตัวหนังสือเข้มวางบนพื้นมืด -> ไป "ทำให้ตัวหนังสือสว่าง" ให้
+   ผลคือเขียวอ่อนบนเขียวสด คอนทราสต์ 1.26 มองไม่เห็นเลย (เจอจากการวัดจริง)
+   ทางออก: โหมดมืดใช้ "พื้นเข้ม + ตัวหนังสือสว่าง" ไปเลย elementFix จะไม่แตะทั้งสองรอบ
+   (ส่วนแถบตกแต่งที่ไม่มีตัวหนังสือ เช่น .bar2 i ยังใช้ gradient ได้ตามเดิม) */
+.tab[aria-selected="true"]{ background:var(--ac); border-color:var(--ac); color:#fff; font-weight:700; }
+:root[data-theme="dark"] .tab[aria-selected="true"]{ background:var(--acbg); color:var(--achd); }
+
+.tools{ display:flex; gap:.4rem; align-items:center; margin:.55rem 0 .2rem; }
+.tools input{ flex:1; min-width:0; font:inherit; font-size:.85rem; color:var(--tx);
+  background:var(--cd); border:1px solid var(--bd); border-radius:.5rem; padding:.4rem .6rem; }
+.tools input::placeholder{ color:var(--mut); }
+.cnt{ font-size:.75rem; color:var(--mut); white-space:nowrap; }
+
+section[hidden]{ display:none; }
+section > h2:first-child{ margin-top:.6rem; }
+h2{ font-size:1.15rem; color:var(--achd); margin:1.5rem 0 .5rem; padding-bottom:.3rem;
+  border-bottom:2px solid var(--acbd); }
+h3{ font-size:1.02rem; color:var(--strong); margin:1.15rem 0 .4rem; }
+h4{ font-size:.94rem; color:var(--ac); margin:.9rem 0 .3rem; }
+p{ margin:.45rem 0; }
+ul,ol{ margin:.45rem 0 .7rem 1.35rem; } li{ margin:.28rem 0; }
+b,strong{ color:var(--strong); }
+code{ background:var(--cd2); border:1px solid var(--bd); border-radius:.25rem; padding:0 .25rem; font-size:.92em; }
+.pg{ color:var(--mut); font-size:.8em; white-space:nowrap; }
+blockquote{ border-left:4px solid var(--gd); background:var(--cd2); border-radius:0 .5rem .5rem 0;
+  padding:.5rem .8rem; margin:.6rem 0; }
+blockquote p{ margin:.2rem 0; }
+
+.tw{ overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--bd);
+  border-radius:.5rem; background:var(--cd); box-shadow:var(--sh); margin:.6rem 0; }
+.tw::-webkit-scrollbar{ height:.45rem; }
+.tw::-webkit-scrollbar-thumb{ background:var(--bd); border-radius:.5rem; }
+table{ width:100%; border-collapse:separate; border-spacing:0; font-size:.85rem; }
+th,td{ border-bottom:1px solid var(--bd); border-right:1px solid var(--bd);
+  padding:.38rem .55rem; text-align:left; vertical-align:top; }
+th:last-child,td:last-child{ border-right:0; }
+tr:last-child td{ border-bottom:0; }
+th{ background:var(--acbg); color:var(--achd); }
+tr:nth-child(even) td{ background:var(--cd2); }
+@media (max-width:52rem){ table{ min-width:26rem; } }
+
+/* ---------------- ควิซ ---------------- */
+.modebar{ display:flex; gap:.35rem; flex-wrap:wrap; margin:.6rem 0; }
+.mode{ font:inherit; font-size:.82rem; cursor:pointer; background:var(--cd); color:var(--tx);
+  border:1px solid var(--bd); border-radius:.45rem; padding:.35rem .7rem; }
+.mode[aria-pressed="true"]{ background:var(--ac); border-color:var(--ac); color:#fff; font-weight:700; }
+:root[data-theme="dark"] .mode[aria-pressed="true"]{ background:var(--acbg); color:var(--achd); }
+select{ font:inherit; font-size:.82rem; color:var(--tx); background:var(--cd);
+  border:1px solid var(--bd); border-radius:.45rem; padding:.35rem .5rem; }
+.stats{ display:flex; gap:.4rem; flex-wrap:wrap; margin:.5rem 0; }
+.st{ flex:1 1 5rem; background:var(--cd); border:1px solid var(--bd); border-radius:.5rem;
+  padding:.3rem .5rem; text-align:center; box-shadow:var(--sh); }
+.st .n{ font-size:1.05rem; font-weight:700; color:var(--strong); display:block; }
+.st .l{ font-size:.7rem; color:var(--mut); }
+.q{ background:var(--cd); border:1px solid var(--bd); border-radius:.6rem; padding:.75rem .8rem;
+  box-shadow:var(--sh); margin-bottom:.6rem; }
+.qhead{ display:flex; justify-content:space-between; gap:.5rem; font-size:.75rem;
+  color:var(--mut); margin-bottom:.35rem; flex-wrap:wrap; }
+.qtopic{ background:var(--acbg); color:var(--achd); border:1px solid var(--acbd);
+  border-radius:1rem; padding:.02rem .5rem; }
+.qtext{ font-size:1rem; color:var(--strong); margin:.25rem 0 .55rem; line-height:1.6; }
+.opts{ display:grid; gap:.3rem; }
+.opt{ font:inherit; font-size:.9rem; text-align:left; cursor:pointer; color:var(--tx);
+  background:var(--cd2); border:1px solid var(--bd); border-radius:.42rem; padding:.45rem .6rem; }
+.opt:hover{ border-color:var(--ac); }
+.opt.sel{ border-color:var(--ac); background:var(--acbg); }
+.opt.right{ border-color:var(--good); background:var(--goodbg); color:var(--good); font-weight:700; }
+.opt.wrong{ border-color:var(--wrong); background:var(--wrongbg); color:var(--wrong); }
+.opt[disabled]{ cursor:default; }
+.btn{ font:inherit; font-size:.88rem; cursor:pointer; border-radius:.45rem; padding:.42rem .85rem;
+  border:1px solid var(--ac); background:var(--ac); color:#fff; font-weight:700; }
+:root[data-theme="dark"] .btn{ background:var(--acbg); color:var(--achd); }
+.btn.ghost{ background:transparent; color:var(--ac); }
+.btn[disabled]{ opacity:.45; cursor:not-allowed; }
+.btnrow{ display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.6rem; }
+.hintline{ font-size:.78rem; color:var(--mut); margin-top:.3rem; }
+.fb{ margin-top:.55rem; padding:.5rem .65rem; border-radius:.42rem; font-size:.88rem; display:none; }
+.fb.ok{ display:block; background:var(--goodbg); border:1px solid var(--good); color:var(--good); }
+.fb.bad{ display:block; background:var(--wrongbg); border:1px solid var(--wrong); color:var(--wrong); }
+.fb .why{ color:var(--tx); margin-top:.2rem; font-size:.85rem; }
+.bar2{ height:.5rem; background:var(--cd2); border:1px solid var(--bd); border-radius:1rem; overflow:hidden; }
+.bar2 i{ display:block; height:100%; background-image:linear-gradient(var(--ac),var(--ac)); }
+.rrow{ margin:.45rem 0; }
+.rrow .t{ display:flex; justify-content:space-between; font-size:.85rem; margin-bottom:.12rem; }
+.verdict{ border:1px solid var(--acbd); background:var(--acbg); border-radius:.55rem;
+  padding:.65rem .8rem; margin-top:.6rem; }
+.card{ background:var(--cd); border:1px solid var(--bd); border-radius:.6rem;
+  padding:.7rem .85rem; box-shadow:var(--sh); margin-bottom:.6rem; }
+.foot{ text-align:center; color:var(--mut); font-size:.75rem; margin-top:1.4rem;
+  padding-top:.6rem; border-top:1px solid var(--bd); }
+
+@media print{
+  :root,:root[data-theme="dark"]{
+    --pg:#fff; --cd:#fff; --cd2:#fafafa; --tx:#1f2a25; --strong:#0d1512; --mut:#5d6b64; --bd:#dbe4df;
+    --ac:#0d7a5f; --acbg:#e9f7f1; --acbd:#b6e0d0; --achd:#0a5c47; --gd:#b8860b;
+    --hl:#fdf0a8; --hlink:#5e4708; --good:#15803d; --goodbg:#e9f9ef;
+    --wrong:#b91c1c; --wrongbg:#fdeceb; --sh:none;
+  }
+  .tabs,.tools,.modebar,.btnrow,#kitui-bar{ display:none !important; }
+  section[hidden]{ display:block !important; }
+  .tw{ overflow:visible; } table{ min-width:0 !important; }
+}
+
+/* ---- เพิ่มโดย exam-maker/build_exam.py ---- */
+.wq details{ margin-top:.5rem; }
+.wq summary{ cursor:pointer; font-weight:600; color:var(--ac); padding:.35rem 0; min-height:2.75rem; display:flex; align-items:center; }
+.wq .wans{ background:var(--acbg); border:1px solid var(--acbd); border-radius:.6rem; padding:.55rem .75rem; margin:.3rem 0; }
+.wold{ font-size:.75rem; color:var(--mut); font-weight:400; }
+:root{--ac:#be185d;--acbg:#fdedf4;--acbd:#f5c2d8;--achd:#9d174d}
+:root[data-theme="dark"]{--ac:#f472b6;--acbg:#2c0f1c;--acbd:#831843;--achd:#fbcfe8}
+.tw table{min-width:0;width:100%} .tw td,.tw th{white-space:normal}
+@media(max-width:480px){.tw td,.tw th{padding-left:8px;padding-right:8px}}
+</style>
+</head>
+<body data-subject="thai">
+<div class="wrap">
+
+  <div class="cover">
+    <h1>📜 ไตรภูมิพระร่วง ตอน มนุสสภูมิ — ข้อสอบฝึก</h1>
+    <div class="sub">ภาษาไทย ม.6 เทอม 2 · ไตรภูมิพระร่วง ตอน มนุสสภูมิ · กลางภาค 28 ธ.ค. 2569</div>
+    <div class="tag">ที่มา · โลกทั้งสาม · ทวีปทั้งสี่ · กำเนิดมนุษย์ · ในครรภ์ · ภาษาและคุณค่า</div>
+  </div>
+
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-t="p0" aria-selected="true">📌 เริ่มที่นี่</button><button class="tab" role="tab" data-t="p1" aria-selected="false">① ที่มาของเรื่อง</button><button class="tab" role="tab" data-t="p2" aria-selected="false">② โลกทั้งสาม</button><button class="tab" role="tab" data-t="p3" aria-selected="false">③ ทวีปทั้งสี่</button><button class="tab" role="tab" data-t="p4" aria-selected="false">④ กำเนิดมนุษย์</button><button class="tab" role="tab" data-t="p5" aria-selected="false">⑤ ในครรภ์ถึงวันคลอด</button><button class="tab" role="tab" data-t="p6" aria-selected="false">⑥ ภาษาและคุณค่า</button><button class="tab" role="tab" data-t="write" aria-selected="false">✍️ ข้อเขียน (15)</button><button class="tab" role="tab" data-t="quiz" aria-selected="false">🎯 ฝึกข้อสอบ (89)</button></div>
+
+  <div class="tools" id="findbar">
+    <input id="q" type="search" placeholder="🔍 ค้นในหัวข้อนี้ เช่น กลละ, ชมพูทวีป, อุปมา" autocomplete="off">
+    <span class="cnt" id="cnt"></span>
+  </div>
+
+  <section data-t="p0"><h3>อ่านตามลำดับนี้</h3>
+<ol><li>อ่าน "ทั้งเรื่องใน 5 บรรทัด" ข้างล่าง ให้เห็นภาพรวมก่อน</li><li>อ่านแท็บ ① ถึง ⑥ แต่ละแท็บสั้น อ่านจบแล้วลองปิดตาทวน</li><li>ทำแท็บ ✍️ ข้อเขียน เขียนลงกระดาษก่อนแล้วค่อยเปิดเฉลย</li><li>ทำแท็บ 🎯 ฝึกข้อสอบ แล้วกลับไปอ่านหัวข้อที่ผิดบ่อย</li></ol>
+<blockquote><p>ข้อที่มีป้าย "แนวข้อสอบ" ยกโจทย์มาจากไฟล์แนวข้อสอบกลางภาคข้อ 1–16 ไฟล์นั้นไม่มีเฉลย คำตอบหาจากสไลด์และตัวบท ไม่ใช่เฉลยทางการ</p></blockquote>
+<h3>ทั้งเรื่องใน 5 บรรทัด</h3>
+<ol><li>พญาลิไทแต่งขึ้นเพื่อเทศน์โปรดพระมารดาและสอนประชาชน [ส.2–3]</li><li>โลกมี 3 ภูมิ คือ กามภูมิ รูปภูมิ อรูปภูมิ ทุกภูมิไม่เที่ยง ที่สงบสุขจริงคือนิพพาน [ส.3, 7]</li><li>มนุษย์อยู่ในกามภูมิ แบ่งเป็น 4 ทวีปรอบเขาพระสุเมรุ [ส.5, 8]</li><li>มนุษย์เริ่มจากกลละ แล้วเปลี่ยนทุก 7 วันจนครบ 42 วัน [ส.14–15]</li><li>อยู่ในท้องก็ทุกข์ คลอดก็ทุกข์ เรื่องนี้จึงสอนว่าการเกิดเป็นทุกข์อย่างหนึ่ง [ส.18]</li></ol>
+<h3>ข้อสอบชอบถามแบบไหน</h3>
+<p>แนวข้อสอบ 16 ข้อส่วนใหญ่ให้สถานการณ์มา แล้วถามว่าควรสรุปหรือทำอย่างไร ไม่ค่อยถามท่องจำตรง ๆ</p>
+<ul><li><b>ถามลำดับ</b> เช่น ขั้นใดอยู่ก่อนเปสิทันที ต้องจำลำดับ ไม่ใช่จำแค่ชื่อ</li><li><b>ถามเหตุผล</b> เช่น ทำไมเล่าความลำบากก่อนคลอดละเอียด</li><li><b>ถามการนำไปใช้</b> เช่น เพื่อนท้อแท้ควรทำอย่างไร</li><li><b>ถามภาพพจน์</b> ให้หาประโยคที่ใช้ชนิดเดียวกัน</li></ul>
+<blockquote><p>ตัวเลือกที่มีคำว่า ทุกคน ทั้งหมด ไม่มีเลย มักพูดเกินเนื้อเรื่อง อ่านให้ดีก่อนเลือก</p></blockquote>
+<h3>เลขที่ต้องจำ</h3>
+<div class="tw"><table><tr><th>เลข</th><th>คืออะไร</th></tr><tr><td>3</td><td>ภูมิทั้งหมด กาม รูป อรูป</td></tr><tr><td>6 · 1 · 4</td><td>สวรรค์ · มนุษย์ · อบาย (รวมเป็นกามภูมิ)</td></tr><tr><td>16 · 4</td><td>ชั้นของรูปภูมิ · อรูปภูมิ</td></tr><tr><td>1,000 · 700 · 500</td><td>อายุคนทวีปเหนือ · ออก · ตก</td></tr><tr><td>7</td><td>จำนวนวันระหว่างแต่ละขั้นในครรภ์</td></tr><tr><td>84 + 50 + 50</td><td>รูปส่วนบน กลาง ล่าง รวม 184</td></tr></table></div></section><section data-t="p1" hidden><h3>ชื่อเรื่องแปลว่าอะไร</h3>
+<p>ชื่อเดิมคือ <b>ไตรภูมิกถา</b> หรือ <b>เตภูมิกถา</b> [ส.2]</p>
+<div class="tw"><table><tr><th>คำ</th><th>ความหมาย</th></tr><tr><td>ไตร, เต</td><td>สาม</td></tr><tr><td>ภูมิ</td><td>แผ่นดิน ดินแดน</td></tr><tr><td>ไตรภูมิ</td><td>โลกทั้งสาม</td></tr><tr><td>พระร่วง</td><td>คำเรียกกษัตริย์ทุกพระองค์ในสมัยสุโขทัย</td></tr></table></div>
+<h3>ใครแต่ง</h3>
+<p><b>พระมหาธรรมราชาที่ ๑ (พญาลิไท)</b> พระองค์ที่ ๖ แห่งราชวงศ์สุโขทัย เป็นวรรณคดีไทยเรื่องแรกที่แต่งขึ้นในสมัยสุโขทัย [ส.2] บางเล่มสะกดว่า ลิไทย คือคนเดียวกัน</p>
+<h3>แต่งเพื่ออะไร</h3>
+<ol><li>เทศนาโปรดพระมารดา เป็นการเจริญธรรม<b>ความกตัญญู</b> [ส.3]</li><li>สั่งสอนประชาชนให้มีคุณธรรม [ส.3]</li><li>ชี้ให้เห็นว่าไตรภูมิไม่น่าอยู่ มีแต่<b>อนิจจลักษณะ</b> คือความไม่เที่ยง ที่สงบสุขที่สุดคือแดนนิพพาน [ส.3]</li></ol>
+<h3>รูปแบบการแต่ง</h3>
+<ul><li>เป็น<b>ร้อยแก้ว</b> ภาษาไพเราะ มีสัมผัสคล้องจอง [ส.18]</li><li>เปิดเรื่องด้วย<b>คาถานมัสการ ภาษาบาลี</b> [ส.4]</li><li>ตอนต้นเรื่องบอกชื่อคัมภีร์ที่ใช้ประกอบราว 30 คัมภีร์ แสดงว่าค้นคว้ามาจริง (นอกสไลด์ แต่แนวข้อสอบถาม)</li></ul>
+<blockquote><p>พระร่วงไม่ใช่ชื่อคนแต่ง และไม่ใช่กษัตริย์พระองค์เดียว</p></blockquote></section><section data-t="p2" hidden><h3>ภูมิทั้งสาม</h3>
+<div class="tw"><table><tr><th>ภูมิ</th><th>ใครอยู่</th><th>จำนวน</th></tr><tr><td>กามภูมิ</td><td>ผู้ที่ยังติดอยู่ในกามกิเลส [ส.5]</td><td>11 แห่ง</td></tr><tr><td>รูปภูมิ</td><td>พรหมที่มีรูป [ส.6]</td><td>16 ชั้น</td></tr><tr><td>อรูปภูมิ</td><td>พรหมที่ไม่มีรูป มีแต่จิต [ส.6]</td><td>4 ชั้น</td></tr></table></div>
+<p>รูปภูมิ 16 ชั้นเรียกว่า <b>โสฬสพรหม</b> (โสฬส แปลว่า สิบหก) · เลข 11 รวมเองจาก 6 + 1 + 4</p>
+<h3>กามภูมิแบ่งเป็น 2 ฝ่าย</h3>
+<p><b>สุคติภูมิ ฝ่ายเจริญ</b> [ส.5]</p>
+<ul><li>สวรรคภูมิ หรือ<b>ฉกามาพจรภูมิ</b> 6 ชั้น จาตุมหาราชิกา ดาวดึงส์ ยามา ดุสิต นิมมานรดี ปรนิมมิตวสวัตดี</li><li>มนุสสภูมิ โลกมนุษย์ 1 แห่ง</li></ul>
+<p><b>อบายภูมิ ฝ่ายเสื่อม</b> [ส.5]</p>
+<ul><li>นรกภูมิ ต่ำที่สุด</li><li>เปรตภูมิ ที่อยู่ของผีเปรต</li><li>ดิรัจฉานภูมิ ที่อยู่ของสัตว์</li><li>อสุรกายภูมิ ที่อยู่ของอสุรกาย</li></ul>
+<blockquote><p>สวรรค์ มนุษย์ และนรก อยู่ในกามภูมิเหมือนกัน ต่างกันแค่ฝ่าย ข้อสอบชอบหลอกตรงนี้</p></blockquote>
+<h3>ทั้งหมดนี้สอนอะไร</h3>
+<p>โลกไม่มีความแน่นอน เปลี่ยนแปลงตลอดเวลา ควรเร่งสั่งสมบุญ และหาทางหลุดพ้นไปสู่นิพพาน พ้นจากการเวียนว่ายตายเกิด [ส.7]</p>
+<p>นิพพานจึง<b>อยู่นอกไตรภูมิ</b> ไม่ใช่ชั้นที่สูงที่สุดของไตรภูมิ</p></section><section data-t="p3" hidden><h3>โลกมนุษย์มี 4 ทวีป</h3>
+<p>มี<b>เขาพระสุเมรุ</b>เป็นศูนย์กลาง ทวีปอยู่รอบสี่ทิศ [ส.8]</p>
+<div class="tw"><table><tr><th>ทวีป</th><th>ทิศ</th><th>รูปหน้า</th><th>อายุ (ปี)</th></tr><tr><td>อุตตรกุรุ</td><td>เหนือ</td><td>สี่เหลี่ยม</td><td>1,000</td></tr><tr><td>บูรพวิเทห</td><td>ออก</td><td>กลมเหมือนบาตร</td><td>700</td></tr><tr><td>อมรโคยาน</td><td>ตก</td><td>พระจันทร์ครึ่งดวง</td><td>500</td></tr><tr><td>ชมพูทวีป</td><td>ใต้</td><td>รูปไข่</td><td>ไม่แน่นอน</td></tr></table></div>
+<p>ข้อมูลจาก [ส.9–13]</p>
+<h3>วิธีจำ</h3>
+<ul><li><b>อุตตร</b> แปลว่า เหนือ · <b>บูรพ</b> แปลว่า ตะวันออก · เหลืออมรโคยานเป็นตะวันตก · ชมพูทวีปที่เราอยู่เป็นใต้</li><li>อายุลดลงตามลำดับ เหนือ 1,000 → ออก 700 → ตก 500 → ใต้ไม่แน่</li></ul>
+<h3>สองทวีปที่ข้อสอบชอบเทียบ</h3>
+<p><b>อุตตรกุรุ สบายที่สุด</b> รักษาศีล 5 เป็นนิจ เป็นหนุ่มสาวเสมอ ไม่ต้องทำงาน กับข้าวและที่นอนเกิดขึ้นตามใจ [ส.9]</p>
+<p><b>ชมพูทวีป พิเศษที่สุด</b> เป็นที่เกิดของพระพุทธเจ้า พระจักรพรรดิราช และพระอรหันต์ [ส.12]</p>
+<h3>ทำไมคนชมพูทวีปอายุไม่เท่ากัน</h3>
+<p>ขึ้นอยู่กับการทำบุญหรือทำกรรม [ส.12] ตัวบทอธิบายต่อว่า ช่วงที่คนมีศีล ทำบุญ และยำเกรงผู้ใหญ่ อายุจะยืนขึ้น ช่วงที่คนไม่ทำ อายุจะถอยลง ส่วนอีกสามทวีปอายุคงที่ เพราะรักษาศีล 5 อยู่ตลอด</p>
+<blockquote><p>สำเนาตัวบทบางฉบับเขียนอายุบูรพวิเทหะและอมรโคยานเป็นเลขอื่น ให้ตอบตามสไลด์ คือ 700 และ 500</p></blockquote></section><section data-t="p4" hidden><h3>เปลี่ยนทุก 7 วัน</h3>
+<div class="tw"><table><tr><th>วัน</th><th>ชื่อ</th><th>ลักษณะ</th></tr><tr><td>0</td><td><b>กลละ</b></td><td>เล็กมาก 1/256 ของเส้นผม</td></tr><tr><td>7</td><td><b>อัมพุทะ</b></td><td>น้ำล้างเนื้อ</td></tr><tr><td>14</td><td><b>เปสิ</b></td><td>ชิ้นเนื้อ คล้ายตะกั่วที่เชื่อมติดในหม้อ</td></tr><tr><td>21</td><td><b>ฆนะ</b></td><td>ก้อนเนื้อใหญ่ คล้ายไข่ไก่</td></tr><tr><td>28</td><td><b>เบญจสาขาหูด</b></td><td>มี 5 ปุ่ม แขน 2 ขา 2 หัว 1</td></tr><tr><td>35</td><td>–</td><td>มีฝ่ามือ นิ้วมือ นิ้วเท้า</td></tr><tr><td>42</td><td>–</td><td>มีขนและเล็บ อวัยวะครบ</td></tr></table></div>
+<p>ข้อมูลจาก [ส.14–15]</p>
+<h3>วิธีจำลำดับ</h3>
+<p><b>ก – อ – ป – ฆ – บ</b> กลละ อัมพุทะ เปสิ ฆนะ เบญจสาขาหูด</p>
+<p>นึกเป็นภาพ จุดเล็ก → น้ำ → ชิ้นเล็ก → ก้อนใหญ่ → ก้อนมีปุ่ม</p>
+<ul><li><b>เบญจ</b> แปลว่าห้า · <b>สาขา</b> แปลว่ากิ่ง · <b>หูด</b> คือปุ่มเหมือนหูด</li><li>เปสิเป็นชิ้น ยังเล็ก · ฆนะเป็นก้อน ใหญ่กว่า</li></ul>
+<h3>รูป 184 ประการ</h3>
+<div class="tw"><table><tr><th>ส่วน</th><th>ตั้งแต่</th><th>จำนวน</th></tr><tr><td>บน</td><td>หัวถึงคอ</td><td>84</td></tr><tr><td>กลาง</td><td>คอถึงสะดือ</td><td>50</td></tr><tr><td>ล่าง</td><td>สะดือถึงฝ่าเท้า</td><td>50</td></tr></table></div>
+<p>รวม 84 + 50 + 50 = 184 [ส.16]</p>
+<h3>เทียบกับชีววิทยาได้แค่ไหน</h3>
+<p>สไลด์เขียนกำกับกลละว่าเป็นเซลล์ขนาดเล็ก คล้ายไซโกตตรงที่เป็น<b>ระยะแรกของการกำเนิด</b> แต่กลละเป็นคำในคติพุทธศาสนา ไม่ใช่ศัพท์วิทยาศาสตร์ จึงเทียบได้แค่แนวคิด</p></section><section data-t="p5" hidden><h3>สไลด์มีแค่นี้</h3>
+<div class="tw"><table><tr><th></th><th>มาจากนรก</th><th>มาจากสวรรค์</th></tr><tr><td>ตัว</td><td>ร้อน</td><td>เย็น</td></tr><tr><td>คลอดแล้ว</td><td>ร้องไห้</td><td>หัวเราะ ยิ้ม</td></tr></table></div>
+<p>ข้อมูลจาก [ส.17] · ที่เหลือในแท็บนี้มาจาก<b>ตัวบท</b> แนวข้อสอบถามจากตัวบทหลายข้อ</p>
+<h3>อยู่ในท้องลำบากอย่างไร (ตัวบท)</h3>
+<ul><li>นั่งคู้ตัว กำมือ เอาหัวไว้เหนือเข่า อาหารเก่าอยู่ใต้ตัว อาหารใหม่อยู่เหนือหัว</li><li>ชื้น เหม็น ร้อน มี<b>ตืดและเอือน</b> คือพยาธิ</li><li>หายใจเข้าออกไม่ได้ เหยียดมือเหยียดเท้าไม่ได้</li><li>แม่เดินหรือพลิกตัว ลูกเจ็บแทบตาย</li></ul>
+<h3>เปรียบกับอะไรบ้าง (ตัวบท)</h3>
+<div class="tw"><table><tr><th>เปรียบกับ</th><th>สื่อว่า</th></tr><tr><td>ลูกทราย อยู่ธรห้อย</td><td>โคลงเคลง บอบบาง</td></tr><tr><td>คนเมาเหล้า</td><td>ทรงตัวไม่ได้</td></tr><tr><td>ลูกงูที่หมองูเอาไปเล่น</td><td>ถูกเหวี่ยงไปมา</td></tr><tr><td>ลิงในโพรงไม้ตอนฝนตก</td><td>นั่งคู้กำมือ ซึมเซา</td></tr><tr><td>คนถูกขังในไหแคบ</td><td>อึดอัด ขยับไม่ได้</td></tr><tr><td>ใบตองต้มในหม้อ</td><td>ร้อน</td></tr><tr><td>สายก้านบัว</td><td>สายสะดือที่กลวง</td></tr><tr><td>ช้างถูกเข็นออกประตูเล็ก</td><td>คลอดคับและเจ็บ</td></tr></table></div>
+<p>ลูกทรายคือลูกของเนื้อทราย สัตว์จำพวกกวาง ไม่ใช่ทรายที่พื้น</p>
+<h3>คลอดเมื่อกี่เดือน (ตัวบท)</h3>
+<ul><li><b>6 เดือน</b> ไม่รอด</li><li><b>7 เดือน</b> เลี้ยงได้แต่ไม่แข็งแรง ไม่ทนแดดทนฝน</li></ul>
+<h3>กาลทั้งสาม (ตัวบท ไม่มีในสไลด์และแนวข้อสอบ)</h3>
+<p>แรกมาเกิด → อยู่ในท้อง → คลอดออกมา</p>
+<ul><li>คนทั่วไปลืมทั้งสามกาล</li><li>พระปัจเจกโพธิ พระอรหันต์ พระอัครสาวก จำได้สองกาลแรก ลืมตอนคลอด</li><li>พระโพธิสัตว์ในชาติที่จะตรัสรู้ จำได้ทั้งสามกาล</li></ul>
+<blockquote><p>เล่าความทุกข์ละเอียดขนาดนี้เพื่อให้เห็นว่าการเกิดเป็นทุกข์ [ส.18] ไม่ใช่เพื่อสอนการแพทย์</p></blockquote></section><section data-t="p6" hidden><h3>คุณค่า 3 ด้าน</h3>
+<ul><li><b>เนื้อหา</b> เห็นการเกิดของมนุษย์และมนุษย์ใน 4 ทวีป · การเกิดเป็นทุกข์ ชีวิตไม่จีรังยั่งยืน ความสุขแท้จริงคือนิพพาน [ส.18]</li><li><b>วรรณศิลป์</b> ร้อยแก้ว ภาษาไพเราะ มีสัมผัสคล้องจอง [ส.18]</li><li><b>สังคม</b> เห็นความเชื่อเรื่องนรกสวรรค์ · สอนให้ทำบุญละบาป [ส.19]</li></ul>
+<h3>ภาพพจน์ 4 ชนิดที่ต้องแยกได้</h3>
+<div class="tw"><table><tr><th>ชนิด</th><th>สังเกตจาก</th><th>ตัวอย่าง</th></tr><tr><td>อุปมา</td><td>บอกว่า<b>เหมือน</b> ดุจ ดัง ดั่ง ราวกับ</td><td>ใจเขาสั่นดั่งใบไม้ต้องลม</td></tr><tr><td>อุปลักษณ์</td><td>บอกว่า<b>เป็น</b> คือ เป็น</td><td>เขาคือเสาหลักของบ้าน</td></tr><tr><td>บุคคลวัต</td><td>สิ่งของหรือธรรมชาติทำอย่างคน</td><td>สายลมกระซิบกับต้นไม้</td></tr><tr><td>อติพจน์</td><td>พูดเกินจริง</td><td>รอเธอนานเป็นพันปี</td></tr></table></div>
+<p>คำเปรียบในมนุสสภูมิขึ้นต้นด้วย <b>ดุจดัง</b> หรือ <b>ดัง</b> เช่น "ดุจดังลูกทราย" "ดังไข่ไก่" จึงเป็น<b>อุปมา</b></p>
+<blockquote><p>เห็นคำว่า เป็น อย่าเพิ่งตอบอุปลักษณ์ "รอนานเป็นพันปี" คำว่าเป็นไม่ได้เปรียบว่าสิ่งหนึ่งคืออีกสิ่ง แต่พูดเกินจริง</p></blockquote>
+<h3>เอาไปใช้ในชีวิตอย่างไร</h3>
+<ul><li>ชีวิตได้มายาก จึงควรใช้ให้มีค่า และช่วยคนอื่นที่กำลังท้อ</li><li>เชื่อเรื่องกรรม แปลว่าสิ่งที่ทำตอนนี้มีผล ไม่ได้แปลว่ารอรับอย่างเดียว</li><li>วรรณคดีบอกความคิดของคนสมัยก่อน ไม่ใช่ตำราวิทยาศาสตร์ แต่ก็ไม่ได้ไร้ค่า</li></ul></section><section data-t="write" hidden><div class="card"><p>✍️ เขียนคำตอบลงกระดาษหรือที่ทด (ปุ่ม ✏️) ก่อน แล้วค่อยกด "ดูเฉลย" เทียบ</p></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 1</span></div><div class="qtext">บอกจุดประสงค์ในการแต่งไตรภูมิพระร่วงให้ครบ 3 ข้อ</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> 1) เทศนาโปรดพระมารดา เป็นการเจริญธรรมความกตัญญู<br>2) ใช้สั่งสอนประชาชนให้มีคุณธรรม<br>3) ชี้ให้เห็นว่าไตรภูมิเป็นดินแดนที่ไม่น่าอยู่ มีแต่อนิจจลักษณะ โลกที่สงบสุขที่สุดคือแดนนิพพาน</div><div class="why">จำลำดับว่า แม่ → ประชาชน → นิพพาน [ส.3] คำสำคัญที่ควรมีคือ พระมารดา กตัญญู ประชาชน อนิจจลักษณะ นิพพาน</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 2</span></div><div class="qtext">อธิบายความหมายของชื่อ ไตรภูมิพระร่วง โดยแยกเป็นสามคำ</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> ไตร แปลว่า สาม · ภูมิ แปลว่า แผ่นดินหรือดินแดน · พระร่วง คือคำเรียกกษัตริย์ทุกพระองค์ในสมัยสุโขทัย<br>รวมแล้วคือ เรื่องโลกทั้งสามที่กษัตริย์สุโขทัยทรงพระราชนิพนธ์</div><div class="why">คำแปลทีละคำอยู่ในสไลด์ [ส.2] ประโยครวมเรียบเรียงเอง ใช้คำอื่นที่ความหมายเดียวกันได้</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 3</span></div><div class="qtext">เขียนผังไตรภูมิให้ครบ เริ่มจากภูมิทั้งสาม แล้วแตกกามภูมิออกเป็นสองฝ่ายพร้อมบอกว่าแต่ละฝ่ายมีอะไรบ้าง</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> ไตรภูมิ<br>– กามภูมิ<br>&nbsp;&nbsp;· สุคติภูมิ: สวรรคภูมิ 6 ชั้น, มนุสสภูมิ<br>&nbsp;&nbsp;· อบายภูมิ: นรก เปรต ดิรัจฉาน อสุรกาย<br>– รูปภูมิ 16 ชั้น (พรหมมีรูป)<br>– อรูปภูมิ 4 ชั้น (พรหมไม่มีรูป)</div><div class="why">ผังนี้ตรงกับสไลด์สรุป [ส.7] จุดที่ลืมบ่อยคือลืมมนุสสภูมิในฝ่ายสุคติ และใส่พรหมไว้ในสวรรค์</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 4</span></div><div class="qtext">สวรรค์มีแต่ความสบาย ทำไมเรื่องนี้ยังไม่ถือว่าเป็นที่ที่สงบสุขที่สุด</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เพราะสวรรค์ยังอยู่ในกามภูมิ ผู้อยู่ยังติดในกิเลส และทุกอย่างในไตรภูมิไม่เที่ยง หมดบุญแล้วต้องเวียนเกิดอีก ที่สงบสุขที่สุดจึงเป็นนิพพาน เพราะพ้นจากการเวียนว่ายตายเกิด</div><div class="why">ต้องมีสองประเด็น คือ ไม่เที่ยง [ส.3] และยังเวียนว่ายตายเกิด [ส.7] แล้วสรุปที่นิพพาน</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 5</span></div><div class="qtext">เขียนตารางทวีปทั้งสี่ บอกทิศ รูปหน้า และอายุคน</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> อุตตรกุรุทวีป: เหนือ · สี่เหลี่ยม · 1,000 ปี<br>บูรพวิเทหทวีป: ตะวันออก · กลมเหมือนบาตร · 700 ปี<br>อมรโคยานทวีป: ตะวันตก · พระจันทร์ครึ่งดวง · 500 ปี<br>ชมพูทวีป: ใต้ · รูปไข่ · ไม่แน่นอนแล้วแต่บุญกรรม</div><div class="why">ลองเขียนจากความจำก่อน แล้วเทียบกับ [ส.13] คู่ที่สลับกันบ่อยคือบูรพวิเทหกับอมรโคยาน ให้ยึดว่าบูรพแปลว่าตะวันออก</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 6</span></div><div class="qtext">คนอุตตรกุรุสบายกว่ามาก แต่เหตุใดชมพูทวีปจึงถือว่าพิเศษกว่า ตอบ 2–3 บรรทัด</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> ชมพูทวีปเป็นที่เกิดของพระพุทธเจ้า พระจักรพรรดิราช และพระอรหันต์ คนที่นี่จึงมีโอกาสได้ฟังธรรม อายุและชีวิตของคนชมพูทวีปขึ้นอยู่กับสิ่งที่ตัวเองทำ จึงเห็นผลของบุญและกรรมชัด ความสบายของอุตตรกุรุยังไม่ใช่ทางพ้นทุกข์</div><div class="why">ประเด็นที่ต้องมีคือเป็นที่เกิดของพระพุทธเจ้า [ส.12] ส่วนการโยงกับโอกาสฟังธรรมและพ้นทุกข์เป็นการตีความ เขียนต่างจากนี้ได้ถ้ามีเหตุผล</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 7</span></div><div class="qtext">เขียนแผนภาพพัฒนาการในครรภ์ตั้งแต่เริ่มต้นจนครบ 42 วัน บอกชื่อและลักษณะ</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เริ่มต้น กลละ เล็กมาก 1/256 ของเส้นผม<br>7 วัน อัมพุทะ น้ำล้างเนื้อ<br>14 วัน เปสิ ชิ้นเนื้อคล้ายตะกั่วติดในหม้อ<br>21 วัน ฆนะ ก้อนเนื้อคล้ายไข่ไก่<br>28 วัน เบญจสาขาหูด มีปุ่มแขน 2 ขา 2 หัว 1<br>35 วัน มีฝ่ามือ นิ้วมือ นิ้วเท้า<br>42 วัน มีขนและเล็บ อวัยวะครบ</div><div class="why">ทุกขั้นห่างกัน 7 วัน [ส.14] ถ้าจำวันไม่ได้ให้เรียงชื่อก่อนแล้วบวกทีละ 7</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 8</span></div><div class="qtext">แยกคำว่า เบญจสาขาหูด แล้วอธิบายว่าชื่อนี้บอกลักษณะของทารกอย่างไร</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เบญจ แปลว่าห้า สาขา แปลว่ากิ่ง หูด คือปุ่ม<br>รวมแล้วหมายถึงก้อนเนื้อที่มีปุ่มแตกออกมาห้ากิ่ง ได้แก่ แขน 2 ขา 2 หัว 1 เกิดเมื่อครบ 28 วัน</div><div class="why">ถ้าแปลชื่อได้ก็ตอบข้อที่ถามลักษณะได้เลยโดยไม่ต้องท่อง [ส.14]</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 9</span></div><div class="qtext">รูปทั้งหมดของทารกมีกี่ประการ แบ่งเป็นส่วนใดบ้าง แสดงการรวม</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> ส่วนบน หัวถึงคอ 84 + ส่วนกลาง คอถึงสะดือ 50 + ส่วนล่าง สะดือถึงฝ่าเท้า 50 = 184 ประการ</div><div class="why">[ส.16] จำแค่ 84 กับ 50 สองตัว แล้วบวกเอง</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 10</span></div><div class="qtext">ยกคำเปรียบเกี่ยวกับทารกในครรภ์มา 3 คำ พร้อมบอกว่าแต่ละคำสื่อถึงอะไร</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> คนเมาเหล้า สื่อถึงความโคลงเคลงไม่มั่นคง<br>คนถูกขังในไหคับแคบ สื่อถึงความอึดอัด เหยียดแขนขาไม่ได้<br>ลิงในโพรงไม้ตอนฝนตก สื่อถึงท่านั่งคู้ตัวกำมือ</div><div class="why">ใช้คำเปรียบอื่นในตารางได้ เช่น ลูกทราย ลูกงู ใบตองในหม้อ ต้องบอกจุดที่เปรียบให้ชัด ไม่ใช่บอกแค่ชื่อสิ่งที่เปรียบ</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 11</span></div><div class="qtext">เปรียบเทียบเด็กที่มาจากนรกกับเด็กที่มาจากสวรรค์ตอนคลอด ให้ครบทั้งอาการและเหตุผล</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> มาจากนรก: ตัวร้อน ร้องไห้ เพราะนึกถึงความลำบากที่ผ่านมา<br>มาจากสวรรค์: ตัวเย็น หัวเราะ มีรอยยิ้ม เพราะนึกถึงความสุขแต่ก่อน</div><div class="why">อาการมาจากสไลด์ [ส.17] เหตุผลมาจากตัวบท จำคู่ว่า ร้อน–ร้องไห้ กับ เย็น–ยิ้ม</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 12</span></div><div class="qtext">ผู้แต่งเล่าความลำบากของทารกละเอียดมาก ผู้อ่านควรได้ข้อคิดอะไร ตอบ 2–3 บรรทัด</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> ได้เห็นว่าการเกิดเป็นทุกข์อย่างหนึ่ง ไม่มีใครเลี่ยงได้ถ้ายังเวียนเกิด จึงควรทำความดีและใช้ชีวิตที่ได้มาให้มีค่า และยังทำให้นึกถึงความลำบากของแม่ที่ตั้งครรภ์และคลอดเรามา ควรกตัญญู</div><div class="why">ประเด็นหลักคือการเกิดเป็นทุกข์และความสุขแท้จริงคือนิพพาน [ส.18] เรื่องกตัญญูต่อแม่เป็นการตีความเพิ่มที่เข้ากับจุดประสงค์ข้อแรก [ส.3]</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 13</span></div><div class="qtext">แต่งประโยคสั้น ๆ ให้ครบ 4 ภาพพจน์ อุปมา อุปลักษณ์ บุคคลวัต อติพจน์</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> อุปมา: เด็กน้อยตัวเบาดังปุยนุ่น<br>อุปลักษณ์: ครูคือแสงสว่างของห้อง<br>บุคคลวัต: ดอกไม้โบกมือทักทายแดดเช้า<br>อติพจน์: เหนื่อยจนใจจะขาด</div><div class="why">ตรวจเอง อุปมาต้องมีคำว่าเหมือน ดัง หรือราวกับ · อุปลักษณ์ต้องมี คือ หรือ เป็น · บุคคลวัตต้องให้สิ่งไม่ใช่คนทำอย่างคน · อติพจน์ต้องเกินจริง</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 14</span></div><div class="qtext">สรุปคุณค่าของไตรภูมิพระร่วง ตอน มนุสสภูมิ ทั้ง 3 ด้าน ด้านละหนึ่งประโยค</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เนื้อหา: ให้เห็นการเกิดของมนุษย์ และว่าการเกิดเป็นทุกข์ ความสุขแท้จริงคือนิพพาน<br>วรรณศิลป์: เป็นร้อยแก้วที่ใช้ภาษาไพเราะ มีสัมผัสคล้องจอง<br>สังคม: สะท้อนความเชื่อเรื่องนรกสวรรค์ และสอนให้ทำบุญละบาป</div><div class="why">ตามสไลด์ [ส.18–19] ด้านที่คนสลับกันคือเนื้อหากับสังคม เนื้อหาคือเรื่องเล่าอะไร สังคมคือคนในสังคมเชื่อและถูกสอนอะไร</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 15</span></div><div class="qtext">ถ้าต้องอธิบายกฎแห่งกรรมให้น้อง ป.6 ฟังโดยใช้เรื่องนี้ จะอธิบายอย่างไร ตอบ 2–3 บรรทัด</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> ในเรื่องนี้คนที่ทำดี รักษาศีล จะได้ไปเกิดในที่ดี ๆ อย่างสวรรค์ คนที่ทำไม่ดีจะไปเกิดในที่ลำบากอย่างนรก แปลว่าสิ่งที่เราทำมีผลกลับมาหาเราเสมอ ถ้าอยากได้ผลดีก็ต้องเริ่มทำดีเอง</div><div class="why">ต้องมีคู่ ทำดีได้ดี ทำไม่ดีได้ไม่ดี โยงกับสวรรค์และนรก [ส.19] ใช้คำง่ายให้เด็กเข้าใจ</div></details></div></section>
+
+  <section data-t="quiz" hidden>
+    <div class="modebar">
+      <button class="mode" id="m-drill" aria-pressed="true">⚡ ฝึกทีละข้อ</button>
+      <button class="mode" id="m-exam" aria-pressed="false">📝 ชุดข้อสอบ</button>
+      <select id="topicsel"><option value="all">ทุกหัวข้อ</option></select>
+    </div>
+
+    <div id="drillwrap">
+      <div class="stats">
+        <div class="st"><span class="n" id="s-no">0</span><span class="l">ทำแล้ว</span></div>
+        <div class="st"><span class="n" id="s-streak">0</span><span class="l">ถูกติดกัน</span></div>
+        <div class="st"><span class="n" id="s-best">0</span><span class="l">สถิติสูงสุด</span></div>
+        <div class="st"><span class="n" id="s-acc">–</span><span class="l">ความแม่น</span></div>
+      </div>
+      <div id="quizbox"></div>
+      <div class="btnrow">
+        <button class="btn" id="b-next" disabled>ข้อต่อไป →</button>
+        <button class="btn ghost" id="b-end">🏁 ดูผลรวม</button>
+        <button class="btn ghost" id="b-reset">ล้างสถิติ</button>
+      </div>
+      <div class="hintline" id="b-hint">↑ ตอบข้อนี้ก่อน แล้วปุ่ม “ข้อต่อไป” จะกดได้</div>
+      <div id="result"></div>
+    </div>
+
+    <div id="examwrap" hidden>
+      <div id="examsetup" class="card">
+        <p>ทำเหมือนสอบจริง — ไม่เฉลยระหว่างทาง ส่งทีเดียวได้คะแนน + เฉลยรายข้อ</p>
+        <div class="btnrow">
+          <button class="btn" data-len="20">20 ข้อ</button>
+          <button class="btn" data-len="40">40 ข้อ</button>
+          <button class="btn" data-len="0">ทุกข้อ</button>
+        </div>
+      </div>
+      <div id="exambar" hidden>
+        <div class="stats">
+          <div class="st"><span class="n" id="e-done">0</span><span class="l">ทำแล้ว</span></div>
+          <div class="st"><span class="n" id="e-total">0</span><span class="l">ทั้งชุด</span></div>
+          <div class="st"><span class="n" id="e-left">0</span><span class="l">ยังไม่ตอบ</span></div>
+        </div>
+        <div class="bar2"><i id="e-prog" style="width:0%"></i></div>
+      </div>
+      <div id="examresult"></div>
+      <div id="exambox"></div>
+      <div class="btnrow" id="exambtns" hidden>
+        <button class="btn" id="e-submit">✅ ส่งคำตอบ</button>
+        <button class="btn ghost" id="e-new">🔄 ชุดใหม่</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">[ส.N] = เลขหน้าสไลด์ไตรภูมิพระร่วง · ข้อที่มีป้าย แนวข้อสอบ ยกโจทย์มาจากไฟล์แนวข้อสอบกลางภาคข้อ 1–16 ไฟล์นั้นไม่มีเฉลย คำตอบหาจากสไลด์และตัวบท ไม่ใช่เฉลยทางการ</div>
+</div>
+
+<script>
+var QUESTIONS = [
+{type:"choice",old:1,q:"งานเขียนที่อธิบายผลกรรมและภพภูมิเพื่อให้ประชาชนประพฤติดี สอดคล้องกับจุดมุ่งหมายใดของไตรภูมิพระร่วง",choices:["บันทึกเหตุการณ์สงคราม", "สั่งสอนธรรมแก่ประชาชน", "อธิบายการค้า", "ยกย่องความงามของธรรมชาติ"],ans:1,why:"จุดประสงค์ข้อหนึ่งคือใช้สั่งสอนประชาชนให้มีคุณธรรม [ส.3] การเล่าผลกรรมกับภพภูมิเป็นวิธีสอน · เรื่องนี้ไม่ได้บันทึกสงคราม ไม่ได้พูดเรื่องการค้า และไม่ได้แต่งเพื่อชมธรรมชาติ",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",old:1,q:"นักเรียนพบชื่อ เตภูมิกถา ในบัญชีวรรณคดีสมัยสุโขทัย ควรเชื่อมโยงกับงานใด",choices:["สามก๊ก", "ลิลิตตะเลงพ่าย", "ไตรภูมิพระร่วง", "มหาชาติคำหลวง"],ans:2,why:"เต แปลว่าสาม เหมือนคำว่าไตร เตภูมิกถาจึงเป็นชื่อเดิมของไตรภูมิพระร่วง [ส.2] · อีกสามเรื่องแต่งหลังสมัยสุโขทัย สามก๊กแปลในสมัยรัตนโกสินทร์ ลิลิตตะเลงพ่ายก็สมัยรัตนโกสินทร์ มหาชาติคำหลวงแต่งสมัยอยุธยา",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",old:1,q:"หากทำป้ายแนะนำผู้พระราชนิพนธ์ไตรภูมิพระร่วง ควรระบุพระนามใด",choices:["พ่อขุนศรีอินทราทิตย์", "พ่อขุนรามคำแหง", "สมเด็จพระนารายณ์มหาราช", "พระมหาธรรมราชาที่ 1 (ลิไทย)"],ans:3,why:"ผู้พระราชนิพนธ์คือพระมหาธรรมราชาที่ ๑ หรือพญาลิไท [ส.2] · พ่อขุนศรีอินทราทิตย์และพ่อขุนรามคำแหงเป็นกษัตริย์สุโขทัยเหมือนกันแต่ไม่ได้แต่งเรื่องนี้ · สมเด็จพระนารายณ์อยู่สมัยอยุธยา",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",old:1,q:"การแต่งหนังสือธรรมะเพื่อเทศน์โปรดพระมารดา สะท้อนคุณธรรมของผู้แต่งด้านใด",choices:["ความกตัญญู", "ความกล้าหาญ", "ความประหยัด", "ความยุติธรรม"],ans:0,why:"การเทศน์โปรดพระมารดาคือการตอบแทนบุญคุณแม่ ในสไลด์เขียนตรง ๆ ว่าเป็นการเจริญธรรมความกตัญญู [ส.3] · อีกสามข้อเป็นคุณธรรมที่ดี แต่ไม่เกี่ยวกับการทำให้แม่",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",old:1,q:"หากต้องการแสดงว่าไตรภูมิพระร่วงมีพื้นฐานจากการศึกษาค้นคว้า ควรใช้หลักฐานใด",choices:["ความยาวของเรื่อง", "จำนวนตัวละคร", "ความไพเราะของชื่อเรื่อง", "การระบุคัมภีร์ที่นำมาใช้ประกอบ"],ans:3,why:"การบอกแหล่งที่มาคือหลักฐานว่าค้นคว้า ตอนต้นเรื่องมีชื่อคัมภีร์ที่ใช้ประกอบราว 30 คัมภีร์ (เรื่องนี้ไม่มีในสไลด์) · เรื่องยาว ตัวละครเยอะ หรือชื่อเพราะ แต่งขึ้นเองโดยไม่ค้นคว้าก็ทำได้",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",q:"คำว่า พระร่วง ในชื่อเรื่อง หมายถึงใคร",choices:["พระสงฆ์ผู้ถวายเทศน์ในสุโขทัย", "พระมารดาของกษัตริย์สุโขทัย", "กษัตริย์พระองค์แรกของสุโขทัย", "กษัตริย์ทุกพระองค์ในสมัยสุโขทัย"],ans:3,why:"พระร่วงเป็นคำเรียกกษัตริย์ทุกพระองค์ในสมัยสุโขทัย [ส.2] จึงไม่ใช่ชื่อเฉพาะของใครคนเดียว · คนมักจำผิดว่าเป็นกษัตริย์พระองค์แรก · พระมารดาคือผู้ที่พญาลิไทตั้งใจเทศน์โปรด ไม่ใช่ความหมายของคำนี้",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",q:"ถ้าแปลชื่อ เตภูมิกถา ทีละส่วน ข้อใดตรงที่สุด",choices:["เรื่องราวของทวีปทั้งสี่", "บทสวดของชาวเมืองทั้งสี่", "คำสอนของกษัตริย์ทั้งสาม", "เรื่องราวของดินแดนทั้งสาม"],ans:3,why:"เต แปลว่าสาม ภูมิ แปลว่าดินแดน [ส.2] ส่วนกถา แปลว่าถ้อยคำหรือเรื่อง · ทวีปทั้งสี่อยู่ในเรื่องจริง แต่เป็นส่วนย่อยของโลกมนุษย์ ไม่ใช่ความหมายของชื่อ · คำว่าภูมิไม่ได้แปลว่ากษัตริย์หรือเมือง",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",q:"ไตรภูมิพระร่วงเปิดเรื่องด้วยสิ่งใด",choices:["บทไหว้ครูภาษาสันสกฤต", "คำประกาศภาษาขอม", "บทชมเมืองภาษาไทย", "คาถานมัสการภาษาบาลี"],ans:3,why:"เนื้อเรื่องเริ่มต้นด้วยคาถานมัสการ เป็นภาษาบาลี [ส.4] จำง่าย ๆ ว่าเป็นหนังสือธรรมะ จึงเริ่มด้วยการไหว้พระเป็นภาษาของพระไตรปิฎก · อีกสามข้อไม่มีในเรื่อง",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",q:"ข้อใดบอกรูปแบบการแต่งไตรภูมิพระร่วงได้ถูกต้อง",choices:["ร้อยแก้วที่มีคำคล้องจอง", "ร้อยกรองประเภทกลอนแปด", "ร้อยกรองประเภทโคลงสี่", "ร้อยแก้วที่เป็นบทสนทนา"],ans:0,why:"เป็นคำประพันธ์ประเภทร้อยแก้ว ภาษาไพเราะ มีสัมผัสคล้องจองกัน [ส.18] · คนพลาดเพราะเห็นว่าคล้องจองแล้วคิดว่าเป็นร้อยกรอง แต่ไม่มีฉันทลักษณ์บังคับแบบกลอนหรือโคลง · เรื่องนี้ใช้การบรรยาย ไม่ใช่บทสนทนา",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",q:"เหตุใดผู้แต่งจึงบอกว่าทั้งสามภูมิเป็นดินแดนที่ไม่น่าอยู่",choices:["เพราะทุกภูมิไม่มีคนทำบุญ", "เพราะทุกภูมิมีแต่การลงโทษ", "เพราะทุกภูมิมีแต่ความไม่เที่ยง", "เพราะทุกภูมิไม่มีความสวยงาม"],ans:2,why:"ในสไลด์ใช้คำว่ามีแต่อนิจจลักษณะ คือไม่เที่ยง [ส.3] แม้สวรรค์จะสบายก็ยังต้องหมดไป · การลงโทษมีแค่ในอบายภูมิ · สวรรค์มีทั้งคนทำบุญและความสวยงาม แต่ก็ยังไม่ใช่ที่สุดท้าย",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",q:"เพื่อนเขียนรายงานว่า ผู้แต่งอยากให้คนอ่านตั้งเป้าหมายสูงสุดไว้ที่การเกิดบนสวรรค์ ควรแก้ตรงไหน",choices:["แก้เป้าหมายสูงสุดเป็นอรูปภูมิ", "แก้คนอ่านเป็นพระสงฆ์เท่านั้น", "แก้เป้าหมายสูงสุดเป็นนิพพาน", "แก้คนอ่านเป็นกษัตริย์เท่านั้น"],ans:2,why:"โลกที่สงบสุขที่สุดคือแดนนิพพาน [ส.3] สวรรค์ยังอยู่ในไตรภูมิ จึงยังไม่เที่ยง · อรูปภูมิสูงกว่าสวรรค์ก็จริง แต่ก็ยังอยู่ในไตรภูมิเหมือนกัน · ผู้อ่านคือประชาชนทั่วไป ไม่ได้จำกัดแค่พระหรือกษัตริย์",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",q:"พระมหาธรรมราชาที่ ๑ กับพญาลิไท เกี่ยวข้องกันอย่างไร",choices:["เป็นพ่อกับลูกชาย", "เป็นบุคคลคนเดียวกัน", "เป็นอาจารย์กับศิษย์", "เป็นพี่ชายกับน้องชาย"],ans:1,why:"พระมหาธรรมราชาที่ ๑ คือพระนามของพญาลิไท [ส.2] ข้อสอบอาจใช้ชื่อไหนก็ได้ และบางที่สะกดว่า ลิไทย · ถ้าคิดว่าเป็นสองคนจะตอบข้อผู้แต่งผิดทันที",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"tf",q:"ไตรภูมิกถากับเตภูมิกถาเป็นหนังสือคนละเล่มกัน",ans:false,why:"เป็นเล่มเดียวกัน ไตรกับเตแปลว่าสามทั้งคู่ [ส.2] ภายหลังเรียกว่าไตรภูมิพระร่วง",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"tf",q:"ผู้แต่งเรื่องนี้ตั้งใจทั้งเทศน์โปรดพระมารดาและสอนประชาชน",ans:true,why:"เป็นจุดประสงค์สองข้อแรกในสไลด์ [ส.3] ข้อที่สามคือชี้ว่าไตรภูมิไม่เที่ยง นิพพานสงบสุขที่สุด",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"tf",q:"ไตรภูมิพระร่วงเป็นวรรณคดีที่แต่งขึ้นในสมัยอยุธยา",ans:false,why:"แต่งในสมัยสุโขทัย และสไลด์ระบุว่าเป็นวรรณคดีไทยเรื่องแรกที่แต่งขึ้นในสมัยนั้น [ส.2]",topic:"p1",topicName:"① ที่มาของเรื่อง"},
+{type:"choice",old:1,q:"นักเรียนจัดนรกและโลกมนุษย์เป็นคนละภูมิในไตรภูมิ ข้อใดเป็นคำอธิบายที่เหมาะสม",choices:["ทั้งสองอยู่ในกามภูมิ", "นรกอยู่ในอรูปภูมิ", "มนุษย์อยู่ในรูปภูมิ", "ทั้งสองอยู่นอกไตรภูมิ"],ans:0,why:"กามภูมิมี 2 ฝ่าย มนุษย์อยู่ฝ่ายสุคติ นรกอยู่ฝ่ายอบาย แต่เป็นกามภูมิทั้งคู่ [ส.5] · รูปภูมิกับอรูปภูมิเป็นที่อยู่ของพรหมเท่านั้น [ส.6] · สิ่งที่อยู่นอกไตรภูมิคือนิพพาน",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",old:1,q:"ความเชื่อว่าการกระทำส่งผลต่อภพภูมิ สะท้อนระบบความคิดใด",choices:["ชาติกำเนิดกำหนดทุกอย่าง", "ทรัพย์สินกำหนดคุณธรรม", "กฎแห่งกรรม", "ความบังเอิญกำหนดชีวิต"],ans:2,why:"ทำบุญรักษาศีลจะได้ขึ้นสวรรค์ ทำบาปจะตกนรก [ส.19] คือทำอะไรได้ผลอย่างนั้น · ถ้าเชื่อว่าชาติกำเนิด ทรัพย์สิน หรือความบังเอิญกำหนด การกระทำก็จะไม่มีผลเลย ซึ่งตรงข้ามกับเรื่องนี้",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"เทวดาชั้นดาวดึงส์อยู่ในส่วนใดของไตรภูมิ",choices:["กามภูมิฝ่ายสุคติ", "กามภูมิฝ่ายอบาย", "อรูปภูมิชั้นพรหม", "รูปภูมิชั้นพรหม"],ans:0,why:"ดาวดึงส์เป็นหนึ่งในสวรรค์ 6 ชั้น อยู่ในสุคติภูมิของกามภูมิ [ส.5] · ฝ่ายอบายคือนรก เปรต ดิรัจฉาน อสุรกาย · รูปภูมิและอรูปภูมิเป็นของพรหม ไม่ใช่เทวดาสวรรค์ 6 ชั้น",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"ผู้ที่มีแต่จิต ไม่มีร่างกาย ควรอยู่ในภูมิใด",choices:["อสุรกายภูมิ", "สวรรคภูมิ", "รูปภูมิ", "อรูปภูมิ"],ans:3,why:"อ แปลว่าไม่ อรูปภูมิจึงเป็นโลกของพรหมที่ไม่มีรูป มีแต่จิตหรือวิญญาณ [ส.6] · รูปภูมิเป็นพรหมที่ยังมีรูป · สวรรคภูมิและอสุรกายภูมิอยู่ในกามภูมิ",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"จำนวนชั้นของรูปภูมิและอรูปภูมิ เรียงตามลำดับ คือข้อใด",choices:["6 และ 16", "4 และ 16", "16 และ 6", "16 และ 4"],ans:3,why:"รูปภูมิ 16 ชั้น เรียกโสฬสพรหม อรูปภูมิ 4 ชั้น [ส.6] · เลข 6 คือจำนวนชั้นของสวรรค์ ไม่ใช่ของพรหม · จำว่ามีรูปอยู่ได้หลายชั้น ไม่มีรูปเหลือน้อยชั้น",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"คำว่า ฉกามาพจร บอกให้รู้ว่าสวรรค์มีกี่ชั้น",choices:["หกชั้น", "สิบเอ็ดชั้น", "สิบหกชั้น", "สี่ชั้น"],ans:0,why:"ฉ แปลว่าหก ฉกามาพจรภูมิจึงมี 6 แห่ง [ส.5] · สี่คืออบายภูมิหรืออรูปภูมิ · สิบเอ็ดคือกามภูมิทั้งหมด · สิบหกคือรูปภูมิ",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"ข้อใดเป็นอบายภูมิทั้งหมด",choices:["นรก เปรต อสุรกาย", "นรก เปรต มนุษย์", "ดุสิต นรก ดิรัจฉาน", "พรหม เปรต อสุรกาย"],ans:0,why:"อบายภูมิมี 4 แห่ง นรก เปรต ดิรัจฉาน อสุรกาย [ส.5] · มนุษย์และดุสิตเป็นสุคติภูมิ · พรหมอยู่ในรูปภูมิหรืออรูปภูมิ",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"เพื่อนบอกว่า พรหมอยู่บนสวรรค์ชั้นดุสิต ควรแก้ว่าอย่างไร",choices:["พรหมอยู่ในกามภูมิและรูปภูมิ", "พรหมอยู่ในรูปภูมิและอรูปภูมิ", "พรหมอยู่ในสวรรคภูมิและอรูปภูมิ", "พรหมอยู่ในสุคติภูมิและอบายภูมิ"],ans:1,why:"พรหมที่มีรูปอยู่ในรูปภูมิ พรหมที่ไม่มีรูปอยู่ในอรูปภูมิ [ส.6] · ดุสิตเป็นสวรรค์ในกามภูมิ ผู้ที่อยู่ในกามภูมิยังติดในกามกิเลส [ส.5] ข้อที่มีกามภูมิ สุคติภูมิ หรือสวรรคภูมิจึงผิดหมด",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"มนุสสภูมิกับสวรรคภูมิเหมือนกันตรงไหน",choices:["เป็นฝ่ายเสื่อมของกามภูมิ", "เป็นแดนที่พ้นความตายแล้ว", "เป็นฝ่ายเจริญของกามภูมิ", "เป็นที่อยู่ของโสฬสพรหม"],ans:2,why:"ทั้งสองเป็นสุคติภูมิ คือฝ่ายเจริญ [ส.5] · ฝ่ายเสื่อมคืออบายภูมิ · โสฬสพรหมอยู่ในรูปภูมิ · ผู้ที่พ้นการเวียนว่ายตายเกิดคือผู้ที่ถึงนิพพาน [ส.7]",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"แดนใดอยู่นอกไตรภูมิ",choices:["แดนพรหม", "แดนสวรรค์", "แดนเปรต", "แดนนิพพาน"],ans:3,why:"นิพพานคือการพ้นจากการเวียนว่ายตายเกิดในไตรภูมิ [ส.7] จึงไม่ใช่ชั้นหนึ่งของไตรภูมิ · พรหมอยู่ในรูปภูมิและอรูปภูมิ · สวรรค์และเปรตอยู่ในกามภูมิ",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"ถ้านับทุกแห่งในกามภูมิรวมกัน จะได้กี่แห่ง",choices:["11 แห่ง", "31 แห่ง", "20 แห่ง", "10 แห่ง"],ans:0,why:"สวรรค์ 6 + มนุษย์ 1 + อบาย 4 = 11 (ตัวเลขแต่ละส่วนจาก [ส.5]) · ได้ 10 แปลว่าลืมโลกมนุษย์ · 20 คือรูปภูมิ 16 รวมอรูปภูมิ 4 · 31 คือรวมทั้งสามภูมิ",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"เหตุการณ์ใดตรงกับความหมายของ อนิจจลักษณะ มากที่สุด",choices:["ชาวนาหว่านข้าวแล้วได้ข้าว", "เด็กช่วยคุณตาถือของข้ามถนน", "คนขยันได้คะแนนดีกว่าคนอื่น", "ภูเขาสูงค่อย ๆ สึกไปตามเวลา"],ans:3,why:"อนิจจลักษณะคือความไม่เที่ยง สิ่งต่าง ๆ เปลี่ยนแปลงตลอด [ส.3, 7] ภูเขาที่ดูมั่นคงก็ยังเปลี่ยน · คนขยันได้ผลดีและหว่านข้าวได้ข้าวเป็นเรื่องเหตุกับผลแบบกฎแห่งกรรม · ช่วยคุณตาเป็นเรื่องความมีน้ำใจ",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"tf",q:"ในกามภูมิ นรกภูมิเป็นภูมิที่ต่ำที่สุด",ans:true,why:"สไลด์เขียนกำกับนรกภูมิว่าภูมิต่ำที่สุด [ส.5]",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"tf",q:"เทวดาในสวรรค์หกชั้นพ้นจากกามกิเลสแล้ว",ans:false,why:"สวรรค์หกชั้นอยู่ในกามภูมิ ซึ่งเป็นโลกของผู้ที่ยังติดอยู่ในกามกิเลส [ส.5] เทวดาจึงยังไม่พ้น",topic:"p2",topicName:"② โลกทั้งสาม"},
+{type:"choice",q:"สิ่งใดเป็นศูนย์กลางของทวีปทั้งสี่",choices:["เขาพระสุเมรุ", "แม่น้ำสีทันดร", "เขาไกรลาส", "ป่าหิมพานต์"],ans:0,why:"มนุสสภูมิมี 4 ทวีป มีเขาพระสุเมรุเป็นศูนย์กลาง [ส.8] · เขาไกรลาสเป็นที่ประทับของพระอิศวรในคติพราหมณ์ · ป่าหิมพานต์และสีทันดรเป็นชื่อในจักรวาลเดียวกัน แต่ไม่ใช่ศูนย์กลางของทวีป",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",q:"มนุษย์หน้ากลม ตอนบนโค้งตัดลงมาเหมือนบาตร อายุราว 700 ปี อยู่ทวีปใด",choices:["บูรพวิเทหทวีป", "อุตตรกุรุทวีป", "ชมพูทวีป", "อมรโคยานทวีป"],ans:0,why:"เป็นลักษณะของบูรพวิเทหทวีป ทางตะวันออก [ส.10] · อุตตรกุรุหน้าสี่เหลี่ยม 1,000 ปี · อมรโคยานหน้าพระจันทร์ครึ่งดวง 500 ปี · ชมพูทวีปหน้ารูปไข่ อายุไม่แน่นอน",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",q:"ชมพูทวีปอยู่ทางทิศใดของเขาพระสุเมรุ",choices:["ทิศใต้", "ทิศเหนือ", "ทิศตะวันออก", "ทิศตะวันตก"],ans:0,why:"ชมพูทวีปอยู่ทิศใต้ [ส.12] · เหนือคืออุตตรกุรุ ตะวันออกคือบูรพวิเทห ตะวันตกคืออมรโคยาน",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",q:"นักเรียนออกแบบตัวละครหน้าเป็นพระจันทร์ครึ่งดวง ควรให้บ้านเกิดอยู่ทิศใดของเขาพระสุเมรุ",choices:["ทิศใต้", "ทิศเหนือ", "ทิศตะวันตก", "ทิศตะวันออก"],ans:2,why:"ข้อนี้ต้องคิดสองขั้น หน้าพระจันทร์ครึ่งดวงคือคนอมรโคยาน และอมรโคยานอยู่ทิศตะวันตก [ส.11] · ตะวันออกหน้ากลม เหนือหน้าสี่เหลี่ยม ใต้หน้ารูปไข่",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",q:"คนที่ฝันอยากมีชีวิตแบบไม่ต้องทำงาน อาหารเกิดขึ้นเองตามใจ ตรงกับคนในทวีปใด",choices:["ชมพูทวีป", "บูรพวิเทหทวีป", "อมรโคยานทวีป", "อุตตรกุรุทวีป"],ans:3,why:"คนอุตตรกุรุไม่ต้องทำงาน กับข้าวและที่นอนเกิดขึ้นตามใจปรารถนา [ส.9] · อีกสามทวีป สไลด์ไม่ได้บอกว่ามีแบบนี้",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",q:"อายุของคนชมพูทวีปไม่เท่ากันเพราะอะไร",choices:["ขึ้นอยู่กับระยะจากเขาพระสุเมรุ", "ขึ้นอยู่กับทิศที่ตั้งบ้านเรือน", "ขึ้นอยู่กับบุญกรรมที่ทำ", "ขึ้นอยู่กับรูปหน้าที่ได้มา"],ans:2,why:"อายุขัยไม่แน่นอนขึ้นอยู่กับการทำบุญหรือทำกรรม [ส.12] · รูปหน้าและทิศใช้แยกว่าเป็นคนทวีปไหน ไม่ได้กำหนดอายุของแต่ละคน · เรื่องระยะจากเขาไม่มีในเนื้อเรื่อง",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",q:"ชมพูทวีปพิเศษกว่าอีกสามทวีปอย่างไร",choices:["เป็นที่ที่คนไม่แก่ชราเลย", "เป็นที่ตั้งของสวรรค์หกชั้น", "เป็นที่เกิดของพระพุทธเจ้า", "เป็นที่ที่คนอายุยืนที่สุด"],ans:2,why:"ชมพูทวีปเป็นที่เกิดของพระพุทธเจ้า พระจักรพรรดิราช และพระอรหันต์ [ส.12] · อายุยืนที่สุดและเป็นหนุ่มสาวเสมอคืออุตตรกุรุ [ส.9] · สวรรค์เป็นคนละส่วนกับโลกมนุษย์",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",q:"ข้อใดเรียงทวีปตามอายุคนจากมากไปน้อยได้ถูกต้อง",choices:["อมรโคยาน บูรพวิเทห อุตตรกุรุ", "อุตตรกุรุ อมรโคยาน บูรพวิเทห", "อุตตรกุรุ บูรพวิเทห อมรโคยาน", "บูรพวิเทห อุตตรกุรุ อมรโคยาน"],ans:2,why:"1,000 → 700 → 500 ปี [ส.13] · จำทิศแทนก็ได้ เหนือ → ออก → ตก · ชมพูทวีปไม่อยู่ในการเรียงเพราะอายุไม่แน่นอน",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",q:"ข้อใดจับคู่ทวีปกับรูปหน้าไม่ถูกต้อง",choices:["อมรโคยานทวีป หน้าครึ่งดวง", "ชมพูทวีป หน้าสี่เหลี่ยม", "อุตตรกุรุทวีป หน้าสี่เหลี่ยม", "บูรพวิเทหทวีป หน้ากลม"],ans:1,why:"ชมพูทวีปหน้ารูปไข่ ส่วนหน้าสี่เหลี่ยมเป็นของอุตตรกุรุ [ส.13] · โจทย์ถามข้อที่ไม่ถูกต้อง อย่ารีบเลือกข้อแรกที่เห็นว่าถูก",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",q:"ตามตัวบท ช่วงใดที่อายุของคนชมพูทวีปจะยืนขึ้น",choices:["ช่วงที่คนย้ายไปอยู่ทวีปอื่นมากขึ้น", "ช่วงที่คนเกิดน้อยและตายน้อยลง", "ช่วงที่คนมีศีลและยำเกรงผู้ใหญ่", "ช่วงที่คนมีทรัพย์สินเงินทองมาก"],ans:2,why:"ตัวบทว่าเมื่อคนมีศีล ทำบุญ ยำเกรงผู้เฒ่าผู้แก่พ่อแม่ อายุก็เจริญขึ้น เมื่อไม่ทำก็ถอยลง (ไม่อยู่ในสไลด์) · เรื่องย้ายทวีป ทรัพย์สิน หรือจำนวนคนเกิด ไม่มีในตัวบท",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",q:"ตามตัวบท เหตุใดคนในอีกสามทวีปจึงมีอายุคงที่",choices:["มีพระพุทธเจ้าคุ้มครอง", "รักษาศีลห้าอยู่ตลอด", "กินอาหารทิพย์ทุกวัน", "อยู่ห่างไกลจากนรก"],ans:1,why:"ตัวบทว่าคนสามทวีปนั้นอยู่ในปัญจศีลทุกเมื่อ คือรักษาศีลห้าไม่ขาด อายุจึงไม่ขึ้นไม่ลง · พระพุทธเจ้าเกิดในชมพูทวีป ไม่ใช่สามทวีปนั้น · อีกสองข้อไม่มีในเรื่อง",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"tf",q:"คนอุตตรกุรุทวีปแก่ชราลงเรื่อย ๆ ตามอายุเหมือนคนชมพูทวีป",ans:false,why:"คนอุตตรกุรุเป็นหนุ่มสาวอยู่เสมอ [ส.9]",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"tf",q:"ทวีปทั้งสี่เป็นส่วนหนึ่งของมนุสสภูมิ",ans:true,why:"มนุสสภูมิคือโลกแห่งมนุษย์ ประกอบด้วยดินแดน 4 ทวีป [ส.8] ไม่ใช่เฉพาะชมพูทวีปที่เราอยู่",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"tf",q:"คนในบูรพวิเทหทวีปอายุราว 700 ปีเท่ากันทุกคน",ans:true,why:"ตารางในสไลด์เขียนว่า 700 ปีเท่ากัน [ส.13] ทวีปเดียวที่อายุไม่แน่นอนคือชมพูทวีป",topic:"p3",topicName:"③ ทวีปทั้งสี่"},
+{type:"choice",old:1,q:"หากจัดแผนภาพพัฒนาการตามคติในเรื่อง โดยวางเปสิไว้ก่อนฆนะ ขั้นใดควรอยู่ก่อนเปสิทันที",choices:["อัมพุทะ", "กลละ", "เบญจสาขาหูด", "ฆนะ"],ans:0,why:"ลำดับคือ กลละ → อัมพุทะ → เปสิ → ฆนะ → เบญจสาขาหูด [ส.14–15] · กลละอยู่ก่อนเปสิจริง แต่ไม่ใช่ทันที มีอัมพุทะคั่น · ฆนะและเบญจสาขาหูดอยู่หลังเปสิ",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",old:1,q:"ภาพจำลองตามคำบรรยายเรื่องเบญจสาขาหูดควรแสดงลักษณะใด",choices:["ก้อนเนื้อที่มีปุ่มหูและตา", "ก้อนเนื้อที่ไม่มีส่วนยื่น", "ก้อนเนื้อที่มีส่วนยื่นสำหรับศีรษะ แขน และขารวม 5 แห่ง", "ก้อนเนื้อที่มีอวัยวะครบสมบูรณ์"],ans:2,why:"เบญจแปลว่าห้า มีปุ่มแตกออกมา 5 ปุ่ม คือ แขน 2 ขา 2 หัว 1 [ส.14] · ก้อนที่ไม่มีส่วนยื่นคือฆนะ · อวัยวะครบคือ 42 วัน · เรื่องปุ่มหูและตาไม่มีในคำบรรยาย",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",old:1,q:"การนำคำว่า กลละ ไปเปรียบกับไซโกตในปัจจุบัน ควรระมัดระวังเรื่องใด",choices:["ต้องถือว่าเป็นศัพท์ชีววิทยาคำเดียวกัน", "ควรเปรียบเทียบเพียงแนวคิดเรื่องระยะแรกของการกำเนิด", "ต้องปฏิเสธคุณค่าทางวรรณคดีทั้งหมด", "ควรใช้แทนกันในตำราแพทย์"],ans:1,why:"ทั้งสองคำคล้ายกันแค่เป็นจุดเริ่มต้นของชีวิต แต่กลละมาจากคติพุทธศาสนา ไซโกตมาจากการศึกษาเซลล์ · จะถือเป็นคำเดียวกันหรือใช้แทนกันในตำราแพทย์จึงไม่ได้ · แต่ก็ไม่จำเป็นต้องปฏิเสธคุณค่าของวรรณคดี",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",old:1,q:"หากคำบรรยายตามคติในเรื่องเปลี่ยนจากกลละไปเป็นสภาพคล้ายน้ำล้างเนื้อ แสดงว่าเข้าสู่ระยะใด",choices:["ฆนะ", "เปสิ", "อัมพุทะ", "เบญจสาขาหูด"],ans:2,why:"อัมพุทะคือวันที่ 7 เป็นเหมือนน้ำล้างเนื้อ [ส.14] · เปสิเป็นชิ้นเนื้อ ฆนะเป็นก้อนเนื้อ เบญจสาขาหูดมีปุ่ม 5 ปุ่ม",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",q:"เมื่อครบ 21 วัน สภาพในครรภ์เปรียบกับสิ่งใด",choices:["น้ำล้างเนื้อสด", "ไข่ไก่ใบหนึ่ง", "กิ่งไม้ห้ากิ่ง", "ตะกั่วติดก้นหม้อ"],ans:1,why:"21 วันคือฆนะ เป็นก้อนเนื้อขนาดใหญ่คล้ายไข่ไก่ [ส.14] · ตะกั่วติดในหม้อคือเปสิ 14 วัน · น้ำล้างเนื้อคืออัมพุทะ 7 วัน · ห้ากิ่งคือเบญจสาขาหูด 28 วัน",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",q:"คำบรรยายว่า เป็นชิ้นเนื้อขนาดเล็ก คล้ายก้อนตะกั่วที่เชื่อมติดในหม้อ ตรงกับระยะใด",choices:["กลละ", "อัมพุทะ", "ฆนะ", "เปสิ"],ans:3,why:"เปสิคือชิ้นเนื้อ อยู่ที่ 14 วัน [ส.14] · ฆนะเป็นก้อนใหญ่คล้ายไข่ไก่ ไม่ใช่ตะกั่ว · กลละเล็กจนเทียบกับเส้นผม · อัมพุทะยังเป็นน้ำ",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",q:"ข้อใดเรียงลำดับได้ถูกต้อง",choices:["อัมพุทะ เปสิ กลละ ฆนะ", "อัมพุทะ กลละ ฆนะ เปสิ", "กลละ เปสิ อัมพุทะ ฆนะ", "กลละ อัมพุทะ เปสิ ฆนะ"],ans:3,why:"จุดเล็ก → น้ำ → ชิ้น → ก้อน [ส.15] จำย่อว่า ก อ ป ฆ บ · ข้อที่สลับเปสิขึ้นก่อนอัมพุทะผิดเพราะต้องเป็นน้ำก่อนจึงข้นเป็นชิ้น",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",q:"ทารกเริ่มมีฝ่ามือและนิ้วมือเมื่อครบกี่วัน",choices:["28 วัน", "35 วัน", "42 วัน", "21 วัน"],ans:1,why:"35 วันเริ่มมีฝ่ามือ นิ้วมือ และนิ้วเท้า [ส.14] · 21 วันยังเป็นก้อน · 28 วันมีแค่ปุ่มห้าปุ่ม · 42 วันจึงมีขนและเล็บ",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",q:"สิ่งใดเพิ่มขึ้นมาในช่วงวันที่ 35 ถึงวันที่ 42",choices:["หัวและลำตัว", "ขนและเล็บ", "แขนและขา", "ฝ่ามือและนิ้ว"],ans:1,why:"ครบ 42 วันเริ่มมีขน เล็บเท้า เล็บมือ อวัยวะครบถ้วน [ส.14] · ปุ่มแขน ขา และหัวมีตั้งแต่ 28 วัน · ฝ่ามือและนิ้วมีตั้งแต่ 35 วัน",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",q:"กลละมีขนาดเท่าใดเมื่อเทียบกับเส้นผม",choices:["1 ใน 42 ส่วน", "1 ใน 256 ส่วน", "1 ใน 84 ส่วน", "1 ใน 184 ส่วน"],ans:1,why:"ขนาด 1/256 ของเส้นผม [ส.14] · 184 คือจำนวนรูปทั้งร่าง · 84 คือรูปส่วนบน · 42 คือจำนวนวันที่อวัยวะครบ เลขพวกนี้มาจากเรื่องเดียวกัน จึงสลับกันง่าย",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",q:"ถ้านับจากปฏิสนธิมาแล้ว 30 วัน ทารกตามคติในเรื่องควรมีลักษณะใด",choices:["มีปุ่มห้าปุ่มแต่ยังไม่มีนิ้ว", "เป็นก้อนเรียบยังไม่มีปุ่ม", "มีนิ้วครบแต่ยังไม่มีเล็บ", "มีขนและเล็บครบแล้ว"],ans:0,why:"30 วันอยู่ระหว่าง 28 กับ 35 จึงผ่านเบญจสาขาหูดมาแล้ว แต่ยังไม่ถึงช่วงมีนิ้ว [ส.14] · ก้อนเรียบคือ 21–27 วัน · มีนิ้วแต่ยังไม่มีเล็บคือ 35–41 วัน · ขนและเล็บครบคือ 42 วัน",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",q:"ร่างกายช่วงใดมีจำนวนรูปมากที่สุดใน 184 ประการ",choices:["คอถึงสะดือ", "ไหล่ถึงปลายนิ้ว", "หัวถึงคอ", "สะดือถึงฝ่าเท้า"],ans:2,why:"ส่วนบนตั้งแต่หัวถึงคอมี 84 ส่วน ส่วนกลางและส่วนล่างมี 50 เท่ากัน [ส.16] · ไหล่ถึงปลายนิ้วไม่ได้แยกเป็นส่วนหนึ่งในเรื่อง",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",q:"คำใดบอกจำนวนเท่ากับคำว่า เบญจ ใน เบญจสาขาหูด",choices:["จตุปัจจัย", "อัฐบริขาร", "ปัญจวัคคีย์", "ทศพิธราชธรรม"],ans:2,why:"เบญจกับปัญจแปลว่าห้าเหมือนกัน ปัญจวัคคีย์คือพระสาวกกลุ่มแรก 5 รูป · อัฐ คือแปด · ทศ คือสิบ · จตุ คือสี่",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"tf",q:"ฆนะมีขนาดใหญ่กว่าเปสิ",ans:true,why:"เปสิเป็นชิ้นเนื้อที่ยังเล็ก ส่วนฆนะเป็นก้อนเนื้อขนาดใหญ่ [ส.14]",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"tf",q:"อัมพุทะเป็นชื่อเรียกสภาพแรกสุดเมื่อปฏิสนธิ",ans:false,why:"สภาพแรกสุดคือกลละ ส่วนอัมพุทะเกิดเมื่อครบ 7 วัน [ส.14]",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"tf",q:"รูปส่วนกลางกับส่วนล่างของร่างกายมีจำนวนเท่ากัน",ans:true,why:"ส่วนกลาง 50 ส่วนล่าง 50 [ส.16] ส่วนบนมากกว่าคือ 84",topic:"p4",topicName:"④ กำเนิดมนุษย์"},
+{type:"choice",old:1,q:"คำบรรยายทารกในครรภ์เปรียบกับคนเมาเหล้า ช่วยให้เข้าใจสภาพใด",choices:["ความอิ่มเอม", "ความสงบนิ่ง", "ความแข็งแรง", "ความโคลงเคลงไม่มั่นคง"],ans:3,why:"ตัวบทว่าเวลาแม่เดินหรือพลิกตัว ลูกในท้องก็โคลงเคลงเหมือนคนเมาเหล้า คนเมาทรงตัวไม่ได้ · ความสงบนิ่งและความแข็งแรงตรงข้ามกับคนเมา · ความอิ่มเอมไม่ตรง เพราะตอนนั้นกำลังเล่าเรื่องความเจ็บ",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",old:1,q:"เหตุใดผู้แต่งจึงบรรยายความลำบากตั้งแต่ก่อนคลอดอย่างละเอียด",choices:["เพื่อให้ตระหนักถึงทุกข์ที่สัมพันธ์กับการเกิด", "เพื่อแนะนำวิธีรักษาโรค", "เพื่อสอนการเลี้ยงทารกโดยตรง", "เพื่อแสดงว่าความสุขไม่มีอยู่เลย"],ans:0,why:"เรื่องนี้ต้องการให้เห็นว่าการเกิดเป็นมนุษย์เป็นทุกข์อย่างหนึ่ง [ส.18] · ไม่มีวิธีรักษาโรคหรือเลี้ยงเด็กในเรื่อง · ข้อสุดท้ายพูดเกินไป เพราะเรื่องนี้บอกว่ามีความสุขแท้จริง คือนิพพาน",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",old:1,q:"ข้อความโบราณที่กล่าวถึงเด็กคลอดเมื่ออยู่ในครรภ์เจ็ดเดือนว่าไม่ทนแดดฝน ควรสรุปอย่างไร",choices:["เด็กทุกคนจะมีโรคประจำตัว", "เด็กจะไม่เติบโตอีกเลย", "เป็นข้อกำหนดทางการแพทย์ปัจจุบัน", "ผู้แต่งบรรยายว่าเด็กอาจไม่แข็งแรง"],ans:3,why:"ตัวบทว่าเลี้ยงได้ แต่ไม่กล้าแข็ง ไม่ทนแดดทนฝน ให้สรุปเท่าที่ผู้แต่งบรรยาย · ทุกคนมีโรคประจำตัวและไม่โตอีกเลย พูดเกินตัวบท · ข้อความโบราณไม่ใช่กฎทางการแพทย์",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"เด็กคลอดออกมาแล้วตัวเย็นและมีรอยยิ้ม ตามความเชื่อในเรื่องมาจากที่ใด",choices:["สวรรค์", "แดนเปรต", "นรก", "แดนอสุรกาย"],ans:0,why:"เด็กที่หัวเราะ มีรอยยิ้ม และตัวเย็น มาจากสวรรค์ [ส.17] · มาจากนรกตัวร้อนและร้องไห้ · ตัวบทบอกว่าผู้ที่มาจากแดนเปรตก็ร้องไห้เช่นกัน · แดนอสุรกายไม่ได้กล่าวถึงในตอนนี้",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"ตามตัวบท เด็กที่มาจากนรกร้องไห้เมื่อคลอดเพราะอะไร",choices:["หิวเพราะไม่ได้กินน้ำนม", "นึกถึงความลำบากที่ผ่านมา", "ยังจำหน้าแม่ของตนไม่ได้", "กลัวแสงสว่างนอกครรภ์"],ans:1,why:"ตัวบทว่าคนที่มาจากนรกหรือเปรตคำนึงถึงความลำบากนั้น ออกมาจึงร้องไห้ ส่วนคนที่มาจากสวรรค์คำนึงถึงความสุขจึงหัวเราะ · อีกสามข้อเป็นเหตุผลที่คิดเองจากชีวิตจริง ไม่มีในตัวบท",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"ลูกทราย ในคำเปรียบของเรื่องนี้คืออะไร",choices:["ลูกปลาตามหาดทราย", "ก้อนทรายเม็ดเล็ก", "ลูกสัตว์จำพวกกวาง", "ลูกนกที่ตกจากรัง"],ans:2,why:"ทรายในที่นี้คือเนื้อทราย สัตว์จำพวกกวาง ลูกที่พึ่งออกมายังบอบบางและโคลงเคลง · ถ้าแปลว่าทรายที่พื้นจะไม่เข้ากับคำว่า พึ่งออก ในตัวบท · ปลาและนกไม่มีในคำเปรียบนี้",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"การเปรียบทารกกับลิงที่นั่งในโพรงไม้ตอนฝนตก เน้นภาพใด",choices:["ท่าปีนป่ายคล่องแคล่ว", "การแย่งอาหารกันกิน", "เสียงร้องดังไม่หยุด", "ท่านั่งคู้ตัวกำมือ"],ans:3,why:"ตัวบทว่าทารกนั่งยอง กำมือ คู้ตัว เหมือนลิงที่นั่งกำมือซึมเซาอยู่ในโพรงไม้เมื่อฝนตก · ลิงปกติปีนป่ายและร้องเสียงดัง คนจึงหลงตอบ แต่ภาพนี้เน้นลิงที่นั่งหลบฝน",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"คำเปรียบว่าเหมือนคนถูกขังในไหที่คับแคบ ช่วยให้เข้าใจเรื่องใด",choices:["เหยียดแขนขาไม่ได้", "อดอาหารมาหลายวัน", "มองไม่เห็นแสงเลย", "ไม่มีใครมาเยี่ยม"],ans:0,why:"ตัวบทบอกต่อทันทีว่าเหยียดตีนเหยียดมือไม่ได้ จุดที่เปรียบคือความคับแคบ · เรื่องมืดหรือไม่มีใครมาหา ตัวบทไม่ได้พูด · ทารกได้อาหารผ่านสายสะดือ จึงไม่ได้อดอาหาร",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"ตัวบทเปรียบสายก้านบัวกับส่วนใดของร่างกาย",choices:["กระดูกสันหลัง", "สายสะดือ", "เส้นผม", "หลอดลม"],ans:1,why:"ตัวบทว่าสายสะดือกลวงเหมือนสายก้านบัว อาหารที่แม่กินซึมผ่านเข้าไปถึงลูก · หลอดลมก็กลวง แต่ตัวบทว่าทารกในครรภ์ยังไม่ได้หายใจ · เส้นผมใช้เทียบขนาดของกลละ",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"ตามตัวบท เด็กที่คลอดเมื่ออยู่ในครรภ์หกเดือนเป็นอย่างไร",choices:["แข็งแรงตามปกติ", "ไม่รอดชีวิต", "รอดแต่ไม่แข็งแรง", "ตัวเย็นและหัวเราะ"],ans:1,why:"ตัวบทว่าหกเดือนไม่รอดเลยสักครั้ง · รอดแต่ไม่แข็งแรงคือเจ็ดเดือน อย่าสลับกัน · ตัวเย็นและหัวเราะเป็นเรื่องของเด็กที่มาจากสวรรค์ ไม่เกี่ยวกับอายุครรภ์",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"คำว่า ตืด และ เอือน ในตัวบทหมายถึงอะไร",choices:["ไฟธาตุในร่างกาย", "อาหารที่ย่อยแล้ว", "พยาธิในท้อง", "เลือดกับน้ำเหลือง"],ans:2,why:"ตืดและเอือนคือพยาธิ ตัวบทเปรียบว่าไต่ตัวทารกเหมือนหนอนในปลาเน่า · เลือด น้ำเหลือง อาหาร และไฟธาตุ มีในตัวบทเหมือนกัน แต่ใช้คำอื่นเรียก",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"คำเปรียบว่าเหมือนช้างถูกเข็นออกจากประตูเล็ก ใช้บรรยายช่วงใด",choices:["ตอนคลอดออกจากท้อง", "ตอนแรกมาปฏิสนธิ", "ตอนเริ่มมีแขนขา", "ตอนแม่กินอาหาร"],ans:0,why:"ภาพช้างตัวใหญ่ผ่านช่องแคบ สื่อว่าการคลอดคับแคบและเจ็บมาก · ตอนปฏิสนธิตัวเล็กมาก จึงเปรียบกับช้างไม่ได้ · ตอนแม่กินอาหารเปรียบเรื่องสายสะดือ · ตอนเริ่มมีแขนขาเปรียบกับหูด",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"ตามเรื่องกาลทั้งสาม ผู้ใดจำได้ตอนอยู่ในครรภ์ แต่ลืมตอนคลอด",choices:["พระอรหันต์", "พระโพธิสัตว์ชาติสุดท้าย", "เด็กที่มาจากนรก", "คนทั่วไป"],ans:0,why:"พระปัจเจกโพธิ พระอรหันต์ และพระอัครสาวก รู้ตัวสองกาลแรก แต่ลืมตอนคลอด · คนทั่วไปลืมทั้งสามกาล · พระโพธิสัตว์ในชาติที่จะตรัสรู้จำได้ครบสามกาล (เรื่องนี้ไม่อยู่ในสไลด์)",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",q:"หลานแรกเกิดตัวร้อนจัด ญาติบอกว่าเป็นเพราะมาจากนรก ควรทำอย่างไร",choices:["เปิดตำราโบราณหาวิธี", "รอให้ตัวเย็นลงเอง", "ทำบุญแทนการรักษา", "พาไปพบแพทย์โดยเร็ว"],ans:3,why:"ความเชื่อในเรื่องบอกให้เข้าใจความคิดของคนสมัยก่อน ใช้แทนการรักษาไม่ได้ เด็กแรกเกิดตัวร้อนต้องให้แพทย์ดู · รอเฉย ๆ หรือทำบุญแทนการรักษาเสี่ยงกับชีวิตเด็ก · ตำราโบราณไม่ใช่ข้อมูลทางการแพทย์ปัจจุบัน",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"tf",q:"ตัวบทบอกว่าทารกหายใจเข้าออกได้ตั้งแต่อยู่ในครรภ์",ans:false,why:"ตัวบทว่าอยู่ในท้องแม่ไม่เคยได้หายใจเข้าออก ออกจากท้องแม่แล้วจึงรู้หายใจ",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"tf",q:"ตามตัวบท ถ้าลูกในท้องมาจากนรก แม่ก็พลอยร้อนไปด้วย",ans:true,why:"ตัวบทว่าเนื้อแม่นั้นก็พลอยร้อนด้วย ส่วนลูกที่มาจากสวรรค์ แม่จะอยู่เย็นเป็นสุข",topic:"p5",topicName:"⑤ ในครรภ์ถึงวันคลอด"},
+{type:"choice",old:1,q:"เพื่อนรู้สึกท้อแท้หลังสอบไม่ผ่าน การนำข้อคิดเรื่องคุณค่าของชีวิตไปใช้ควรทำอย่างไร",choices:["ตำหนิว่าเพื่อนไม่อดทน", "รับฟัง ให้กำลังใจ และชวนขอความช่วยเหลือ", "บอกให้เก็บปัญหาไว้คนเดียว", "เปรียบเทียบกับคนที่ประสบความสำเร็จ"],ans:1,why:"เห็นคุณค่าของชีวิตจึงช่วยให้เพื่อนไปต่อได้ ในบทนี้มีงานเรื่องกำลังใจสร้างได้ด้วยตนเองด้วย [ส.21] · ตำหนิและเปรียบเทียบทำให้เพื่อนรู้สึกแย่ลง · เก็บไว้คนเดียวทำให้ไม่มีใครช่วย",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",old:1,q:"ข้อความใดใช้ภาพพจน์ชนิดเดียวกับการเปรียบทารกกับลูกทรายในไตรภูมิพระร่วง",choices:["ใจเขาสั่นดั่งใบไม้ต้องลม", "สายลมกระซิบกับต้นไม้", "เขาคือเสาหลักของบ้าน", "รอเธอนานเป็นพันปี"],ans:0,why:"ตัวบทใช้ว่า ดุจดังลูกทราย เป็นอุปมา ข้อที่มีคำว่า ดั่ง ก็เป็นอุปมา · สายลมกระซิบเป็นบุคคลวัต · เขาคือเสาหลักเป็นอุปลักษณ์ · นานเป็นพันปีเป็นอติพจน์",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",q:"ข้อความในตัวบทว่า แข็งเป็นก้อนดังไข่ไก่ ใช้ภาพพจน์ชนิดใด",choices:["อุปมา", "บุคคลวัต", "อติพจน์", "อุปลักษณ์"],ans:0,why:"มีคำว่า ดัง บอกว่าเหมือนไข่ไก่ จึงเป็นอุปมา · คำว่า เป็นก้อน ในประโยคนี้บอกสภาพ ไม่ได้เปรียบว่าเป็นไข่ จึงไม่ใช่อุปลักษณ์ · ไม่มีสิ่งของทำอย่างคน และไม่ได้พูดเกินจริง",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",q:"แม่คือร่มโพธิ์ร่มไทรของลูก ใช้ภาพพจน์ชนิดใด",choices:["อุปลักษณ์", "อติพจน์", "อุปมา", "บุคคลวัต"],ans:0,why:"มีคำว่า คือ บอกว่าแม่เป็นร่มโพธิ์ เปรียบสองสิ่งให้เป็นสิ่งเดียวกัน · ถ้าเปลี่ยนเป็น แม่เหมือนร่มโพธิ์ จะกลายเป็นอุปมา · บุคคลวัตต้องให้สิ่งไม่ใช่คนทำอย่างคน แต่แม่เป็นคนอยู่แล้ว",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",q:"ดวงจันทร์ยิ้มให้คนที่เดินกลับบ้าน ใช้ภาพพจน์ชนิดใด",choices:["อุปลักษณ์", "บุคคลวัต", "อุปมา", "อติพจน์"],ans:1,why:"ดวงจันทร์ยิ้มไม่ได้ แต่ประโยคนี้ให้ทำอาการของคน จึงเป็นบุคคลวัต · ไม่มีคำว่าเหมือนหรือดัง จึงไม่ใช่อุปมา · ไม่ได้บอกว่าดวงจันทร์คือสิ่งใด จึงไม่ใช่อุปลักษณ์",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",q:"ร้องไห้จนน้ำตาท่วมบ้าน ใช้ภาพพจน์ชนิดใด",choices:["อติพจน์", "อุปลักษณ์", "อุปมา", "บุคคลวัต"],ans:0,why:"น้ำตาท่วมบ้านเป็นไปไม่ได้จริง พูดเกินจริงเพื่อเน้นว่าร้องหนัก จึงเป็นอติพจน์ · ไม่มีคำเปรียบว่าเหมือนหรือคือ · น้ำตาไม่ได้ทำกิริยาอย่างคน",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",q:"ข้อใดเป็นอุปมา",choices:["เธอคือดาวของทีม", "เธอนิ่งราวกับรูปปั้น", "หิวจนกินช้างได้ทั้งตัว", "คลื่นหยอกล้อกับหาดทราย"],ans:1,why:"ราวกับ แปลว่าเหมือน เป็นคำบอกอุปมา · คือดาวของทีมเป็นอุปลักษณ์ · คลื่นหยอกล้อเป็นบุคคลวัต · กินช้างได้ทั้งตัวเป็นอติพจน์",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",q:"ข้อใดเป็นคุณค่าด้านสังคมของเรื่องนี้",choices:["ใช้ถ้อยคำสัมผัสคล้องจอง", "แต่งเป็นร้อยแก้วที่ไพเราะ", "ใช้คำเปรียบให้เห็นภาพชัด", "สอนให้คนทำบุญละบาป"],ans:3,why:"คุณค่าด้านสังคมคือสื่อถึงความเชื่อเรื่องนรกสวรรค์ และสอนให้ทำบุญละบาป [ส.19] · อีกสามข้อพูดถึงวิธีใช้ภาษา เป็นด้านวรรณศิลป์",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",q:"ข้อความใดเหมาะจะเขียนใต้หัวข้อ คุณค่าด้านวรรณศิลป์",choices:["ชีวิตไม่จีรัง สุขแท้คือนิพพาน", "มนุษย์มีอยู่ในทวีปทั้งสี่แห่ง", "ภาษาไพเราะ มีสัมผัสคล้องจอง", "คนไทยเชื่อเรื่องนรกและสวรรค์"],ans:2,why:"วรรณศิลป์คือความงามของภาษา [ส.18] · ชีวิตไม่จีรังและมนุษย์ในสี่ทวีปเป็นด้านเนื้อหา [ส.18] · ความเชื่อเรื่องนรกสวรรค์เป็นด้านสังคม [ส.19]",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",q:"อ่านเรื่องความลำบากในครรภ์จบแล้ว ข้อคิดใดเหมาะที่สุด",choices:["ควรใช้ชีวิตที่ได้มาให้มีค่า", "ชีวิตเป็นทุกข์จนแก้ไม่ได้", "ไม่ควรมีใครเกิดมาอีกแล้ว", "คนที่เกิดยากจะโชคดีกว่า"],ans:0,why:"เรื่องนี้ให้เห็นว่าการเกิดเป็นทุกข์ เพื่อให้คนเร่งทำบุญและหาทางพ้นทุกข์ [ส.7, 18] จึงควรใช้ชีวิตให้มีค่า · ห้ามคนเกิดและแก้ไม่ได้เป็นการสรุปแบบสุดโต่ง · เรื่องโชคดีกว่าไม่มีในเนื้อเรื่อง",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",q:"เพื่อนไม่อ่านหนังสือแล้วสอบตก บอกว่าเป็นกรรมเก่า แก้ไม่ได้ ถ้าเข้าใจเรื่องกรรมถูกต้องควรทำอย่างไร",choices:["เลิกหวังกับวิชานี้ไปเลย", "ทำบุญให้มากแทนการอ่าน", "รอจนกว่ากรรมเก่าจะหมดไป", "เริ่มอ่านหนังสือตั้งแต่ตอนนี้"],ans:3,why:"กฎแห่งกรรมคือการกระทำให้ผล การอ่านตั้งแต่ตอนนี้ก็เป็นการกระทำที่ให้ผลเหมือนกัน · รอหรือเลิกหวังคือไม่ทำอะไรเลย ผลจึงไม่เปลี่ยน · ทำบุญเป็นเรื่องดี แต่ไม่ทำให้รู้เนื้อหาที่สอบ",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"choice",q:"อ่านเรื่องกำเนิดมนุษย์ในวรรณคดีคู่กับหนังสือชีววิทยา ควรสรุปอย่างไร",choices:["วรรณคดีใช้แทนตำราชีววิทยาได้", "วรรณคดีไม่ตรงจึงไม่ควรอ่านต่อ", "คนโบราณเห็นเซลล์ด้วยกล้องมาก่อนแล้ว", "คนโบราณอธิบายการเกิดตามคติของตน"],ans:3,why:"เรื่องนี้เป็นคำอธิบายตามความเชื่อและการสังเกตในยุคนั้น เทียบกับวิทยาศาสตร์ได้แค่แนวคิด · สมัยสุโขทัยยังไม่มีกล้องจุลทรรศน์ · ใช้แทนตำราไม่ได้ แต่ก็ยังมีคุณค่าทางภาษาและความคิด",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"tf",q:"คำว่า ดุจดัง ในตัวบทเป็นคำที่บอกว่าเป็นอุปลักษณ์",ans:false,why:"ดุจดังแปลว่าเหมือน เป็นคำบอกอุปมา ส่วนอุปลักษณ์มักใช้คำว่า คือ หรือ เป็น",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"},
+{type:"tf",q:"เรื่องนี้สอนว่าชีวิตมนุษย์มีแต่ทุกข์ ไม่มีทางพบความสุขได้เลย",ans:false,why:"เรื่องนี้บอกว่าการเกิดเป็นทุกข์ แต่ความสุขแท้จริงคือนิพพาน [ส.18] จึงมีทางพ้นทุกข์",topic:"p6",topicName:"⑥ ภาษาและคุณค่า"}
+];
+(function(){
+var D=document;
+var $=function(s){return D.querySelector(s);};
+var $$=function(s){return [].slice.call(D.querySelectorAll(s));};
+var rnd=function(n){return Math.floor(Math.random()*n);};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+/* ⚠️ ค้นเฉพาะในกล่องของตัวเอง — หน้านี้มี .fb/.opt หลายชุด (ฝึกทีละข้อ + ชุดข้อสอบ)
+   ถ้าใช้ document.querySelector เฉย ๆ เฉลยจะไปโผล่ผิดกล่อง */
+var q1=function(s){return D.getElementById('quizbox').querySelector(s);};
+var qA=function(s){return [].slice.call(D.getElementById('quizbox').querySelectorAll(s));};
+
+/* ---------- แท็บ ---------- */
+$$('.tab').forEach(function(t){
+  t.onclick=function(){
+    $$('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+    var k=t.getAttribute('data-t');
+    $$('section[data-t]').forEach(function(s){ s.hidden = s.getAttribute('data-t')!==k; });
+    $('#findbar').style.display = (k==='quiz') ? 'none' : '';
+    $('#q').value=''; doFind();
+    window.scrollTo({top:Math.max(0,$('.tabs').offsetTop-4),behavior:'smooth'});
+  };
+});
+
+/* ---------- ค้นหาในหัวข้อ ---------- */
+function doFind(){
+  var kw=$('#q').value.trim().toLowerCase();
+  var sec=$$('section[data-t]').filter(function(s){return !s.hidden;})[0];
+  if(!sec||sec.getAttribute('data-t')==='quiz'){ $('#cnt').textContent=''; return; }
+  var blocks=[].slice.call(sec.children), hit=0;
+  blocks.forEach(function(b){
+    var ok=!kw||(b.textContent||'').toLowerCase().indexOf(kw)>-1;
+    b.hidden=!ok; if(ok&&kw) hit++;
+  });
+  $('#cnt').textContent = kw ? (hit+' ย่อหน้า') : '';
+}
+$('#q').oninput=doFind;
+
+/* ---------- คลังข้อสอบ ---------- */
+var TOPICS={};
+QUESTIONS.forEach(function(q){ TOPICS[q.topic]=q.topicName; });
+var sel=$('#topicsel');
+Object.keys(TOPICS).forEach(function(k){
+  var o=D.createElement('option'); o.value=k;
+  o.textContent=TOPICS[k]+' ('+QUESTIONS.filter(function(q){return q.topic===k;}).length+')';
+  sel.appendChild(o);
+});
+function pool(){
+  var t=sel.value;
+  return t==='all'?QUESTIONS.slice():QUESTIONS.filter(function(q){return q.topic===t;});
+}
+function optsOf(q){ return q.type==='tf' ? ['ถูก','ผิด'] : q.choices.slice(); }
+function ansOf(q){ return q.type==='tf' ? (q.ans?'ถูก':'ผิด') : q.choices[q.ans]; }
+
+/* ---------- สลับโหมด ---------- */
+var mode='drill';
+function setMode(m){
+  mode=m;
+  $('#m-drill').setAttribute('aria-pressed', m==='drill');
+  $('#m-exam').setAttribute('aria-pressed', m==='exam');
+  $('#drillwrap').hidden = m!=='drill';
+  $('#examwrap').hidden  = m!=='exam';
+}
+$('#m-drill').onclick=function(){setMode('drill');};
+$('#m-exam').onclick=function(){setMode('exam');};
+sel.onchange=function(){ if(mode==='drill') newQ(); };
+
+/* ================= โหมดฝึกทีละข้อ ================= */
+var KEY='thai-90100-examkit-stats';
+var stats=(function(){try{return JSON.parse(localStorage.getItem(KEY))||null;}catch(e){return null;}})();
+if(!stats||!stats.t) stats={n:0,ok:0,streak:0,best:0,t:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(stats));}catch(e){}}
+function paint(){
+  $('#s-no').textContent=stats.n; $('#s-streak').textContent=stats.streak;
+  $('#s-best').textContent=stats.best;
+  $('#s-acc').textContent=stats.n?Math.round(stats.ok/stats.n*100)+'%':'–';
+}
+var cur=null, answered=false, curOpts=null;
+function newQ(){
+  var p=pool(); if(!p.length){ $('#quizbox').innerHTML='<div class="card">ไม่มีข้อสอบในหัวข้อนี้</div>'; return; }
+  cur=p[rnd(p.length)]; answered=false; curOpts=shuffle(optsOf(cur));
+  $('#result').innerHTML='';
+  var h='<div class="q"><div class="qhead"><span class="qtopic">'+cur.topicName+(cur.old?' · แนวข้อสอบ':'')+'</span>'+
+        '<span>ข้อที่ '+(stats.n+1)+'</span></div><div class="qtext">'+cur.q+'</div><div class="opts">'+
+        curOpts.map(function(x){return '<button class="opt" data-v="'+String(x).replace(/"/g,'&quot;')+'">'+x+'</button>';}).join('')+
+        '</div><div class="fb"></div></div>';
+  $('#quizbox').innerHTML=h;
+  $('#b-next').disabled=true; $('#b-hint').style.display='';
+}
+function grade(val){
+  if(answered) return; answered=true;
+  try{ gradeCore(val); }
+  finally{ $('#b-next').disabled=false; $('#b-hint').style.display='none'; }
+}
+function gradeCore(val){
+  var right=ansOf(cur), ok=(val===right);
+  qA('.opt').forEach(function(b){
+    var v=b.getAttribute('data-v');
+    /* ⚠️ ห้าม classList.add('') เด็ดขาด — โยน SyntaxError แล้วโค้ดตายกลางคัน */
+    var cls = (v===right)?'right':((v===val)?'wrong':'');
+    if(cls) b.classList.add(cls);
+    b.disabled=true;
+  });
+  stats.n++; if(ok){stats.ok++;stats.streak++;if(stats.streak>stats.best)stats.best=stats.streak;} else stats.streak=0;
+  var t=stats.t[cur.topic]||(stats.t[cur.topic]={n:0,ok:0}); t.n++; if(ok)t.ok++;
+  save(); paint();
+  var fb=q1('.fb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✓ ถูกต้อง!':'✗ ยังไม่ใช่ — เฉลย: <b>'+right+'</b>')+'<div class="why">'+cur.why+'</div>';
+}
+D.getElementById('quizbox').addEventListener('click',function(e){
+  var b=e.target.closest('.opt');
+  if(b&&!b.disabled) grade(b.getAttribute('data-v'));
+});
+$('#b-next').onclick=newQ;
+$('#b-reset').onclick=function(){
+  if(!confirm('ล้างสถิติทั้งหมด?')) return;
+  stats={n:0,ok:0,streak:0,best:0,t:{}}; save(); paint(); $('#result').innerHTML=''; newQ();
+};
+$('#b-end').onclick=function(){
+  var rows=Object.keys(TOPICS).map(function(k){
+    var t=stats.t[k]||{n:0,ok:0};
+    return {name:TOPICS[k],n:t.n,ok:t.ok,p:t.n?t.ok/t.n:-1};
+  }).sort(function(a,b){return (a.p<0?2:a.p)-(b.p<0?2:b.p);});
+  var done=rows.filter(function(r){return r.n>0;});
+  var h='<h2>ผลรวม — เรียงจากบทที่อ่อนที่สุด</h2>';
+  if(!done.length){ h+='<div class="card">ยังไม่ได้ทำข้อไหนเลย</div>'; }
+  else{
+    h+='<div class="card">';
+    rows.forEach(function(r){
+      if(r.n===0){ h+='<div class="rrow"><div class="t"><span>'+r.name+'</span><span>ยังไม่ได้ทำ</span></div></div>'; return; }
+      var p=Math.round(r.p*100), c=p>=80?'var(--good)':p>=50?'var(--gd)':'var(--wrong)';
+      h+='<div class="rrow"><div class="t"><span>'+r.name+'</span><span><b>'+r.ok+'/'+r.n+'</b> ('+p+'%)</span></div>'+
+         '<div class="bar2"><i style="width:'+p+'%;background-image:linear-gradient('+c+','+c+')"></i></div></div>';
+    });
+    h+='</div><div class="verdict">ทำไป <b>'+stats.n+'</b> ข้อ ถูก <b>'+stats.ok+'</b> ('+
+       Math.round(stats.ok/stats.n*100)+'%)<br>ควรกลับไปอ่าน <b>'+done[0].name+'</b> ('+done[0].ok+'/'+done[0].n+') ก่อน</div>';
+  }
+  $('#result').innerHTML=h;
+};
+
+/* ================= โหมดชุดข้อสอบ ================= */
+var exam=null;
+var eb=function(){return D.getElementById('exambox');};
+function buildExam(n){
+  var p=shuffle(pool());
+  exam={qs:(n>0?p.slice(0,n):p).map(function(q){return {q:q,opts:shuffle(optsOf(q))};}),done:false};
+  $('#examsetup').hidden=true; $('#exambar').hidden=false; $('#exambtns').hidden=false;
+  eb().innerHTML=exam.qs.map(function(it,i){
+    return '<div class="q" data-q="'+i+'"><div class="qhead"><span class="qtopic">'+it.q.topicName+(it.q.old?' · แนวข้อสอบ':'')+'</span>'+
+      '<span>ข้อ '+(i+1)+' / '+exam.qs.length+'</span></div><div class="qtext">'+it.q.q+'</div><div class="opts">'+
+      it.opts.map(function(x){return '<button class="opt" data-i="'+i+'" data-v="'+String(x).replace(/"/g,'&quot;')+'">'+x+'</button>';}).join('')+
+      '</div><div class="fb"></div></div>';
+  }).join('');
+  $('#examresult').innerHTML=''; $('#e-total').textContent=exam.qs.length; prog();
+}
+function answered_(){ return eb().querySelectorAll('.opt.sel').length; }
+function prog(){
+  if(!exam||exam.done) return;
+  var a=answered_(), n=exam.qs.length;
+  $('#e-done').textContent=a; $('#e-left').textContent=n-a;
+  $('#e-prog').style.width=Math.round(a/n*100)+'%';
+}
+eb().addEventListener('click',function(e){
+  if(!exam||exam.done) return;
+  var b=e.target.closest('.opt'); if(!b||b.disabled) return;
+  var i=b.getAttribute('data-i');
+  [].slice.call(eb().querySelectorAll('.opt[data-i="'+i+'"]')).forEach(function(x){x.classList.remove('sel');});
+  b.classList.add('sel'); prog();
+});
+$$('#examsetup [data-len]').forEach(function(b){ b.onclick=function(){ buildExam(+b.getAttribute('data-len')); }; });
+$('#e-new').onclick=function(){
+  if(exam&&!exam.done&&answered_()>0&&!confirm('ทิ้งชุดนี้แล้วเริ่มใหม่?')) return;
+  exam=null; $('#examsetup').hidden=false; $('#exambar').hidden=true; $('#exambtns').hidden=true;
+  eb().innerHTML=''; $('#examresult').innerHTML='';
+};
+$('#e-submit').onclick=function(){
+  if(!exam||exam.done) return;
+  var left=exam.qs.length-answered_();
+  if(left>0&&!confirm('ยังไม่ได้ตอบ '+left+' ข้อ — ส่งเลยไหม? (นับว่าผิด)')) return;
+  exam.done=true;
+  var byT={}, score=0;
+  exam.qs.forEach(function(it,i){
+    var right=ansOf(it.q);
+    var s=eb().querySelector('.opt.sel[data-i="'+i+'"]');
+    var got=s?s.getAttribute('data-v'):null, ok=(got===right);
+    [].slice.call(eb().querySelectorAll('.opt[data-i="'+i+'"]')).forEach(function(x){
+      var v=x.getAttribute('data-v'); x.classList.remove('sel');
+      var cls=(v===right)?'right':((v===got)?'wrong':'');
+      if(cls) x.classList.add(cls);
+      x.disabled=true;
+    });
+    if(ok) score++;
+    var t=byT[it.q.topic]||(byT[it.q.topic]={n:0,ok:0}); t.n++; if(ok)t.ok++;
+    var fb=eb().querySelector('.q[data-q="'+i+'"] .fb');
+    fb.className='fb '+(ok?'ok':'bad');
+    fb.innerHTML=(ok?'✓ ถูก':'✗ ผิด — เฉลย: <b>'+right+'</b>')+'<div class="why">'+it.q.why+'</div>';
+  });
+  var n=exam.qs.length, pc=Math.round(score/n*100);
+  var rows=Object.keys(byT).map(function(k){var t=byT[k];
+    return {name:TOPICS[k],ok:t.ok,n:t.n,p:t.ok/t.n};}).sort(function(a,b){return a.p-b.p;});
+  var h='<h2>ผลสอบ</h2><div class="card"><div style="font-size:1.4rem;font-weight:700;color:var(--strong)">'+
+    score+' / '+n+' <span style="font-size:.95rem;color:var(--mut)">('+pc+'%)</span></div>';
+  rows.forEach(function(r){
+    var p=Math.round(r.p*100), c=p>=80?'var(--good)':p>=50?'var(--gd)':'var(--wrong)';
+    h+='<div class="rrow"><div class="t"><span>'+r.name+'</span><span><b>'+r.ok+'/'+r.n+'</b> ('+p+'%)</span></div>'+
+       '<div class="bar2"><i style="width:'+p+'%;background-image:linear-gradient('+c+','+c+')"></i></div></div>';
+  });
+  h+='</div><div class="verdict">เลื่อนลงไปดูเฉลยรายข้อได้เลย'+
+     (rows.length?'<br>บทที่ควรทบทวนก่อนคือ <b>'+rows[0].name+'</b> ('+rows[0].ok+'/'+rows[0].n+')':'')+'</div>';
+  $('#examresult').innerHTML=h;
+  $('#examresult').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+paint(); newQ(); $('#findbar').style.display='';
+})();
+</script>
+<!--KIT-UI v5.1 | แหล่งจริง: _kit/ui-controls.js — อย่าแก้ตรงนี้ ให้แก้ไฟล์นั้นแล้วรัน _kit/apply-ui.ps1-->
+<script>
+/* =============================================================================
+   _kit/ui-controls.js  —  KIT UI  v1.0
+   แถบเครื่องมือกลางของ widget ทุกตัวในวอลต์
+     🌙/☀️  โหมดมืด / สว่าง   (จำค่าไว้ใน localStorage)
+     A- / A+ ปรับขนาดตัวหนังสือ 5 ระดับ (จำค่าไว้)
+     ✏️  ที่ทด — เขียนด้วยปากกา/สไตลัส แบบ GoodNotes (หลายหน้า, undo, เซฟอัตโนมัติ)
+     🧮  เครื่องคิดเลขวิทยาศาสตร์ (parser จริง ไม่ใช้ eval)
+
+   ── วิธีใช้ ────────────────────────────────────────────────────────────────
+   ห้ามแก้โค้ดนี้ในไฟล์ widget!  แก้ที่ไฟล์นี้ไฟล์เดียว แล้วสั่ง:
+       pwsh -File _kit/apply-ui.ps1
+   สคริปต์จะฝัง/อัปเดตบล็อก KIT-UI (คั่นด้วย HTML comment) ในทุก widget ให้เอง
+   (ฝังแบบ inline เพื่อให้ยังเป็น "ไฟล์เดียวจบ" ส่งเพื่อนทางไลน์/เปิดออฟไลน์ได้)
+
+   !! ห้ามพิมพ์ลำดับอักขระเปิด-HTML-comment หรือ ปิด-script-tag ลงในไฟล์นี้เด็ดขาด
+      เพราะจะทำให้ตัวแยกวิเคราะห์ HTML หลุดออกจากบล็อก script แล้วหน้าเว็บพัง
+
+   ── เปิด/ปิดเครื่องมือรายไฟล์ ─────────────────────────────────────────────
+   ใส่แอตทริบิวต์ที่ tag body:  data-tools="pen,calc"  = บังคับเปิด
+                              data-tools="none"      = ปิดทั้งคู่ (เหลือธีม+ขนาดอักษร)
+   ไม่ใส่เลย = เปิดอัตโนมัติเมื่อ data-subject เป็น math / physics / chem
+              หรือไฟล์อยู่ในโฟลเดอร์ Physics / Math / Chemist
+   ============================================================================= */
+(function(){
+if(window.__KITUI__) return; window.__KITUI__='5.1';   /* ⚠️ เลขนี้ถูกใช้เป็น ?v= ของ ask-panel/feedback/tour ด้วย
+   -> แก้ไฟล์ลูกเมื่อไร **ต้องขยับเลขนี้ทุกครั้ง** ไม่งั้นเบราว์เซอร์เสิร์ฟของเก่าจากแคช */   /* 3.8 = เลื่อนปุ่ม "ข้อต่อไป" ที่เพิ่งโผล่มาให้เห็น (เพื่อนกดตอบแล้วนึกว่าเว็บค้าง) */   /* 3.7 = ปุ่มถาม AI เปิดเป็น "แผงข้าง" ไม่เด้งออกจากหน้า (site/ask-panel.js) · 3.6 = แถบพื้นหลังใต้ปุ่มลอย (กันเนื้อหาไหลผ่านช่องเหนือแท็บ) · 3.5 = tour.js · 3.4 = feedback.js */   /* เดิม 3.3 = ส่ง ?from= ไปด้วย ปุ่มกลับในหน้าถามจะได้กลับหน้าเดิม ไม่ใช่หน้ารวม · 3.2 = ปุ่ม 🔎 ถาม AI · 3.1 = ขยายปุ่มกลับ */
+
+/* ---------- helper ---------- */
+const D=document, R=D.documentElement;
+const get=k=>{try{return localStorage.getItem('kitui-'+k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem('kitui-'+k,v)}catch(e){}};
+const el=(t,c,h)=>{const e=D.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+
+/* =============================================================================
+   1) สไตล์: โทเคนโหมดมืด + หน้าตาแถบเครื่องมือ/แผง
+   ============================================================================= */
+const CSS=`
+/* ===== DARK TOKENS (คู่กับ _kit/design-tokens.css) ===== */
+:root[data-theme="dark"]{
+  --bg:#0f172a;--ink:#e5e9f0;--muted:#94a3b8;--line:#334155;--card:#1b2536;--soft:#151e2e;
+  --shadow:0 1px 4px rgba(0,0,0,.45);--ok:#34d399;--bad:#f87171;
+  --warn-bg:#33230f;--warn-bd:#f97316;--tip-bg:#0f2b22;--tip-bd:#10b981;
+  --info-bg:#132840;--info-bd:#60a5fa;--steps-bg:#2a2410;--steps-bd:#a16207;--steps-dash:#4d4218;
+  --hot-bg:#45191c;--hot-ink:#fca5a5;--badge-bg:#3c3512;--badge-ink:#fde68a;
+}
+:root[data-theme="dark"] body{--accent:#818cf8;--accent-head:#c7d2fe;--accent-ink:#a5b4fc;--accent-soft:#1e1b4b;--accent-bd:#3f3a8f;--accent-chip:#2b2870;--accent-ghost:#4f46e5;--bg:#0f172a}
+:root[data-theme="dark"] body[data-subject="physics"]{--accent:#818cf8;--accent-head:#c7d2fe;--accent-ink:#a5b4fc;--accent-soft:#1e1b4b;--accent-bd:#3f3a8f;--accent-chip:#2b2870;--accent-ghost:#4f46e5;--bg:#0f1220}
+:root[data-theme="dark"] body[data-subject="bio"]{--accent:#4ade80;--accent-head:#bbf7d0;--accent-ink:#86efac;--accent-soft:#0f2a1a;--accent-bd:#256b41;--accent-chip:#14532d;--accent-ghost:#15803d;--bg:#0d1912}
+:root[data-theme="dark"] body[data-subject="chem"]{--accent:#fb923c;--accent-head:#fed7aa;--accent-ink:#fdba74;--accent-soft:#2b1a0c;--accent-bd:#8a3d12;--accent-chip:#6d2c10;--accent-ghost:#c2410c;--bg:#1a130c}
+:root[data-theme="dark"] body[data-subject="christ"]{--accent:#a78bfa;--accent-head:#ddd6fe;--accent-ink:#c4b5fd;--accent-soft:#241a3d;--accent-bd:#5b21b6;--accent-chip:#4c1d95;--accent-ghost:#6d28d9;--bg:#16121f}
+:root[data-theme="dark"] body[data-subject="islam"]{--accent:#2dd4bf;--accent-head:#99f6e4;--accent-ink:#5eead4;--accent-soft:#0d2b28;--accent-bd:#12615a;--accent-chip:#134e4a;--accent-ghost:#0f766e;--bg:#0c1917}
+:root[data-theme="dark"] body[data-subject="history"]{--accent:#fbbf24;--accent-head:#fde68a;--accent-ink:#fcd34d;--accent-soft:#2a1f0a;--accent-bd:#8a4b0c;--accent-chip:#6d3a0a;--accent-ghost:#b45309;--bg:#191509}
+:root[data-theme="dark"] body[data-subject="math"]{--accent:#38bdf8;--accent-head:#bae6fd;--accent-ink:#7dd3fc;--accent-soft:#0c2434;--accent-bd:#0b5a80;--accent-chip:#0c4a6e;--accent-ghost:#0369a1;--bg:#0b1620}
+:root[data-theme="dark"] body[data-subject="eng"]{--accent:#f472b6;--accent-head:#fbcfe8;--accent-ink:#f9a8d4;--accent-soft:#2e1122;--accent-bd:#8d1748;--accent-chip:#731839;--accent-ghost:#be185d;--bg:#1c0f16}
+:root[data-theme="dark"] body[data-subject="thai"]{--accent:#f87171;--accent-head:#fecaca;--accent-ink:#fca5a5;--accent-soft:#2d1414;--accent-bd:#8d2020;--accent-chip:#7f1d1d;--accent-ghost:#b91c1c;--bg:#1a0f0f}
+:root[data-theme="dark"] body[data-subject="hindu"]{--accent:#facc15;--accent-head:#fef08a;--accent-ink:#fde047;--accent-soft:#2a2408;--accent-bd:#7a6410;--accent-chip:#5c4b0c;--accent-ghost:#a16207;--bg:#191708}
+:root[data-theme="dark"] img,:root[data-theme="dark"] .svg-box{filter:brightness(.92)}
+/* ช่องกรอก/ดรอปดาวน์ที่ widget เก่ากำหนดพื้นขาวตายตัวไว้ */
+:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color])
+{background-color:var(--soft);color:var(--ink);border-color:var(--line)}
+
+/* ===== แถบเครื่องมือลอย ===== */
+#kitui-bar{position:fixed;right:10px;bottom:10px;z-index:99990;display:flex;gap:6px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 7px;
+  box-shadow:0 4px 16px rgba(0,0,0,.18);font-family:var(--font,system-ui);max-width:calc(100vw - 20px)}
+#kitui-bar button{border:0;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;
+  font-size:15px;line-height:1;padding:8px;border-radius:999px;min-width:38px;min-height:38px;display:flex;
+  align-items:center;justify-content:center;font-weight:700}
+#kitui-bar button:hover{background:var(--soft)}
+#kitui-bar button:active{transform:scale(.93)}
+#kitui-bar button.on{background:var(--accent);color:#fff}
+#kitui-bar .kitui-sep{width:1px;height:22px;background:var(--line);flex:0 0 1px}
+#kitui-bar .kitui-fs{font-size:11px;color:var(--muted);min-width:34px;text-align:center;font-weight:700}
+#kitui-bar.hidden > *:not(#kitui-grip):not(#kitui-home){display:none}
+#kitui-grip{font-size:17px}
+
+/* ===== แผงลอย (ที่ทด / เครื่องคิดเลข) ===== */
+.kitui-sheet{position:fixed;left:0;right:0;bottom:0;z-index:99991;background:var(--card);
+  border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 26px rgba(0,0,0,.22);
+  display:none;flex-direction:column;font-family:var(--font,system-ui);color:var(--ink);
+  height:52vh;max-height:92vh;min-height:180px}
+.kitui-sheet.open{display:flex}
+.kitui-sheet.full{height:100vh;border-radius:0}
+.kitui-head{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);
+  flex-wrap:wrap;touch-action:none;cursor:ns-resize}
+.kitui-head b{font-size:.9rem;color:var(--accent-ink);margin-right:2px;white-space:nowrap}
+.kitui-head button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;
+  padding:6px 9px;font-size:.82rem;cursor:pointer;font-family:inherit;min-height:34px;font-weight:600}
+.kitui-head button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kitui-head .kitui-spacer{flex:1}
+.kitui-sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;min-height:0}
+.kitui-sw.on{border-color:var(--ink);transform:scale(1.12)}
+.kitui-padwrap{flex:1;position:relative;overflow:hidden;background:var(--soft)}
+.kitui-padwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+:root[data-theme="dark"] .kitui-padwrap{background:#0c1220}
+
+/* ===== เครื่องคิดเลข ===== */
+#kitui-calc{height:auto;max-height:90vh}
+.kitui-disp{padding:8px 12px;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);
+  border-bottom:1px solid var(--line)}
+.kitui-disp .ex{font-size:.95rem;color:var(--muted);min-height:1.3em;word-break:break-all}
+.kitui-disp .rs{font-size:1.6rem;font-weight:700;color:var(--accent-ink);word-break:break-all}
+.kitui-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px}
+.kitui-keys button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;
+  font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;min-height:44px;padding:2px}
+.kitui-keys button:active{transform:scale(.95)}
+.kitui-keys button.fn{font-size:.8rem;color:var(--accent-ink)}
+.kitui-keys button.op{background:var(--accent-soft);color:var(--accent-ink)}
+.kitui-keys button.eq{background:var(--accent);color:#fff;grid-row:span 2}
+.kitui-keys button.del{background:var(--hot-bg);color:var(--hot-ink)}
+.kitui-keys button.w3{grid-column:span 3}
+@media(max-width:420px){.kitui-keys button{font-size:.88rem;min-height:40px}.kitui-keys button.fn{font-size:.72rem}}
+@media(min-width:760px){
+  .kitui-sheet{left:auto;right:12px;bottom:12px;width:430px;border-radius:16px;border:1px solid var(--line)}
+  .kitui-sheet.full{left:0;right:0;width:auto;height:100vh;border-radius:0}
+  #kitui-pad{width:560px}
+}
+#kitui-nav{position:fixed;top:8px;left:8px;z-index:99992;display:flex;gap:8px;align-items:center}
+#kitui-ask{border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;
+  padding:0 16px 0 13px;height:44px;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 14px rgba(15,23,42,.22);line-height:1;display:flex;align-items:center;gap:6px;
+  text-decoration:none;white-space:nowrap}
+#kitui-ask .ar{font-size:18px;line-height:1}
+#kitui-ask:active{transform:scale(.95)}
+#kitui-back{display:flex;align-items:center;gap:7px;
+  border:1.5px solid var(--accent-bd,var(--line));background:var(--card);color:var(--ink);
+  border-radius:999px;padding:0 18px 0 14px;height:44px;font-family:inherit;font-size:15.5px;
+  font-weight:700;cursor:pointer;box-shadow:0 3px 14px rgba(15,23,42,.22);line-height:1}
+#kitui-back .ar{font-size:20px;line-height:1;margin-top:-1px}
+#kitui-back{white-space:nowrap}
+#kitui-back:active{transform:scale(.95)}
+#kitui-back:hover{background:var(--soft)}
+/* แท็บเป็น sticky top:0 ถ้าไม่ดันลงมาปุ่มจะทับแท็บแรกจนกดไม่ได้
+   ตัวเลขนี้ผูกกับความสูงปุ่ม (8 บน + 44 ปุ่ม + ระยะห่าง) แก้ความสูงปุ่มต้องแก้ตรงนี้ด้วย */
+body.kitui-hasback .tabs{top:60px}
+body.kitui-hasback .wrap{padding-top:56px}
+/* พื้นหลังทึบใต้ปุ่มลอย — พอดันแท็บ sticky ลงมา 60px จะเกิดช่องว่างเหนือมัน
+   แล้วเนื้อหาที่เลื่อนผ่านช่องนั้นจะโผล่ให้เห็น ดูเหมือนมีแถบลอยซ้อนกันสองชั้น
+   ใช้ element จริงไม่ใช่ body::before เพราะหน้า Unit18 ใช้ ::before ของตัวเองอยู่แล้ว */
+#kitui-topbg{position:fixed;top:0;left:0;right:0;height:60px;background:var(--bg);
+  z-index:99988;pointer-events:none}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   โหมดเรียบง่าย (minimal) — เจ้าของเลือกจากแคนวาสออกแบบ 2026-09-09
+   ---------------------------------------------------------------------------
+   หลัก: ลด "ชั้นของภาพ" ไม่ใช่ลดข้อมูล
+     ① เงาใต้การ์ดออก -> ใช้เส้นขอบบาง ๆ แทน (ไม่งั้นการ์ดจะกลืนพื้นจนหาขอบไม่เจอ)
+     ② พื้นหลังเป็นสีกลางสีเดียวทุกวิชา -> เดิมย้อมคนละเฉด 11 แบบ
+        สีประจำวิชายังอยู่ครบที่ตัวเน้น (หัวข้อ ปุ่ม ป้าย) จึงยังแยกวิชาออก
+   ทำงานทั้งโหมดสว่างและโหมดมืด — ทดสอบวัดค่าความต่างสีแล้วทั้งสองโหมด
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{--shadow:none}
+:root[data-theme="dark"]{--shadow:none}
+
+/* การ์ดต้องมีเส้นขอบแทนเงา ไม่งั้นพื้น #f8fafc กับการ์ด #fff แทบแยกไม่ออก
+   (.card.sh ของหน้า EAP มี specificity สูงกว่า จึงยังคงกรอบหนา 2px ของตัวเองไว้) */
+.card{border:1px solid var(--line)}
+
+/* พื้นหลังสีกลาง — ตัวเลือกนี้ specificity เท่ากับของหน้าเป๊ะ แต่มาทีหลังจึงชนะ */
+body[data-subject]{--bg:#f8fafc}
+:root[data-theme="dark"] body[data-subject]{--bg:#0f172a}
+
+/* ③ สถานะ "ถูกเลือก" — เลิกใช้พื้นทึบสี --accent
+   เดิม: background:var(--accent) + color:#fff
+     โหมดมืดวัดได้ 2.98 (accent เป็นสีอ่อน ขาวทับแล้วจม)
+     โหมดสว่างของวิชาโทนอุ่น (เคมี ส้ม / ประวัติ น้ำตาล / ฮินดู เหลือง) ก็ได้แค่ ~3.0
+   ลองเปลี่ยนตัวหนังสือเป็น --accent-soft แล้ว หน้าเคมีกลับแย่ลงเป็น 1.59
+   -> ใช้คู่ที่ระบบสีออกแบบมาให้ตัดกันจริง: พื้น --accent-chip + ตัวหนังสือ --accent-head
+      พลิกด้านเองทั้งสองโหมด · วัดครบทุกวิชาแล้วต่ำสุด 8.4 · ดูเรียบกว่าพื้นทึบด้วย */
+.tab-btn.active,.seg button.on,.chip.on{
+  background:var(--accent-chip);color:var(--accent-head);border-color:var(--accent)}
+
+/* ④ หัวตาราง — --accent-ink บนพื้น --accent-soft ของวิชาโทนอุ่นได้ 4.27 ไม่ถึงเกณฑ์
+   --accent-head เข้มกว่าอีกขั้น ใช้แล้วผ่านทุกวิชา */
+table.ref th{color:var(--accent-head)}
+
+/* ⑧ วิชาโทนอุ่น (เคมี ส้ม · ประวัติ น้ำตาล · ฮินดู เหลือง · ดนตรี เขียวมะกอก)
+   --accent-ink / --accent บนพื้นอ่อน ยังตกเกณฑ์ในโหมดสว่าง วัดหน้าพอลิเมอร์ 2026-09-30 ได้:
+       .chip 3.96 · .formula 4.27 · .big-val 3.02   (เกณฑ์ 4.5)
+   --accent-head เข้มกว่าอีกขั้น ใช้แล้วผ่านทุกวิชาทั้งสองโหมด (ต่ำสุด 9.0)
+   ⚠️ ใช้ "header .chip" ไม่ใช่ ".chip" เฉย ๆ — ชิปตัวกรองของหน้าแรกไม่ได้อยู่ใน <header>
+      ถ้าเขียนกว้างจะไปเปลี่ยนหน้าแรกด้วยทั้งที่หน้าแรกไม่มีปัญหา */
+header .chip{color:var(--accent-head)}
+.formula{color:var(--accent-head)}
+.big-val{color:var(--accent-head)}
+
+/* ⑤ ปุ่ม — เลิกฝัง #fff บนพื้นสีทึบ (วัดได้ 1.92–3.02 ตกเกณฑ์ทั้งสองโหมด)
+   ปุ่มหลักใช้ head+soft ซึ่งพลิกด้านเอง · ปุ่มถูก/ผิดใช้พื้นอ่อน + ตัวหนังสือ --ink
+   + กรอบสีความหมาย (เครื่องหมาย ✔/✘ บนปุ่มบอกความหมายอยู่แล้ว) */
+.btn{background:var(--accent-head);color:var(--accent-soft)}
+.btn.ghost{background:var(--card);color:var(--accent-ink);border:1.5px solid var(--accent-ghost)}
+.btn.green{background:var(--tip-bg);color:var(--ink);border:1.5px solid var(--tip-bd)}
+.btn.red{background:var(--hot-bg);color:var(--ink);border:1.5px solid var(--bad)}
+
+/* ⑥ เคยลองขยับ --muted ให้เข้มขึ้น (#64748b -> #5f6e85) เพื่อไล่ค่า 4.48 ให้ถึงเกณฑ์
+   **ถอยกลับแล้ว 2026-09-09** — วัดหน้าคณิต (สื่อตัวแปรสุ่มต่อเนื่อง) แล้วแย่ลงเป็น 3.54
+   เพราะหน้ารุ่นเก่าบางหน้าเป็น "ธีมเข้มในตัวเอง" ไม่ได้ติด data-theme="dark"
+   ค่า --muted ฝั่งสว่างจึงไปตกบนพื้นเข้ม = ยิ่งจม
+   -> ยอมทิ้งส่วนต่าง 0.02 ดีกว่าทำหน้าอื่นพัง ถ้าจะแก้จริงต้องแก้ทีละหน้าที่พื้นอุ่น */
+
+/* ⑦ ป้ายที่ใช้ "สีเส้นขอบ" มาเป็นสีตัวหนังสือ — เช่นป้าย "ตรวจอีกที" ในหน้าประวัติศาสตร์
+   --warn-bd (#f97316 ส้มสด) บนพื้น --warn-bg วัดได้ 2.64 อ่านยากมาก
+   โทเคน *-bd ออกแบบมาเป็น "เส้นขอบ" ไม่ใช่ตัวหนังสือ -> ใช้ --ink แล้วคงสีไว้ที่กรอบแทน */
+.pill.unsure,[class*="pill"][class*="unsure"]{color:var(--ink);border:1px solid var(--warn-bd)}
+
+@media print{#kitui-bar,.kitui-sheet,#kitui-back{display:none!important}}
+`;
+const st=el('style'); st.id='kitui-style'; st.textContent=CSS; D.head.appendChild(st);
+
+/* -----------------------------------------------------------------------------
+   1.5) ซ่อมโหมดมืดให้ widget รุ่นเก่า
+   widget หลายไฟล์เขียนสีพื้นตายตัวไว้ (background:#fff, #ecfdf5, #fef2f2 ฯลฯ)
+   พอสลับเป็นโหมดมืด ตัวหนังสือจะกลายเป็นสีอ่อนบนพื้นอ่อน = อ่านไม่ออก
+   แก้แบบทั่วไป: ไล่อ่านทุกกฎ CSS ในหน้า หากพื้นหลัง "สว่างมาก" ให้สร้างกฎทับ
+   เฉพาะตอนโหมดมืด โดยคงเฉดสีเดิมไว้แต่ทำให้เข้ม (ไม่ต้องไปแก้ทีละไฟล์)
+----------------------------------------------------------------------------- */
+/* สีพาสเทลสว่าง -> สีเข้มที่ยังคง "เฉดเดิม" ไว้ (เขียว=ถูก / แดง=ผิด ต้องยังแยกออก)
+   ทำผ่าน HSL: คง H, ดัน S ขึ้นให้ยังเห็นสี, กด L ลงให้เข้ม */
+function darken(cr,cg,cb){
+  const r=cr/255,g=cg/255,b=cb/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  let h=0; if(d){ h = mx===r ? ((g-b)/d+(g<b?6:0)) : mx===g ? ((b-r)/d+2) : ((r-g)/d+4); h*=60; }
+  /* ⚠️ ห้ามใช้ saturation ของ HSL ตรง ๆ ตัดสิน: ที่ความสว่างเกือบ 1 ตัวหารจะเล็กมาก
+     ทำให้สีที่แทบเป็นสีขาว (เช่น #fdf8f4) ได้ค่าอิ่มสีสูงลิ่ว แล้วกลายเป็นสีน้ำตาลจัดตอนกดให้เข้ม
+     ให้ดูจาก "ช่วงห่างของแม่สี" (chroma) แทน แล้วแปลงเป็นความอิ่มสีแบบไล่ระดับ */
+  const s = Math.min(.45, Math.max(.08, d*4));
+  const l = d<.02 ? .13 : .17;                       /* เทา/ขาวล้วนให้เข้มกว่าสีนิดหน่อย */
+  const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m2=l-c/2;
+  let rr,gg,bb;
+  if(h<60){rr=c;gg=x;bb=0}else if(h<120){rr=x;gg=c;bb=0}else if(h<180){rr=0;gg=c;bb=x}
+  else if(h<240){rr=0;gg=x;bb=c}else if(h<300){rr=x;gg=0;bb=c}else{rr=c;gg=0;bb=x}
+  return 'rgb('+Math.round((rr+m2)*255)+','+Math.round((gg+m2)*255)+','+Math.round((bb+m2)*255)+')';
+}
+function darkFix(){
+  const out=[], seen=new Set();
+  const take=r=>{
+    if(!r.style || !r.selectorText) return;
+    if(r.selectorText.indexOf('kitui')>-1) return;               /* ของเราเองใช้ token อยู่แล้ว */
+    const bg=r.style.backgroundColor;
+    if(!bg || bg.indexOf('var(')>-1) return;
+    const m=bg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+    if(!m) return;
+    if(m[4]!==undefined && +m[4]<0.6) return;                    /* โปร่งใสอยู่แล้ว ปล่อยไว้ */
+    const cr=+m[1], cg=+m[2], cb=+m[3];
+    if((0.2126*cr+0.7152*cg+0.0722*cb)/255 < 0.82) return;       /* ไม่สว่างพอ ไม่ต้องยุ่ง */
+    const key=r.selectorText+'|'+bg; if(seen.has(key)) return; seen.add(key);
+    const repl = (cr>250&&cg>250&&cb>250) ? 'var(--card)' : darken(cr,cg,cb);
+    let css='background-color:'+repl;
+    /* ถ้ากฎนั้นกำหนดสีตัวอักษรเข้มไว้ด้วย ต้องพลิกเป็นสีอ่อน ไม่งั้นดำบนดำ */
+    const fg=r.style.color, fm=fg&&fg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if(fm && (0.2126*+fm[1]+0.7152*+fm[2]+0.0722*+fm[3])/255 < 0.5) css+=';color:var(--ink)';
+    out.push(':root[data-theme="dark"] '+r.selectorText+'{'+css+'}');
+  };
+  /* ⚠️ กฎธรรมดาก็มี .cssRules เป็น list "ว่าง" ได้ (รองรับ CSS nesting)
+        ห้ามใช้ if(r.cssRules) แล้ว continue ไม่งั้นข้ามทุกกฎ */
+  const visit=rules=>{
+    for(let i=0;i<rules.length;i++){
+      const r=rules[i];
+      if(r.selectorText) take(r);
+      if(r.cssRules && r.cssRules.length) visit(r.cssRules);     /* @media / @supports / nesting */
+    }
+  };
+  for(let i=0;i<D.styleSheets.length;i++){
+    let rr; try{ rr=D.styleSheets[i].cssRules; }catch(e){ continue; }   /* ข้ามชีตข้ามโดเมน */
+    if(rr) visit(rr);
+  }
+  if(out.length){ const s=el('style'); s.id='kitui-darkfix'; s.textContent=out.join('\n'); D.head.appendChild(s); }
+  return out.length;
+}
+try{ window.__KITUI_DARKFIX__ = (D.body.getAttribute('data-kit-theme')==='off') ? 'locked' : darkFix(); }
+catch(e){ window.__KITUI_DARKFIX__='err:'+e.message; }
+
+/* darkFix ข้างบนซ่อมได้เฉพาะสีที่เขียนตายตัวในไฟล์ CSS
+   แต่ยังมีอีกกรณี: widget ใช้ตัวแปรธีมเป็น "พื้นหลัง" เช่น background:var(--accent-head)
+   ซึ่งในโหมดมืดตัวแปรนั้นกลายเป็นสีอ่อน (เพราะปกติใช้เป็นสีหัวข้อ) -> อ่อนบนอ่อน
+   จับกรณีนี้ตอนรันจริง: ถ้าพื้นหลัง "สว่าง" และตัวหนังสือก็ "สว่าง" = อ่านไม่ออกแน่นอน ให้กดพื้นให้เข้ม */
+const rgbOf=c=>{const m=c&&c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null;};
+const lumOf=v=>v?(0.2126*v[0]+0.7152*v[1]+0.0722*v[2])/255:null;
+/* ตรงข้ามกับ darken(): ดึงสีตัวอักษรเข้ม ๆ ให้สว่างขึ้นแต่คงเฉดเดิม
+   (เช่น สูตรสีน้ำเงินเข้ม -> ฟ้าอ่อน ไม่ใช่กลายเป็นขาวหมดจนแยกไม่ออก) */
+function lighten(cr,cg,cb){
+  const r=cr/255,g=cg/255,b=cb/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  if(d<0.04) return 'var(--ink)';                    /* เทา/ดำล้วน -> ใช้สีตัวอักษรของธีม */
+  let h = mx===r ? ((g-b)/d+(g<b?6:0)) : mx===g ? ((b-r)/d+2) : ((r-g)/d+4); h*=60;
+  const l0=(mx+mn)/2, s0=d/(1-Math.abs(2*l0-1));
+  const s=Math.min(.92,Math.max(.55,s0)), l=.72;
+  const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m2=l-c/2;
+  let rr,gg,bb;
+  if(h<60){rr=c;gg=x;bb=0}else if(h<120){rr=x;gg=c;bb=0}else if(h<180){rr=0;gg=c;bb=x}
+  else if(h<240){rr=0;gg=x;bb=c}else if(h<300){rr=x;gg=0;bb=c}else{rr=c;gg=0;bb=x}
+  return 'rgb('+Math.round((rr+m2)*255)+','+Math.round((gg+m2)*255)+','+Math.round((bb+m2)*255)+')';
+}
+const SKIP={CANVAS:1,IMG:1,VIDEO:1,SVG:1,IFRAME:1,PICTURE:1,OBJECT:1};
+const OBS_OPT={childList:true,subtree:true,attributes:true,attributeFilter:['class','style']};
+let patched=[], obs=null;
+function elementFix(){
+  /* ⚠️ ตัวเราเองแก้ inline style => MutationObserver จะเด้งกลับมาเรียกซ้ำไม่รู้จบ (กินแบตมือถือ)
+        ต้องปลดการเฝ้าดูระหว่างทำงาน แล้วค่อยต่อกลับ */
+  if(obs) obs.disconnect();
+  try{ elementFixCore(); } finally { if(obs) obs.observe(D.body,OBS_OPT); }
+}
+function elementFixCore(){
+  if(D.body.getAttribute('data-kit-theme')==='off') return;   /* หน้าที่ล็อกธีมไว้ ห้ามไปยุ่งสี */
+  /* ⚠️ ห้ามลบสีเดิมทิ้งทุกครั้งที่สแกน! หน้าที่มี transition จะเริ่มไล่สีใหม่ทุกๆ รอบ = กะพริบไม่หยุด
+     ตอนอยู่โหมดมืดให้ "ทาเฉพาะตัวที่ยังสว่าง" เท่านั้น ตัวที่ทาไปแล้วจะคำนวณได้ค่าเข้ม -> ถูกข้ามเอง
+     จะลบสีที่เราทาไว้ ก็ต่อเมื่อสลับกลับเป็นโหมดสว่างเท่านั้น */
+  if(R.getAttribute('data-theme')!=='dark'){
+    patched.forEach(e=>{ e.style.removeProperty('background-color'); e.style.removeProperty('color'); });
+    patched=[];
+    return;
+  }
+  /* ไล่ทั้งหน้า: อะไรที่พื้นยัง "สว่าง" อยู่ในโหมดมืด ให้กดให้เข้ม (คงเฉดสีเดิม)
+     ครอบคลุมทั้งกรณีสีเขียนตายตัว, สีจากตัวแปรธีม, และไฟล์ CSS แยกที่อ่านกฎไม่ได้ */
+  /* ต้องรวม html/body ด้วย บาง widget ตั้งพื้นหลังหน้าไว้ที่สองตัวนี้ (querySelectorAll ไม่นับ) */
+  const all=[R, D.body].concat([].slice.call(D.body.querySelectorAll('*')));
+  for(let i=0;i<all.length;i++){
+    const e=all[i];
+    if(e.id&&e.id.indexOf('kitui')===0) continue;
+    if(e.closest&&(e.closest('#kitui-bar')||e.closest('.kitui-sheet'))) continue;
+    if(SKIP[e.tagName]) continue;                      /* พื้นที่วาดภาพ/สื่อ อย่าไปยุ่ง */
+    const s=getComputedStyle(e);
+    const bg=rgbOf(s.backgroundColor);
+    if(!bg || bg[3]<0.6) continue;                     /* โปร่งใส = เห็นพื้นข้างหลังอยู่แล้ว */
+    if(lumOf(bg)<0.72) continue;                       /* เข้มพออยู่แล้ว */
+    /* ต้องใส่ important เพราะบาง widget ประกาศ background ... !important ไว้ ซึ่งชนะ inline ธรรมดา */
+    e.style.setProperty('background-color', darken(bg[0],bg[1],bg[2]), 'important');
+    const fg=rgbOf(s.color);
+    if(fg && lumOf(fg)<0.5) e.style.setProperty('color','var(--ink)','important');  /* ตัวหนังสือเข้ม -> พลิกเป็นอ่อน */
+    patched.push(e);
+  }
+  /* รอบสอง: ตัวอักษรสีเข้มที่ "ตกอยู่บนพื้นเข้ม" (พื้นมาจาก element แม่ที่เพิ่งถูกกดให้มืด)
+     ถ้าไม่พลิกด้วย จะกลายเป็นเข้มบนเข้ม อ่านไม่ออก — คงเฉดสีเดิมไว้ให้ยังแยกความหมายได้ */
+  const bgCache=new Map();
+  const effBg=n=>{
+    for(let p=n;p;p=p.parentElement){
+      if(bgCache.has(p)) return bgCache.get(p);
+      const b=rgbOf(getComputedStyle(p).backgroundColor);
+      if(b && b[3]>0.5){ bgCache.set(n,b); return b; }
+    }
+    return null;
+  };
+  for(let i=2;i<all.length;i++){
+    const e=all[i];
+    if(SKIP[e.tagName] || (e.id&&e.id.indexOf('kitui')===0)) continue;
+    if(e.closest&&(e.closest('#kitui-bar')||e.closest('.kitui-sheet'))) continue;
+    if(e.style.color) continue;                         /* จัดการไปแล้วในรอบแรก */
+    if(!e.textContent || !e.textContent.trim()) continue;
+    const fg=rgbOf(getComputedStyle(e).color);
+    if(!fg || lumOf(fg)>=0.45) continue;                 /* ตัวอักษรสว่างอยู่แล้ว */
+    const bg=effBg(e);
+    if(!bg || lumOf(bg)>=0.5) continue;                  /* พื้นยังสว่าง อ่านออกอยู่ */
+    e.style.setProperty('color', lighten(fg[0],fg[1],fg[2]), 'important');
+    patched.push(e);
+  }
+}
+let efT=0;
+const scheduleFix=()=>{ clearTimeout(efT); efT=setTimeout(elementFix,220); };
+try{
+  obs=new MutationObserver(scheduleFix);
+  obs.observe(D.body,OBS_OPT);
+}catch(e){}
+
+/* =============================================================================
+   2) ธีม + ขนาดตัวอักษร
+   ============================================================================= */
+const FS=[.85,1,1.15,1.3,1.5], FSNAME=['เล็กสุด','เล็ก','ปกติ','ใหญ่','ใหญ่สุด'];
+let fsIdx=parseInt(get('fs')); if(isNaN(fsIdx)||fsIdx<0||fsIdx>4) fsIdx=1;
+let theme=get('theme') || (matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+
+/* หน้าที่ออกแบบธีมมาเองครบแล้ว (เช่น "หนังสือทบทวน" พื้นเข้มทั้งเล่ม) ให้ปิดระบบธีมของ KIT UI
+   ไม่งั้นโทเคน --bg/--ink ของเราจะไปทับสีที่หน้านั้นตั้งไว้ แล้วหน้าเพี้ยน
+   ใส่ที่ tag body:  data-kit-theme="off"   (ปุ่มปรับขนาดตัวอักษรยังใช้ได้ตามปกติ) */
+const themeLock = D.body.getAttribute('data-kit-theme')==='off';
+
+function applyTheme(){
+  if(themeLock) return;
+  R.setAttribute('data-theme',theme);
+  R.style.colorScheme = theme==='dark'?'dark':'light';   /* ให้ select/input เป็นสีเข้มด้วย */
+  const b=D.getElementById('kitui-theme'); if(b){b.textContent=theme==='dark'?'☀️':'🌙';b.title=theme==='dark'?'สลับเป็นโหมดสว่าง':'สลับเป็นโหมดมืด';}
+  set('theme',theme);
+  clearTimeout(efT);                                   /* ยกเลิกคิวเก่าที่ค้างจากธีมก่อนหน้า */
+  if(typeof elementFix==='function') elementFix();
+  /* ⚠️ ห้ามอ้างถึงตัวแปรของส่วน "ที่ทด" ตรงนี้!
+     applyTheme() ถูกเรียกก่อนที่ `let pad` ในส่วนที่ 4 จะทำงาน → ชน temporal dead zone
+     แล้ว ReferenceError จะทำให้สคริปต์ตายทั้งก้อน (ปุ่มขนาดอักษร/ที่ทด/เครื่องคิดเลขหายหมด)
+     ใช้วิธียิง event แทน ใครสนใจค่อยไปดักฟังเอง */
+  try{ D.dispatchEvent(new CustomEvent('kitui-theme')); }catch(e){}
+}
+function applyFS(){
+  R.style.fontSize=(16*FS[fsIdx])+'px';
+  const l=D.getElementById('kitui-fslabel'); if(l)l.textContent=FSNAME[fsIdx];
+  set('fs',fsIdx);
+}
+
+/* =============================================================================
+   3) แถบเครื่องมือ
+   ============================================================================= */
+const subj=(D.body.getAttribute('data-subject')||'').toLowerCase();
+/* หลาย widget ไม่ได้ใส่ data-subject ที่ <body> → เดาจากโฟลเดอร์ที่ไฟล์อยู่ด้วย */
+const inPath=/\/(physics|math|chemist)\//i.test(decodeURIComponent(location.pathname));
+const tAttr=D.body.getAttribute('data-tools');
+const wantTools = tAttr!=null ? tAttr.toLowerCase()
+                : ((['math','physics','chem'].includes(subj) || inPath) ? 'pen,calc' : '');
+const hasPen  = wantTools.includes('pen');
+const hasCalc = wantTools.includes('calc');
+
+/* ปุ่มกลับหน้าหลัก — โผล่เฉพาะตอนเปิดจากเว็บห้องติว (พาธมี /app/ อยู่)
+   เปิดไฟล์จากเครื่องตรง ๆ จะไม่มีปุ่มนี้ เพราะไม่มีหน้าหลักให้กลับ ลิงก์จะเสียเปล่า ๆ */
+const homeHref = (()=>{
+  const attr = D.body.getAttribute('data-home');     /* หน้าไหนไม่ได้อยู่ใต้ /app/ ให้ระบุเองได้ */
+  if(attr) return attr;
+  try{
+    const p = decodeURIComponent(location.pathname);
+    const i = p.indexOf('/app/');
+    return i < 0 ? null : p.slice(0, i+1) + 'index.html';
+  }catch(e){ return null; }
+})();
+
+const bar=el('div'); bar.id='kitui-bar';
+bar.innerHTML =
+  `<button id="kitui-grip" title="ย่อ/ขยายแถบเครื่องมือ">⚙️</button>`+
+  (homeHref ? `<button id="kitui-home" title="กลับหน้าหลัก">🏠</button><span class="kitui-sep"></span>` : '')+
+  (themeLock ? '' : `<button id="kitui-theme" title="สลับโหมดมืด/สว่าง">🌙</button><span class="kitui-sep"></span>`)+
+  `<button id="kitui-fsdown" title="ตัวหนังสือเล็กลง">A−</button>`+
+  `<span class="kitui-fs" id="kitui-fslabel">ปกติ</span>`+
+  `<button id="kitui-fsup" title="ตัวหนังสือใหญ่ขึ้น">A+</button>`+
+  (hasPen ? `<span class="kitui-sep"></span><button id="kitui-penbtn" title="ที่ทด (เขียนด้วยปากกา)">✏️</button>`:'')+
+  (hasCalc? `<button id="kitui-calcbtn" title="เครื่องคิดเลขวิทยาศาสตร์">🧮</button>`:'');
+D.body.appendChild(bar);
+
+if(!themeLock) D.getElementById('kitui-theme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();};
+D.getElementById('kitui-fsup').onclick=()=>{if(fsIdx<4){fsIdx++;applyFS();}};
+D.getElementById('kitui-fsdown').onclick=()=>{if(fsIdx>0){fsIdx--;applyFS();}};
+D.getElementById('kitui-grip').onclick=()=>bar.classList.toggle('hidden');
+if(homeHref) D.getElementById('kitui-home').onclick=()=>{ location.href=homeHref; };
+
+/* ปุ่มกลับแบบลอยมุมซ้ายบน — มีคำว่า "กลับ" เต็ม ๆ ไม่ใช่ไอคอนเปล่า
+   (ของเดิมเป็น 🏠 เล็ก ๆ ปนอยู่ในแถบมุมขวาล่าง เพื่อนหาไม่เจอเลยไม่กด) */
+if(homeHref){
+  const back=el('button'); back.id='kitui-back';
+  back.type='button'; back.title='กลับหน้ารวมวิชา';
+  back.innerHTML='<span class="ar">←</span><span>กลับ</span>';
+  back.onclick=()=>{ location.href=homeHref; };
+  const nav=el('div'); nav.id='kitui-nav';
+  nav.appendChild(back);
+
+  /* ปุ่มถาม AI — เจ้าของทักว่าไม่มีใครย้อนกลับไปหน้ารวมเพื่อกดถาม ต้องถามจากหน้าที่เรียนอยู่ได้เลย
+     ส่งวิชาของหน้านี้ไปด้วย (?s=) หน้าถามจะได้เลือกวิชาให้เอง ไม่ต้องมากดซ้ำ
+     v3.7: site/ask-panel.js จะมาดักปุ่มนี้ให้เปิดเป็น "แผงข้าง" แทนการเด้งออกจากหน้า
+     ถ้าไฟล์นั้นโหลดไม่ได้ ปุ่มก็ยังเป็นลิงก์ธรรมดาใช้ได้เหมือนเดิม (ไม่พังทั้งคู่) */
+  const onAsk = /(^|\/)ask\.html$/.test(location.pathname);
+  if(!onAsk){
+    const subj = D.body.getAttribute('data-subject') || '';
+    const a=el('a'); a.id='kitui-ask';
+    /* ส่งหน้าปัจจุบันไปด้วย หน้าถามจะได้ทำปุ่มกลับให้ย้อนมาที่หน้านี้ ไม่ใช่เด้งไปหน้ารวม */
+    const q=[];
+    if(subj) q.push('s='+encodeURIComponent(subj));
+    q.push('from='+encodeURIComponent(location.pathname));
+    a.href = homeHref.replace(/index\.html$/,'ask.html') + '?' + q.join('&');
+    a.title='ถาม AI เรื่องที่กำลังอ่านอยู่';
+    a.innerHTML='<span class="ar">🔎</span><span>ถาม AI</span>';
+    nav.appendChild(a);
+  }
+  const tb=el('div'); tb.id='kitui-topbg'; D.body.appendChild(tb);
+  D.body.appendChild(nav);
+  D.body.classList.add('kitui-hasback');
+
+  /* ปุ่ม 💬 ส่งความเห็น — เก็บโค้ดไว้ที่ site/feedback.js ไฟล์เดียว ไม่ฝังซ้ำใน 200 กว่าไฟล์
+     ⚠️ เดิมคิดจาก homeHref โดยสมมติว่าลงท้าย index.html เสมอ (ตัด 10 ตัว)
+        แต่หน้า ask.html ที่มากับ ?from= จะตั้ง data-home เป็น "พาธของหน้าที่มา" ซึ่งไม่ได้ลงท้ายแบบนั้น
+        ตัด 10 ตัวจึงได้พาธเพี้ยน กลายเป็น ".../ชื่อไฟล์.hfeedback.js" แล้วสคริปต์โหลดไม่ขึ้นเงียบ ๆ
+        (เจอ 2026-09-05 ตอนทำแผงถาม AI) → คิดรากเว็บจาก location เองแทน ไม่พึ่ง data-home */
+  const rootURL = (function(){
+    try{
+      const p = decodeURIComponent(location.pathname);
+      const i = p.indexOf('/app/');
+      if(i >= 0) return p.slice(0, i+1);            /* หน้าเรียนใต้ /app/ -> รากเว็บ */
+    }catch(e){}
+    return location.pathname.replace(/[^/]*$/, '');  /* หน้าอื่น (เช่น ask.html ที่ราก) */
+  })();
+  /* ask-panel.js ไว้หน้าสุด จะได้ผูกปุ่ม "ถาม AI" ให้เปิดแผงได้เร็วที่สุด
+     ถ้าผู้ใช้กดก่อนสคริปต์มาถึง ปุ่มก็ยังเป็นลิงก์ธรรมดา เด้งไปหน้าถามเต็มจอ ไม่พัง */
+  /* ต่อ ?v=<เวอร์ชัน KIT UI> ท้ายชื่อไฟล์ — ไม่งั้นเบราว์เซอร์เสิร์ฟไฟล์เก่าจากแคช
+     เจอ 2026-09-07: อัปเดต feedback.js เป็น 2.1 แล้ว แต่หน้าเว็บยังได้ 1.0 อยู่
+     เพราะสคริปต์ตัวที่ KIT UI โหลด (ไม่มี ?v=) ชิงทำงานก่อน แล้วตัวที่มี ?v= ก็ถูกกันด้วย
+     ยามกันโหลดซ้ำ (if(window.__FB__) return) -> ของใหม่ไม่มีวันได้ทำงานเลย */
+  ['ask-panel.js','feedback.js','tour.js'].forEach(function(n){
+    const s=el('script'); s.src=rootURL+n+'?v='+window.__KITUI__; s.defer=true; D.body.appendChild(s);
+  });
+}
+applyTheme(); applyFS();
+
+/* ปิดแผงด้วยปุ่ม Esc */
+D.addEventListener('keydown',e=>{ if(e.key==='Escape') D.querySelectorAll('.kitui-sheet.open').forEach(s=>s.classList.remove('open')); });
+
+/* ลากหัวแผงเพื่อปรับความสูง */
+function makeResizable(sheet){
+  const head=sheet.querySelector('.kitui-head'); let y0=0,h0=0,drag=false;
+  head.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    drag=true;y0=e.clientY;h0=sheet.getBoundingClientRect().height;head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const h=Math.min(innerHeight*.95,Math.max(180,h0+(y0-e.clientY)));
+    sheet.classList.remove('full'); sheet.style.height=h+'px';
+    if(sheet.id==='kitui-pad') fitPad();
+  });
+  head.addEventListener('pointerup',e=>{drag=false;try{head.releasePointerCapture(e.pointerId)}catch(x){}});
+}
+
+/* =============================================================================
+   4) ที่ทด — ปากกา / ปากกาเน้น / ยางลบ  หลายหน้า  เซฟอัตโนมัติ
+   ============================================================================= */
+let pad,padCv,padCx,pages=[[]],pg=0,undone=[],histo=[];
+let tool='pen',color='#111827',width=2.4,penSeen=0;
+const COLORS=['#111827','#2563eb','#dc2626','#16a34a','#f59e0b'];
+const PADKEY='pad-'+location.pathname.split('/').pop();
+
+function buildPad(){
+  pad=el('div','kitui-sheet'); pad.id='kitui-pad';
+  pad.innerHTML=
+   `<div class="kitui-head">
+      <b>✏️ ที่ทด</b>
+      <button data-t="pen" class="on">🖊️</button>
+      <button data-t="hl">🖍️</button>
+      <button data-t="er">🧽</button>
+      ${COLORS.map((c,i)=>`<button class="kitui-sw${i===0?' on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}
+      <button data-w="1.2">เส้นบาง</button><button data-w="2.4" class="on">กลาง</button><button data-w="4.5">หนา</button>
+      <span class="kitui-spacer"></span>
+      <button id="kitui-undo">↶</button><button id="kitui-redo">↷</button>
+      <button id="kitui-pgprev">‹</button><span id="kitui-pgnum" style="font-size:.82rem;font-weight:700">1/1</span><button id="kitui-pgnext">›</button>
+      <button id="kitui-pgadd">+ หน้า</button>
+      <button id="kitui-clear">ล้างหน้านี้</button>
+      <button id="kitui-full">⛶</button>
+      <button id="kitui-padclose">✕</button>
+    </div>
+    <div class="kitui-padwrap"><canvas></canvas></div>`;
+  D.body.appendChild(pad);
+  padCv=pad.querySelector('canvas'); padCx=padCv.getContext('2d');
+  makeResizable(pad);
+
+  pad.querySelector('.kitui-head').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    if(b.dataset.t){tool=b.dataset.t;pad.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));}
+    if(b.dataset.c){color=b.dataset.c;pad.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));}
+    if(b.dataset.w){width=+b.dataset.w;pad.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));}
+  });
+  D.getElementById('kitui-undo').onclick=()=>{ if(histo.length){ undone.push(pages[pg]); pages[pg]=histo.pop(); draw(); save(); } };
+  D.getElementById('kitui-redo').onclick=()=>{ if(undone.length){ histo.push(pages[pg]); pages[pg]=undone.pop(); draw(); save(); } };
+  D.getElementById('kitui-clear').onclick=()=>{ snap(); pages[pg]=[]; draw(); save(); };
+  D.getElementById('kitui-pgadd').onclick=()=>{ pages.splice(pg+1,0,[]); pg++; histo=[];undone=[]; draw(); save(); };
+  D.getElementById('kitui-pgprev').onclick=()=>{ if(pg>0){pg--;histo=[];undone=[];draw();} };
+  D.getElementById('kitui-pgnext').onclick=()=>{ if(pg<pages.length-1){pg++;histo=[];undone=[];draw();} };
+  D.getElementById('kitui-full').onclick=()=>{ pad.classList.toggle('full'); pad.style.height=''; fitPad(); };
+  D.getElementById('kitui-padclose').onclick=()=>pad.classList.remove('open');
+
+  /* ---- วาด ---- */
+  let cur=null;
+  padCv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='pen') penSeen=Date.now();
+    if(e.pointerType==='touch' && Date.now()-penSeen<1500) return;   /* กันฝ่ามือแตะตอนใช้สไตลัส */
+    const p=pt(e);
+    if(tool==='er'){ snap(); erase(p); return; }
+    snap();
+    cur={c:color,w:width,hl:tool==='hl',pts:[p]};
+    pages[pg].push(cur); draw();
+    try{ padCv.setPointerCapture(e.pointerId); }catch(x){}  /* บางเบราว์เซอร์/ปากกาโยน error ตรงนี้ ห้ามให้ล้มทั้งเส้น */
+  });
+  padCv.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch' && Date.now()-penSeen<1500) return;
+    if(tool==='er'&&e.buttons){ erase(pt(e)); return; }
+    if(!cur||!e.buttons)return;
+    /* getCoalescedEvents ให้ลายลื่นขึ้นตอนลากเร็ว แต่บางกรณีคืนอาร์เรย์ว่าง → ต้อง fallback ไม่งั้นเส้นหาย */
+    let evs=[e];
+    if(e.getCoalescedEvents){ const c=e.getCoalescedEvents(); if(c&&c.length) evs=c; }
+    evs.forEach(ev=>cur.pts.push(pt(ev)));
+    draw();
+  });
+  const end=()=>{ if(cur){cur=null;save();} };
+  padCv.addEventListener('pointerup',end); padCv.addEventListener('pointercancel',end);
+  padCv.addEventListener('pointerleave',end);
+
+  addEventListener('resize',()=>{ if(pad.classList.contains('open')) fitPad(); });
+  D.addEventListener('kitui-theme',()=>draw());   /* สลับธีมแล้ววาดลายใหม่ เส้นดำ<->ขาวตามพื้น */
+  load(); fitPad();
+}
+function pt(e){
+  const r=padCv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height,
+          p:(e.pointerType==='pen'&&e.pressure>0)?e.pressure:0.5};   /* เก็บเป็นสัดส่วน 0-1 → resize แล้วลายไม่เพี้ยน */
+}
+function snap(){ histo.push(pages[pg].slice()); if(histo.length>60)histo.shift(); undone=[]; }
+function erase(p){
+  const r=padCv.getBoundingClientRect(), rad=18/r.width;
+  const keep=pages[pg].filter(s=>!s.pts.some(q=>Math.hypot(q.x-p.x,(q.y-p.y)*(r.height/r.width))<rad));
+  if(keep.length!==pages[pg].length){ pages[pg]=keep; draw(); save(); }
+}
+function fitPad(){
+  const w=pad.querySelector('.kitui-padwrap').clientWidth, h=pad.querySelector('.kitui-padwrap').clientHeight;
+  const dpr=Math.min(devicePixelRatio||1,2.5);
+  padCv.width=Math.max(1,w*dpr); padCv.height=Math.max(1,h*dpr);
+  draw();
+}
+function draw(){
+  const W=padCv.width,H=padCv.height,dpr=Math.min(devicePixelRatio||1,2.5);
+  padCx.clearRect(0,0,W,H);
+  /* เส้นตารางจาง ๆ ให้เขียนตรง */
+  const dark=R.getAttribute('data-theme')==='dark';
+  padCx.strokeStyle=dark?'rgba(148,163,184,.14)':'rgba(100,116,139,.13)'; padCx.lineWidth=1;
+  for(let y=28*dpr;y<H;y+=28*dpr){padCx.beginPath();padCx.moveTo(0,y);padCx.lineTo(W,y);padCx.stroke();}
+  padCx.lineCap='round'; padCx.lineJoin='round';
+  pages[pg].forEach(s=>{
+    padCx.globalAlpha=s.hl?0.32:1;
+    padCx.strokeStyle=(dark&&s.c==='#111827')?'#e5e9f0':s.c;
+    for(let i=1;i<s.pts.length;i++){
+      const a=s.pts[i-1],b=s.pts[i];
+      padCx.lineWidth=(s.hl?s.w*4:s.w*(0.55+b.p))*dpr;
+      padCx.beginPath(); padCx.moveTo(a.x*W,a.y*H); padCx.lineTo(b.x*W,b.y*H); padCx.stroke();
+    }
+    if(s.pts.length===1){ /* จุดเดียว */
+      padCx.fillStyle=padCx.strokeStyle; padCx.beginPath();
+      padCx.arc(s.pts[0].x*W,s.pts[0].y*H,(s.hl?s.w*2:s.w)*dpr,0,7); padCx.fill();
+    }
+  });
+  padCx.globalAlpha=1;
+  const n=D.getElementById('kitui-pgnum'); if(n)n.textContent=(pg+1)+'/'+pages.length;
+}
+function save(){ try{ localStorage.setItem('kitui-'+PADKEY, JSON.stringify(pages)); }catch(e){} }
+function load(){
+  try{ const j=JSON.parse(localStorage.getItem('kitui-'+PADKEY)); if(Array.isArray(j)&&j.length){pages=j;pg=0;} }catch(e){}
+}
+
+if(hasPen){
+  buildPad();
+  D.getElementById('kitui-penbtn').onclick=()=>{
+    const o=pad.classList.toggle('open');
+    D.getElementById('kitui-penbtn').classList.toggle('on',o);
+    if(o) fitPad();
+  };
+}
+
+/* =============================================================================
+   5) เครื่องคิดเลขวิทยาศาสตร์  (tokenizer → shunting-yard → RPN  ไม่ใช้ eval)
+   ============================================================================= */
+const FN={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,ln:1,log:1,sqrt:1,abs:1,exp:1};
+const PREC={'+':1,'-':1,'*':2,'/':2,'^':4,'u-':3};
+function tokenize(s){
+  s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/√/g,'sqrt').replace(/π/g,'PI');
+  const out=[]; const re=/(\d+\.?\d*|\.\d+|[A-Za-z]+|\*\*|[+\-*/^%!()])/g; let m;
+  while((m=re.exec(s))) out.push(m[1]);
+  return out;
+}
+function toRPN(tk){
+  const out=[],op=[]; let prev=null;
+  for(let t of tk){
+    if(t==='**')t='^';
+    if(/^[\d.]+$/.test(t)){ out.push(parseFloat(t)); }
+    else if(t==='PI'){ out.push(Math.PI); }
+    else if(t==='e'||t==='E'){ out.push(Math.E); }
+    else if(t==='ANS'){ out.push(ANS); }
+    else if(FN[t]){ op.push(t); }
+    else if(t==='('){ op.push(t); }
+    else if(t===')'){
+      while(op.length&&op[op.length-1]!=='(') out.push(op.pop());
+      if(!op.length) throw 0; op.pop();
+      if(op.length&&FN[op[op.length-1]]) out.push(op.pop());
+    }
+    else if(t==='!'||t==='%'){ out.push(t==='!'?'fact':'pct'); }
+    else if('+-*/^'.includes(t)){
+      let o=t;
+      const unary = (prev===null||prev==='('||'+-*/^'.includes(prev));
+      if(t==='-'&&unary) o='u-';
+      else if(t==='+'&&unary){ prev=t; continue; }
+      while(op.length){
+        const top=op[op.length-1];
+        if(top==='('||FN[top])break;
+        const rightAssoc=(o==='^'||o==='u-');
+        if(PREC[top]>PREC[o] || (PREC[top]===PREC[o]&&!rightAssoc)) out.push(op.pop()); else break;
+      }
+      op.push(o);
+    }
+    else throw 0;
+    prev=t;
+  }
+  while(op.length){ const o=op.pop(); if(o==='(')throw 0; out.push(o); }
+  return out;
+}
+function evalRPN(rpn,deg){
+  const st=[], D2R=deg?Math.PI/180:1, R2D=deg?180/Math.PI:1;
+  const pop=()=>{ if(!st.length)throw 0; return st.pop(); };
+  for(const t of rpn){
+    if(typeof t==='number'){ st.push(t); continue; }
+    if(t==='fact'){ const n=pop(); if(n<0||n>170||n!==Math.floor(n))throw 0; let r=1; for(let i=2;i<=n;i++)r*=i; st.push(r); continue; }
+    if(t==='pct'){ st.push(pop()/100); continue; }
+    if(t==='u-'){ st.push(-pop()); continue; }
+    if(FN[t]){
+      const a=pop();
+      st.push( t==='sin'?Math.sin(a*D2R) : t==='cos'?Math.cos(a*D2R) : t==='tan'?Math.tan(a*D2R)
+             : t==='asin'?Math.asin(a)*R2D : t==='acos'?Math.acos(a)*R2D : t==='atan'?Math.atan(a)*R2D
+             : t==='ln'?Math.log(a) : t==='log'?Math.log10(a) : t==='sqrt'?Math.sqrt(a)
+             : t==='abs'?Math.abs(a) : Math.exp(a) );
+      continue;
+    }
+    const b=pop(),a=pop();
+    st.push( t==='+'?a+b : t==='-'?a-b : t==='*'?a*b : t==='/'?a/b : Math.pow(a,b) );
+  }
+  if(st.length!==1) throw 0;
+  return st[0];
+}
+function calc(src,deg){ return evalRPN(toRPN(tokenize(src)),deg); }
+
+let ANS=0, expr='', calcSheet, isDeg=true;
+const KEYS=[
+ ['DEG','deg','fn'],['(','(',''],[')',')',''],['⌫','del','del'],['AC','ac','del'],
+ ['sin','sin(','fn'],['cos','cos(','fn'],['tan','tan(','fn'],['π','π','fn'],['÷','÷','op'],
+ ['sin⁻¹','asin(','fn'],['cos⁻¹','acos(','fn'],['tan⁻¹','atan(','fn'],['e','e','fn'],['×','×','op'],
+ ['ln','ln(','fn'],['log','log(','fn'],['√','√(','fn'],['xʸ','^','fn'],['−','−','op'],
+ ['7','7',''],['8','8',''],['9','9',''],['x!','!','fn'],['+','+','op'],
+ ['4','4',''],['5','5',''],['6','6',''],['%','%','fn'],['ANS','ANS','fn'],
+ ['1','1',''],['2','2',''],['3','3',''],['.','.',''],['=','eq','eq'],
+ ['0','0','w3'],['x²','^2','fn']
+];
+function buildCalc(){
+  calcSheet=el('div','kitui-sheet'); calcSheet.id='kitui-calc';
+  calcSheet.innerHTML=
+   `<div class="kitui-head"><b>🧮 เครื่องคิดเลขวิทยาศาสตร์</b><span class="kitui-spacer"></span>
+      <button id="kitui-calcclose">✕</button></div>
+    <div class="kitui-disp"><div class="ex" id="kitui-ex">&nbsp;</div><div class="rs" id="kitui-rs">0</div></div>
+    <div class="kitui-keys" id="kitui-keys">
+      ${KEYS.map(k=>`<button class="${k[2]}" data-k="${k[1].replace(/"/g,'&quot;')}">${k[0]}</button>`).join('')}
+    </div>`;
+  D.body.appendChild(calcSheet);
+  D.getElementById('kitui-calcclose').onclick=()=>calcSheet.classList.remove('open');
+  const ex=D.getElementById('kitui-ex'), rs=D.getElementById('kitui-rs');
+  const show=()=>{ ex.textContent=expr||' ';
+    try{ rs.textContent = expr? fmt(calc(expr,isDeg)) : '0'; rs.style.opacity=.62; }
+    catch(e){ rs.style.opacity=.35; }
+  };
+  D.getElementById('kitui-keys').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return; const k=b.dataset.k;
+    if(k==='ac'){ expr=''; rs.textContent='0'; ex.textContent=' '; return; }
+    if(k==='del'){ expr=expr.slice(0,-1); show(); return; }
+    if(k==='deg'){ isDeg=!isDeg; b.textContent=isDeg?'DEG':'RAD'; b.classList.toggle('on',!isDeg); show(); return; }
+    if(k==='eq'){
+      rs.style.opacity=1;
+      try{
+        const v=calc(expr,isDeg);
+        if(Number.isNaN(v)){ rs.textContent='ไม่นิยาม (โดเมนไม่ถูก)'; return; }
+        if(!isFinite(v)){ rs.textContent='หารด้วย 0 ไม่ได้'; return; }
+        ANS=v; ex.textContent=expr+' ='; rs.textContent=fmt(v); expr=String(v);
+      }catch(err){ rs.textContent='รูปแบบไม่ถูกต้อง'; }
+      return;
+    }
+    expr+=k; show();
+  });
+}
+function fmt(v){
+  if(!isFinite(v)) return v>0?'∞':(v<0?'-∞':'ไม่นิยาม');
+  if(Math.abs(v)>=1e12||(Math.abs(v)<1e-9&&v!==0)) return v.toExponential(8).replace(/e/,'×10^');
+  return String(Math.round(v*1e10)/1e10);
+}
+if(hasCalc){
+  buildCalc();
+  D.getElementById('kitui-calcbtn').onclick=()=>{
+    const o=calcSheet.classList.toggle('open');
+    D.getElementById('kitui-calcbtn').classList.toggle('on',o);
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ปุ่ม "ข้อต่อไป" ที่เพิ่งโผล่ ต้องเลื่อนมาให้เห็นเอง
+   ---------------------------------------------------------------------------
+   เจอ 2026-09-07: เจ้าของแจ้งว่า **เพื่อนหลายคนทำข้อสอบไทยในเว็บไม่ได้ทั้งชุด**
+   อาการ "กดตอบแล้วไม่ไป"
+
+   ต้นเหตุ (วัดจริงบนจอ 360x640 ซึ่งเป็นขนาดมือถือที่พบบ่อย):
+     พอกดตัวเลือก คำอธิบายเฉลยยาว ~200px ถูกแทรกเข้ามา ดันปุ่ม "ข้อถัดไป →"
+     ลงไปอยู่ที่ y=711 ขณะที่จอสูงแค่ 640  ->  **ปุ่มอยู่นอกจอสนิท**
+     ผู้ใช้เห็นแค่เฉลยโผล่มา ไม่มีอะไรบอกว่ายังมีปุ่มอยู่ข้างล่าง เลยนึกว่าเว็บค้าง
+     (ยิ่งเมื่อวานเปลี่ยนจาก "เด้งเอง" เป็น "กดเอง" อาการนี้ยิ่งชัด)
+
+   แก้ที่นี่ที่เดียวเพราะหน้าข้อสอบแต่ละหน้าเขียนคนละแบบ ตามแก้ทีละไฟล์แล้วหลุดแน่
+   ทำงานกับปุ่ม/ลิงก์ที่ข้อความมีคำว่า "ข้อต่อไป" หรือ "ข้อถัดไป" เท่านั้น
+   และจะเลื่อน **หลังผู้ใช้แตะหน้าจอแล้วเท่านั้น** จะได้ไม่มีการเลื่อนเองตอนเปิดหน้า
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  /* 2026-09-09 หน้า EAP เปลี่ยนเป็นภาษาอังกฤษล้วน ปุ่มเลยเขียนว่า "Next question"
+     ถ้าจับแต่คำไทย ปุ่มบนหน้าอังกฤษจะหลุดนอกจอแล้วไม่มีอะไรเลื่อนให้ = อาการ "เว็บค้าง" เดิมกลับมา */
+  const NEXT_RE = /ข้อ\s*(ต่อ|ถัด)ไป|\bnext\s+(question|item)\b/i;
+  let interacted = false;
+  const seen = new WeakSet();
+
+  function isVisible(el){
+    return el.offsetParent !== null && el.getBoundingClientRect().height > 0;
+  }
+  function bringIntoView(el){
+    const r = el.getBoundingClientRect();
+    const bar = D.getElementById('kitui-bar');
+    /* กันไม่ให้ปุ่มไปหลบอยู่ใต้แถบเครื่องมือลอยด้านล่าง */
+    const barH = bar ? bar.getBoundingClientRect().height + 14 : 14;
+    if (r.top >= 0 && r.bottom <= innerHeight - barH) return;   /* เห็นอยู่แล้ว ไม่ต้องขยับ */
+    try { el.scrollIntoView({block:'center', behavior:'smooth'}); }
+    catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+  }
+  function scan(){
+    D.querySelectorAll('button,a').forEach(function(el){
+      if(!NEXT_RE.test(el.textContent || '')) return;
+      if(!isVisible(el)){ seen.delete(el); return; }   /* ซ่อนแล้ว -> รอบหน้าถือว่า "เพิ่งโผล่" */
+      if(seen.has(el)) return;
+      seen.add(el);
+      if(interacted) bringIntoView(el);
+    });
+  }
+  let t = 0;
+  const mo = new MutationObserver(function(){ clearTimeout(t); t = setTimeout(scan, 90); });
+  try{
+    mo.observe(D.body, {childList:true, subtree:true, attributes:true,
+                        attributeFilter:['style','class','hidden']});
+  }catch(e){}
+  D.addEventListener('click', function(){ interacted = true; setTimeout(scan, 140); }, true);
+  setTimeout(scan, 600);      /* จับสถานะตั้งต้น แต่ยังไม่เลื่อน เพราะ interacted ยัง false */
+})();
+
+})();
+
+</script>
+<!--/KIT-UI-->
+</body>
+</html>

@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สามก๊ก ตอนกวนอูไปรับราชการกับโจโฉ — ติวกลางภาค</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- ============================================================
+     widget-template.html — ก๊อปไฟล์นี้ทั้งไฟล์เพื่อขึ้น widget ใหม่
+     สไตล์ inline มาให้แล้ว (ไฟล์เดียวจบ ส่งเพื่อน/เปิดเดี่ยวได้)
+     1) เปลี่ยน data-subject ที่ <body> ให้ตรงวิชา -> สีเปลี่ยนทั้งหน้า
+        physics | bio | chem | christ | islam | history | math | eng | thai
+     2) แก้ <title> + header + เนื้อในแท็บ
+     3) ต้นฉบับสไตล์ = ../_kit/design-tokens.css (แก้ที่นั่นถ้าจะเปลี่ยนมาตรฐานกลาง)
+     ============================================================ -->
+<style>
+/* ===== TOKENS (สำเนาจาก design-tokens.css — ดูคำอธิบายเต็มที่ไฟล์นั้น) ===== */
+:root{
+  --font:'Sarabun','Noto Sans Thai',system-ui,-apple-system,sans-serif;
+  --bg:#eef2f7;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--card:#fff;--soft:#f8fafc;
+  --shadow:0 1px 4px rgba(15,23,42,.08);
+  --ok:#059669;--bad:#dc2626;
+  --warn-bg:#fff7ed;--warn-bd:#f97316;--tip-bg:#ecfdf5;--tip-bd:#10b981;
+  --info-bg:#eff6ff;--info-bd:#3b82f6;--steps-bg:#fffbeb;--steps-bd:#fcd34d;--steps-dash:#fde68a;
+  --hot-bg:#fee2e2;--hot-ink:#b91c1c;--badge-bg:#fef9c3;--badge-ink:#854d0e;
+  --radius:14px;--radius-sm:10px;--radius-pill:999px;
+  --accent:#4f46e5;--accent-head:#312e81;--accent-ink:#3730a3;--accent-soft:#eef2ff;
+  --accent-bd:#c7d2fe;--accent-chip:#e0e7ff;--accent-ghost:#a5b4fc;
+}
+body[data-subject="physics"]{--accent:#4f46e5;--accent-head:#312e81;--accent-ink:#3730a3;--accent-soft:#eef2ff;--accent-bd:#c7d2fe;--accent-chip:#e0e7ff;--accent-ghost:#a5b4fc;--bg:#eef2f7}
+body[data-subject="bio"]{--accent:#16a34a;--accent-head:#14532d;--accent-ink:#166534;--accent-soft:#f0fdf4;--accent-bd:#bbf7d0;--accent-chip:#dcfce7;--accent-ghost:#86efac;--bg:#f0f4ef}
+body[data-subject="chem"]{--accent:#ea7317;--accent-head:#7c3a06;--accent-ink:#c2560c;--accent-soft:#fff7ed;--accent-bd:#fed7aa;--accent-chip:#ffedd5;--accent-ghost:#fdba74;--bg:#f6f2ec}
+body[data-subject="christ"]{--accent:#7c3aed;--accent-head:#4c1d95;--accent-ink:#6d28d9;--accent-soft:#f5f3ff;--accent-bd:#ddd6fe;--accent-chip:#ede9fe;--accent-ghost:#c4b5fd;--bg:#f2eff7}
+body[data-subject="islam"]{--accent:#0d9488;--accent-head:#134e4a;--accent-ink:#0f766e;--accent-soft:#f0fdfa;--accent-bd:#99f6e4;--accent-chip:#ccfbf1;--accent-ghost:#5eead4;--bg:#eef4f2}
+body[data-subject="history"]{--accent:#b45309;--accent-head:#78350f;--accent-ink:#92400e;--accent-soft:#fffbeb;--accent-bd:#fde68a;--accent-chip:#fef3c7;--accent-ghost:#fcd34d;--bg:#f5f1e8}
+body[data-subject="math"]{--accent:#0284c7;--accent-head:#0c4a6e;--accent-ink:#0369a1;--accent-soft:#f0f9ff;--accent-bd:#bae6fd;--accent-chip:#e0f2fe;--accent-ghost:#7dd3fc;--bg:#edf3f7}
+body[data-subject="eng"]{--accent:#db2777;--accent-head:#831843;--accent-ink:#be185d;--accent-soft:#fdf2f8;--accent-bd:#fbcfe8;--accent-chip:#fce7f3;--accent-ghost:#f9a8d4;--bg:#f7eef3}
+body[data-subject="thai"]{--accent:#dc2626;--accent-head:#7f1d1d;--accent-ink:#b91c1c;--accent-soft:#fef2f2;--accent-bd:#fecaca;--accent-chip:#fee2e2;--accent-ghost:#fca5a5;--bg:#f7efef}
+body[data-subject="hindu"]{--accent:#ca8a04;--accent-head:#713f12;--accent-ink:#a16207;--accent-soft:#fefce8;--accent-bd:#fef08a;--accent-chip:#fef9c3;--accent-ghost:#fde047;--bg:#f6f4e8}
+
+/* ===== COMPONENTS ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:10px 12px 60px}
+header{padding:18px 4px 6px}
+header h1{font-size:1.35rem;color:var(--accent-head)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--accent-chip);color:var(--accent-ink);border-radius:var(--radius-pill);padding:3px 12px;font-size:.82rem;font-weight:600}
+.chip.hot{background:var(--hot-bg);color:var(--hot-ink)}
+.badge{display:inline-block;background:var(--badge-bg);color:var(--badge-ink);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;vertical-align:middle}
+.tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:10px 2px;z-index:10;-webkit-overflow-scrolling:touch}
+.tab-btn{white-space:nowrap;padding:8px 14px;border-radius:var(--radius-pill);border:1.5px solid var(--accent-bd);background:#fff;color:var(--accent-ink);cursor:pointer;font-size:.92rem;font-family:inherit;font-weight:600;flex-shrink:0}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* การ์ด START-HERE + ปุ่มกระโดดแท็บ + ข้อความหมายเหตุตัวเล็ก
+   (ย้ายมาไว้ในเทมเพลต 2026-09-09 — เดิมแต่ละหน้านิยามเองซ้ำ ๆ
+    พอทำหน้าใหม่จากเทมเพลตแล้วลืม ปุ่มจะกลายเป็นสไตล์ดีฟอลต์ของเบราว์เซอร์) */
+/* ⚠️ 3 คลาสนี้หน้าอื่นนิยามไว้ในไฟล์ตัวเอง แต่ **เทมเพลตกลางไม่มี**
+   หน้านี้สร้างจากเทมเพลต + CSS เพิ่มของตัวเอง เลยลืมไป -> ปุ่ม "เปิดแท็บนี้"
+   ตกไปใช้สไตล์ดีฟอลต์ของเบราว์เซอร์ (border:2px outset พื้นเทา ไม่มี padding)
+   เจ้าของแคปมาให้ดู 2026-09-09 ว่า "อักษรลอย"
+   คัดนิยามมาจากหน้าอื่นในวอลต์ให้หน้าตาตรงกันทั้งเว็บ */
+.card.sh{border:2px solid var(--accent-bd);background:var(--accent-soft)}
+.sh h3{margin-top:0}
+.sh ol{margin:.5rem 0 .7rem 1.25rem;padding:0;line-height:2}
+.sh ol li{margin:.3rem 0}
+.sh .go{display:inline-block;margin-left:.35rem;padding:2px 10px;border-radius:999px;
+  border:1.5px solid var(--accent-bd);background:var(--card);color:var(--accent-ink);
+  font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.sh .go:hover{background:var(--accent-chip)}
+.mins{color:var(--muted);font-size:.9rem}
+.tab{display:none}
+.tab.show{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.card h2{font-size:1.15rem;color:var(--accent-head);margin-bottom:2px}
+.card h3{font-size:1.05rem;color:var(--ink);margin-bottom:6px}
+.sub{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+details.concept{border:1px solid var(--line);border-radius:var(--radius-sm);margin:8px 0;overflow:hidden}
+details.concept summary{padding:10px 14px;cursor:pointer;font-weight:600;background:var(--soft);list-style:none}
+details.concept summary::before{content:"▸ ";color:var(--accent)}
+details.concept[open] summary::before{content:"▾ "}
+details.concept .body{padding:10px 14px;border-top:1px solid var(--line);font-size:.95rem}
+.formula{background:var(--accent-soft);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 4px 4px 0;font-weight:600;color:var(--accent-ink)}
+.warn{background:var(--warn-bg);border-left:4px solid var(--warn-bd);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+.tip{background:var(--tip-bg);border-left:4px solid var(--tip-bd);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:var(--radius-sm);padding:10px 16px;font-size:.95rem;cursor:pointer;font-family:inherit;font-weight:600}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent-ghost)}
+.btn.small{padding:6px 12px;font-size:.85rem}
+.btn.green{background:var(--ok)}.btn.red{background:var(--bad)}
+.seg{display:inline-flex;border:1.5px solid var(--accent-bd);border-radius:var(--radius-sm);overflow:hidden;margin:4px 0;flex-wrap:wrap}
+.seg button{border:0;background:#fff;padding:8px 12px;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--accent-ink)}
+.seg button.on{background:var(--accent);color:#fff}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.slider-row{margin:8px 0}.slider-row label{font-size:.92rem;font-weight:600}
+.slider-val{color:var(--accent);font-weight:700}
+.big-val{font-size:1.3rem;font-weight:700;color:var(--accent);margin:6px 0}
+.q-text,.tf-q{font-size:1rem;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:6px}
+.ans-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+.ans-in{flex:1;min-width:120px;padding:10px 12px;border:2px solid #cbd5e1;border-radius:var(--radius-sm);font-size:1rem;font-family:inherit}
+.ans-in:focus{outline:none;border-color:var(--accent)}
+.ans-unit{font-weight:700;color:#475569;min-width:24px}
+.fb{margin:6px 0;font-weight:600;min-height:1.2em}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.hint-box div{background:var(--info-bg);border-left:4px solid var(--info-bd);padding:8px 12px;margin:6px 0;border-radius:6px;font-size:.93rem}
+.drill-btns,.tf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tf-btns .btn{flex:1;max-width:140px}
+.score{margin-top:8px;color:var(--muted);font-size:.88rem}
+.steps{background:var(--steps-bg);border:1px solid var(--steps-bd);border-radius:var(--radius-sm);padding:12px 14px;margin:8px 0;display:none;font-size:.95rem}
+.steps.show{display:block}
+.steps .st{padding:4px 0;border-bottom:1px dashed var(--steps-dash)}
+.steps .st:last-child{border-bottom:0}
+table.ref{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+table.ref th,table.ref td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+table.ref th{background:var(--accent-soft);color:var(--accent-ink)}
+svg{max-width:100%;height:auto;display:block}
+.svg-box{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px;margin:8px 0}
+select{padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:.9rem;background:#fff}
+sup,sub{font-size:.72em}
+@media(max-width:480px){.card{padding:12px}header h1{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+
+<!-- ▼▼ เปลี่ยน data-subject ให้ตรงวิชา = สีเปลี่ยนทั้งหน้า ▼▼ -->
+<body data-subject="thai">
+<style>
+details.concept .body p{margin:6px 0}
+details.concept .body ul,details.concept .body ol{margin:6px 0 8px 1.3rem}
+details.concept .body li{margin:3px 0}
+.card h4{font-size:.98rem;color:var(--accent-ink);margin:12px 0 4px}
+.card ul,.card ol{margin:6px 0 8px 1.3rem}
+.card li{margin:3px 0}
+.card p{margin:6px 0}
+small{color:var(--muted);font-size:.78em}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.ref td.l,table.ref th.l{text-align:left}
+table.ref td{vertical-align:top}
+.src{color:var(--muted);font-size:.78rem;white-space:nowrap}
+/* ข้อความยกจากต้นฉบับ */
+.kq{border-left:4px solid var(--accent-ghost);background:var(--soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;font-size:.95rem;line-height:1.7}
+.kq .by{display:block;margin-top:4px;color:var(--muted);font-size:.8rem}
+/* ป้ายฝ่าย */
+.side{display:inline-block;border-radius:999px;padding:0 9px;font-size:.78rem;font-weight:700;line-height:1.7;vertical-align:middle}
+.s-wei{background:#dbeafe;color:#1e3a8a}.s-shu{background:#dcfce7;color:#14532d}.s-wu{background:#fee2e2;color:#7f1d1d}.s-oth{background:#f1f5f9;color:#334155}
+:root[data-theme="dark"] .s-wei{background:#1e3a5f;color:#bfdbfe}
+:root[data-theme="dark"] .s-shu{background:#14532d;color:#bbf7d0}
+:root[data-theme="dark"] .s-wu{background:#5f1d1d;color:#fecaca}
+:root[data-theme="dark"] .s-oth{background:#334155;color:#e2e8f0}
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:8px 0}
+.pp{border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 11px;background:var(--card)}
+.pp b{font-size:1rem}
+.pp p{margin:4px 0 0;font-size:.9rem;line-height:1.55}
+/* เส้นเวลา 6 ขั้น */
+.tl{counter-reset:st;margin:8px 0}
+.tl details{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--radius-sm);margin:8px 0;background:var(--card)}
+.tl summary{padding:10px 12px;cursor:pointer;font-weight:700;list-style:none;line-height:1.5}
+.tl summary::-webkit-details-marker{display:none}
+.tl summary .n{display:inline-block;min-width:1.8em;height:1.8em;line-height:1.8em;border-radius:50%;background:var(--accent);color:#fff;text-align:center;margin-right:6px;font-size:.9rem}
+.tl details[open] summary{border-bottom:1px dashed var(--line)}
+.tl .body{padding:8px 14px 10px;font-size:.95rem}
+.tl .body ul{margin:4px 0 6px 1.2rem}
+/* ชุด 3 ข้อ */
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:8px 0}
+.tri>div{border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 11px;background:var(--card);font-size:.92rem;line-height:1.6}
+.tri>div b.h{display:block;color:var(--accent-ink);margin-bottom:3px}
+.verdict{display:inline-block;margin-top:5px;border-radius:6px;padding:1px 8px;font-size:.82rem;font-weight:700}
+.v-ok{background:var(--tip-bg);color:#047857}.v-plus{background:var(--info-bg);color:#1d4ed8}.v-no{background:var(--hot-bg);color:#b91c1c}
+:root[data-theme="dark"] .v-ok{color:var(--ok)}
+:root[data-theme="dark"] .v-no{color:var(--bad)}
+:root[data-theme="dark"] .v-plus{color:#93c5fd}
+/* เรียงลำดับ + จัดหมวด */
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pill{border:1.5px solid var(--accent-bd);border-radius:999px;background:var(--card);color:var(--accent-ink);padding:4px 12px;font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;line-height:1.5}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ln{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;margin:5px 0;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font-size:.95rem;line-height:1.55}
+.ln:hover{border-color:var(--accent-ghost)}
+.ln .num{min-width:1.7em;font-weight:700;color:var(--accent-ink);flex-shrink:0}
+.ln.bad{border-color:var(--bad);background:var(--hot-bg)}
+.ln.ok{border-color:var(--ok);background:var(--tip-bg)}
+.zone{border:2px dashed var(--accent-bd);border-radius:var(--radius-sm);padding:4px 8px;min-height:52px;margin:6px 0 10px}
+.zone:empty::before{content:attr(data-empty);display:block;padding:10px 4px;color:var(--muted);font-size:.9rem}
+.zlab{font-weight:700;font-size:.9rem;color:var(--accent-ink);margin-top:8px}
+.cls-item{font-size:1rem;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;margin:8px 0;line-height:1.7}
+.cls-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cls-btns .btn{flex:1 1 auto;min-width:120px}
+/* คำศัพท์ */
+.voc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin:8px 0}
+.vc{border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 11px;background:var(--card);font-size:.9rem;line-height:1.6}
+.vc .w{font-weight:700;font-size:1.05rem;color:var(--accent-head)}
+.vc .m{margin:2px 0}
+.vc .ex{color:var(--muted);font-size:.86rem;margin-top:4px}
+.hideM .vc .m{filter:blur(6px);cursor:pointer}
+.hideM .vc .m.peek{filter:none}
+.flag{color:var(--bad);font-weight:700}
+.big{font-size:1.15rem;font-weight:700;color:var(--accent-head)}
+/* ตัวเลือกยาวตัดบรรทัดในจอมือถือ ปุ่มตั้ง line-height 1.2 ตามเบราว์เซอร์ วรรณยุกต์จะชนบรรทัดบน */
+.btn,.pill{line-height:1.45}
+:root[data-theme="dark"] .seg button.on,
+:root[data-theme="dark"] .pill.on{background:var(--accent-chip);color:var(--accent-head);border-color:var(--accent)}
+</style>
+<div class="wrap">
+
+  <header>
+    <h1>⚔️ สามก๊ก ตอนกวนอูไปรับราชการกับโจโฉ</h1>
+    <div class="chips">
+      <span class="chip">ภาษาไทย ม.6 เทอม 2</span>
+      <span class="chip hot">กลางภาค · จันทร์ 28 ธ.ค. 2569 เวลา 10:45</span>
+      <span class="chip">เทียบสไลด์ 25 หน้า + ต้นฉบับตอนที่ ๒๒ แล้ว</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab-btn" data-tab="t0">🧭 เริ่มที่นี่</button>
+    <button class="tab-btn" data-tab="t1">📜 ที่มา</button>
+    <button class="tab-btn" data-tab="t2">👥 ตัวละคร</button>
+    <button class="tab-btn" data-tab="t3">🗺️ เรื่องย่อ</button>
+    <button class="tab-btn" data-tab="t4">🔢 ชุดสามข้อ</button>
+    <button class="tab-btn" data-tab="t5">🎁 ซื้อใจ</button>
+    <button class="tab-btn" data-tab="t6">✒️ คุณค่า &amp; โวหาร</button>
+    <button class="tab-btn" data-tab="t7">📚 คำศัพท์</button>
+    <button class="tab-btn" data-tab="t8">⚠️ ใบงาน vs ต้นฉบับ</button>
+    <button class="tab-btn" data-tab="t9">📝 จำลองสอบ</button>
+    <button class="tab-btn" data-tab="t10">🎯 แนวกลางภาค</button>
+  </nav>
+
+  <!-- ===== แท็บ 0: เริ่มที่นี่ ===== -->
+  <section id="t0" class="tab">
+    <div class="card sh">
+      <h3>🧭 สอบอะไร</h3>
+      <p>สอบกลางภาคภาษาไทย<b>วันจันทร์ที่ 28 ธ.ค. 2569 เวลา 10:45–11:45</b> มี 2 เรื่อง คือ<b>สามก๊ก</b>กับไตรภูมิพระร่วง หน้านี้เป็นส่วนสามก๊ก</p>
+      <p>แนวข้อสอบที่แจกเป็น<b>ปรนัย 4 ตัวเลือก 40 ข้อ เป็นสามก๊ก 24 ข้อ (ข้อ 17–40)</b> ทำครบทุกข้อพร้อมเฉลยได้ในแท็บ 🎯
+        ข้อสอบจริงมีกี่ข้อยังไม่รู้ ถ้ามีข้อเขียน ดูแนวตอบในแท็บคุณค่า</p>
+      <p>เนื้อหามาจาก<b>สไลด์ที่ครูสอน 25 หน้า</b> และตรวจกับ<b>ต้นฉบับสามก๊กฉบับเจ้าพระยาพระคลัง (หน) ตอนที่ ๒๒</b>
+        <small>(ฉบับราชบัณฑิตยสภา พ.ศ. ๒๔๗๑ จากห้องสมุดวชิรญาณ บทเรียนตรงกับตอนที่ ๒๒ ทั้งตอน)</small>
+        คำศัพท์ตรวจกับพจนานุกรมฉบับราชบัณฑิตยสถาน พ.ศ. 2554</p>
+
+      <h3>เรื่องทั้งตอนใน 6 ขั้น</h3>
+      <div class="tw"><table class="ref">
+        <tr><th>1</th><td class="l">โจโฉคิดกำจัดเล่าปี่ ยกทัพไปตีเมืองชีจิ๋ว</td></tr>
+        <tr><th>2</th><td class="l">เล่าปี่กับเตียวหุยถูกตีแตก เล่าปี่หนีไปพึ่งอ้วนเสี้ยว</td></tr>
+        <tr><th>3</th><td class="l">โจโฉอยากได้กวนอูเป็นพวก กวนอูถูกล้อมบนเนินเขา เตียวเลี้ยวขึ้นไปเกลี้ยกล่อม</td></tr>
+        <tr><th>4</th><td class="l">กวนอูยื่นข้อเสนอ 3 ข้อ โจโฉไม่ยอมข้อที่ 3</td></tr>
+        <tr><th>5</th><td class="l">เตียวเลี้ยวเล่านิทานอิเยียง โจโฉจึงยอมทั้ง 3 ข้อ</td></tr>
+        <tr><th>6</th><td class="l">โจโฉซื้อใจกวนอูสารพัดวิธี แต่ซื้อใจไม่ได้ เพราะกวนอูยังภักดีต่อเล่าปี่</td></tr>
+      </table></div>
+      <p class="src">6 ขั้นนี้ตามสไลด์หน้า 14</p>
+
+      <h3>ลำดับที่แนะนำ (~105 นาที)</h3>
+      <ol>
+        <li>ที่มาของเรื่อง ผู้แปล และจุดประสงค์ <button class="go" data-go="t1">เปิดแท็บนี้</button> <span class="mins">10 นาที</span></li>
+        <li>รู้จักตัวละครและฝ่าย แล้วเล่นเกม "ใครพูด" <button class="go" data-go="t2">เปิดแท็บนี้</button> <span class="mins">10 นาที</span></li>
+        <li>อ่านเรื่องย่อ 6 ขั้น แล้วเรียงเหตุการณ์ 2 ชุด <button class="go" data-go="t3">เปิดแท็บนี้</button> <span class="mins">15 นาที</span></li>
+        <li>จำโทษ 3 ประโยชน์ 3 สัญญา 3 และนิทานอิเยียง <button class="go" data-go="t4">เปิดแท็บนี้</button> <span class="mins">10 นาที</span></li>
+        <li>โจโฉให้อะไร กวนอูทำอย่างไรกับของแต่ละอย่าง <button class="go" data-go="t5">เปิดแท็บนี้</button> <span class="mins">10 นาที</span></li>
+        <li>คุณค่าและโวหาร พร้อมแนวเขียนตอบ <button class="go" data-go="t6">เปิดแท็บนี้</button> <span class="mins">10 นาที</span></li>
+        <li>คำศัพท์ 18 คำ แล้วทดสอบตัวเอง <button class="go" data-go="t7">เปิดแท็บนี้</button> <span class="mins">5 นาที</span></li>
+        <li>จุดที่ใบงานเขียนไม่ตรงกับต้นฉบับ <button class="go" data-go="t8">เปิดแท็บนี้</button> <span class="mins">3 นาที</span></li>
+        <li>จำลองสอบ 20 ข้อ ทำซ้ำได้ ข้อจะสุ่มใหม่ทุกรอบ <button class="go" data-go="t9">เปิดแท็บนี้</button> <span class="mins">15 นาที</span></li>
+        <li>แนวข้อสอบกลางภาค 24 ข้อ เน้นเอาเรื่องไปใช้กับสถานการณ์อื่น <button class="go" data-go="t10">เปิดแท็บนี้</button> <span class="mins">15 นาที</span></li>
+      </ol>
+      <div class="warn">⚠️ ใบงานที่แจกมีหลายข้อเขียนไม่ตรงกับต้นฉบับ เช่น ต้นฉบับเขียนว่ากวนอูใส่<b>เสื้อเก่าของเล่าปี่ไว้ชั้นนอก</b> แต่ใบงานบางข้อเขียนกลับด้าน
+        ถ้าข้อสอบถามข้อเท็จจริง ให้ตอบตามต้นฉบับ ซึ่งตรงกับสไลด์ของครู ดูรายการทั้งหมดในแท็บ ⚠️</div>
+    </div>
+  </section>
+
+  <!-- ===== แท็บ 1: ที่มา ===== -->
+  <section id="t1" class="tab">
+    <div class="card">
+      <h2>📜 สามก๊กมาจากไหน</h2>
+      <p class="sub">สไลด์หน้า 3–4 · คำนำสามก๊กฉบับวชิรญาณ</p>
+      <p><b>สามก๊ก</b> คือช่วงที่จีนแตกเป็น 3 อาณาจักร คือ <span class="side s-wei">วุ่ยก๊ก</span> <span class="side s-shu">จ๊กก๊ก</span> <span class="side s-wu">ง่อก๊ก</span>
+        แย่งชิงความเป็นใหญ่กันยาวนาน จนในที่สุดก๊กทั้งสามเสื่อมอำนาจแล้วรวมเป็นประเทศจีน <span class="src">สไลด์ 7</span></p>
+      <p>เรื่องเริ่มราว พ.ศ. ๗๑๑ สมัยพระเจ้าเลนเต้ และจบเมื่อ พ.ศ. ๘๒๓ ที่พระเจ้าจิ้นอู่ตี้ (สุมาเอี๋ยน) รวมจีนเป็นปึกแผ่นอีกครั้ง <span class="src">คำนำฉบับวชิรญาณ</span></p>
+
+      <h4>จากบันทึกประวัติศาสตร์ สู่นิยาย สู่ฉบับภาษาไทย</h4>
+      <div class="tw"><table class="ref">
+        <tr><th>ขั้น</th><th class="l">ใคร</th><th class="l">ทำอะไร</th></tr>
+        <tr><td>1</td><td class="l"><b>ตันซิ่ว</b></td><td class="l">จดบันทึก แบ่งเนื้อหาเป็น 3 เรื่อง คือ จดหมายเหตุก๊กวุ่ย ก๊กจ๊ก และก๊กง่อ · คนจีนเรียกเรื่องสามก๊กว่า <b>สามก๊กจี่</b></td></tr>
+        <tr><td>2</td><td class="l"><b>ผวยซง</b></td><td class="l">เขียน<b>อรรถาธิบาย</b>จดหมายเหตุของตันซิ่วใหม่ และเพิ่มเหตุการณ์บางตอน</td></tr>
+        <tr><td>3</td><td class="l"><b>หลอกว้านจง</b><br><small>คำนำฉบับวชิรญาณสะกดว่า ล่อกวนตง</small></td><td class="l">นำจดหมายเหตุของตันซิ่วกับอรรถาธิบายของผวยซงมา<b>เรียบเรียงใหม่เป็นนิทาน</b>ให้สนุกขึ้น ตั้งชื่อว่า <b>สามก๊กเอี้ยนหงี</b> · มีชีวิตในสมัยราชวงศ์ไต้เหม็ง แต่งไว้ 120 ตอน</td></tr>
+        <tr><td>4</td><td class="l"><b>รัชกาลที่ ๑</b> → <b>เจ้าพระยาพระคลัง (หน)</b></td><td class="l">รัชกาลที่ ๑ มีพระราชดำรัสให้เจ้าพระยาพระคลัง (หน) เป็น<b>ผู้อำนวยการแปล</b>สามก๊กเป็นภาษาไทย</td></tr>
+      </table></div>
+      <div class="warn">⚠️ <b>กับดักที่เจอบ่อย</b>
+        <ul>
+          <li>รัชกาลที่ ๑ <b>ไม่ได้แปลเอง</b> ทรงโปรดให้แปล ผู้อำนวยการแปลคือเจ้าพระยาพระคลัง (หน)</li>
+          <li>ผู้แต่งต้นฉบับจีน (หลอกว้านจง) กับผู้อำนวยการแปลภาษาไทย (เจ้าพระยาพระคลัง) เป็นคนละคน</li>
+          <li>หลอกว้านจงไม่ได้อยู่ในยุคสามก๊ก เขาอยู่สมัยราชวงศ์ไต้เหม็ง ห่างจากเหตุการณ์ราวพันปี</li>
+          <li>งานของตันซิ่วกับผวยซงเป็นจดหมายเหตุ ฉบับที่เป็นนิทานคือของหลอกว้านจง</li>
+        </ul></div>
+
+      <h4>ข้อมูลประจำเรื่อง</h4>
+      <div class="tw"><table class="ref">
+        <tr><th class="l">หัวข้อ</th><th class="l">คำตอบ</th></tr>
+        <tr><td class="l">ผู้อำนวยการแปล</td><td class="l">เจ้าพระยาพระคลัง (หน) สมัยรัชกาลที่ ๑ <span class="src">สไลด์ 3–4</span></td></tr>
+        <tr><td class="l">ที่มาของเรื่อง</td><td class="l">อาศัยเค้าโครงเรื่องจากพงศาวดารจีน <span class="src">สไลด์ 4</span> · แปลจากนิยายอิงพงศาวดารเรื่องสามก๊กเอี้ยนหงี <span class="src">คำนำ</span></td></tr>
+        <tr><td class="l">ลักษณะคำประพันธ์</td><td class="l">ร้อยแก้ว ประเภทความเรียง</td></tr>
+        <tr><td class="l">คำยกย่อง</td><td class="l">วรรณคดีสโมสรยกย่องว่าเป็น<b>ยอดแห่งความเรียงเรื่องนิทาน</b> <span class="src">สไลด์ 4</span><br>
+          <small>คำนำให้เหตุผลว่า เนื้อความที่แปลชัดเจน สำนวนไพเราะสละสลวย และเป็นต้นแบบการแปลนิยายอิงพงศาวดารจีนเรื่องอื่น ๆ</small></td></tr>
+        <tr><td class="l">จุดประสงค์การแต่ง</td><td class="l">เพื่อเป็นประโยชน์แก่<b>ราชการบ้านเมือง</b>และ<b>การรู้จักใช้คน</b> <span class="src">สไลด์ 4</span><br>
+          <small>คำนำเสริมว่าให้ความรู้ด้านการปกครอง การทหาร และตำราพิชัยสงคราม</small></td></tr>
+      </table></div>
+
+      <h4>🧩 เรียงที่มาของเรื่องให้ถูก</h4>
+      <p class="sub">แตะการ์ดในกองให้ไปต่อท้ายลำดับ แตะการ์ดในลำดับเพื่อดึงกลับ</p>
+      <div class="ordbox" data-ord="hist"></div>
+    </div>
+  </section>
+
+  <!-- ===== แท็บ 2: ตัวละคร ===== -->
+  <section id="t2" class="tab">
+    <div class="card">
+      <h2>👥 สามก๊ก สามผู้นำ</h2>
+      <p class="sub">สไลด์หน้า 5–6</p>
+      <div class="ppl">
+        <div class="pp"><span class="side s-wei">วุ่ยก๊ก</span> <b>โจโฉ</b>
+          <p>บุรุษผู้ยอมทรยศคนทั้งโลก แต่ไม่ยอมให้โลกทรยศตน ตำแหน่งสูงสุดคือ<b>มหาอุปราช</b> กุมอำนาจทั้งปวง อยู่เหนือฮ่องเต้ มีความสามารถ <b>รู้จักใช้คน</b></p>
+          <p>ฐานในตอนนี้: <b>เมืองฮูโต๋</b></p></div>
+        <div class="pp"><span class="side s-shu">จ๊กก๊ก</span> <b>เล่าปี่</b>
+          <p>ร่วมสาบานเป็นพี่น้องกับกวนอูและเตียวหุย นิสัย<b>โอบอ้อมอารี</b> เป็นที่รักใคร่ของคนทั่วไป เชื้อสายราชวงศ์ฮั่น</p>
+          <p>ฐานในตอนนี้: <b>เมืองชีจิ๋ว</b></p></div>
+        <div class="pp"><span class="side s-wu">ง่อก๊ก</span> <b>ซุนกวน</b>
+          <p>อาศัยความรุ่งเรืองของการค้าขายติดแม่น้ำ สร้างความแข็งแกร่งให้ก๊กตนเอง</p>
+          <p><small>ไม่ได้ปรากฏตัวในตอนนี้</small></p></div>
+      </div>
+      <details class="concept"><summary>ความรู้นอกตอนนี้: ที่ตั้งและเมืองหลวงของสามก๊ก (ใบงานตารางอาณาจักร)</summary><div class="body">
+        <div class="tw"><table class="ref">
+          <tr><th></th><th>วุ่ยก๊ก</th><th>จ๊กก๊ก</th><th>ง่อก๊ก</th></tr>
+          <tr><th>ผู้นำ</th><td>โจโฉ</td><td>เล่าปี่</td><td>ซุนกวน</td></tr>
+          <tr><th>ที่ตั้ง</th><td>ภาคเหนือของจีน</td><td>ภาคตะวันตกเฉียงใต้ (เสฉวน)</td><td>ภาค<b>ตะวันออก</b>เฉียงใต้ ลุ่มแม่น้ำแยงซี</td></tr>
+          <tr><th>เมืองหลวงภายหลัง</th><td>ลกเอี๋ยง</td><td>เซงโต๋</td><td>เกี๋ยนเงียบ</td></tr>
+        </table></div>
+        <p>⚠️ ระวังสลับทิศ: จ๊กก๊กอยู่ตะวันตกเฉียงใต้ ง่อก๊กอยู่<b>ตะวันออก</b>เฉียงใต้ ส่วนนี้ไม่อยู่ในสไลด์และไม่อยู่ในตอนที่เรียน</p>
+      </div></details>
+    </div>
+
+    <div class="card">
+      <h2>ตัวละครในตอนนี้</h2>
+      <p class="sub">ตัวหลักตามสไลด์หน้า 6 · ตัวประกอบที่มีบทในต้นฉบับตอนที่ ๒๒</p>
+      <div class="ppl">
+        <div class="pp"><span class="side s-wei">วุ่ย</span> <b>โจโฉ</b><p>แม่ทัพใหญ่ มหาอุปราช อยากได้กวนอูมาเป็นทหาร ยอมรับเงื่อนไขทั้ง 3 ข้อ แล้วซื้อใจด้วยยศ ทรัพย์ และของกำนัล</p></div>
+        <div class="pp"><span class="side s-wei">วุ่ย</span> <b>เตียวเลี้ยว</b><p>ทหารของโจโฉ <b>เคยถูกกวนอูช่วยชีวิต</b> จึงอาสาเกลี้ยกล่อม ชี้โทษ 3 ประการ และเล่านิทานอิเยียงให้โจโฉฟัง</p></div>
+        <div class="pp"><span class="side s-shu">จ๊ก</span> <b>กวนอู</b><p>พี่รอง รักษาเมือง<b>แห้ฝือ</b> และดูแลภรรยาทั้งสองของเล่าปี่ ได้ชื่อ <b>บีเยียงก๋ง</b> (เจ้าหนวดงาม) จากพระเจ้าเหี้ยนเต้</p></div>
+        <div class="pp"><span class="side s-shu">จ๊ก</span> <b>เล่าปี่</b><p>พี่ใหญ่ เชื้อสายราชวงศ์ฮั่น ทัพแตกแล้วหนีไปพึ่งอ้วนเสี้ยวที่เมืองกิจิ๋ว</p></div>
+        <div class="pp"><span class="side s-shu">จ๊ก</span> <b>เตียวหุย</b><p>น้องเล็ก นำทัพปล้นค่ายโจโฉแต่ติดกลซุ่ม ทัพแตก หนีขึ้นเขาบองเอี๋ยง</p></div>
+        <div class="pp"><span class="side s-shu">จ๊ก</span> <b>กำฮูหยิน · บิฮูหยิน</b><p>ภรรยาทั้งสองของเล่าปี่ หรือพี่สะใภ้ของกวนอู</p></div>
+        <div class="pp"><span class="side s-oth">ฮั่น</span> <b>พระเจ้าเหี้ยนเต้</b><p>ฮ่องเต้ราชวงศ์ฮั่น ตั้งกวนอูเป็นนายทหาร และพระราชทานชื่อบีเยียงก๋ง</p></div>
+        <div class="pp"><span class="side s-oth">อิสระ</span> <b>อ้วนเสี้ยว</b><p>เจ้าเมืองกิจิ๋ว ไม่ยกทัพมาช่วยเล่าปี่เพราะห่วงบุตรคนเล็กที่ป่วย แต่รับเล่าปี่ไว้เมื่อหนีมา</p></div>
+      </div>
+      <details class="concept"><summary>ที่ปรึกษาและแม่ทัพของโจโฉที่มีบทในต้นฉบับ</summary><div class="body"><ul>
+        <li><b>เทียหยก</b> — เตือนว่าถ้ายกไปตีเล่าปี่ อ้วนเสี้ยวอาจตีฮูโต๋ · คิดกลปล่อยทหารเล่าปี่ที่จับได้เข้าไปเป็นไส้ศึกในเมืองแห้ฝือ</li>
+        <li><b>กุยแก</b> — ให้รีบตีชีจิ๋วก่อน · เตือนว่ากวนอูซื่อสัตย์ต่อเล่าปี่นัก คงเกลี้ยกล่อมไม่ได้</li>
+        <li><b>ซุนฮก</b> — สงสัยว่ากวนอูยอมเป็นกลอุบาย · ตอนท้ายแนะว่าอย่าให้กวนอูออกศึก กวนอูจะได้ยังไม่ได้แทนคุณและยังไม่ไป</li>
+        <li><b>แฮหัวตุ้น</b> — ยั่วให้กวนอูออกมารบนอกเมืองแล้วแกล้งหนี · <b>ซิหลง เคาทู</b> — ตั้งสกัดจนกวนอูกลับเข้าเมืองไม่ได้</li>
+        <li>ฝั่งอ้วนเสี้ยว: <b>เตียนห้อง</b> ที่ปรึกษา ติว่าอ้วนเสี้ยว "ตีตัวตายก่อนไข้"</li>
+      </ul></div></details>
+      <div class="warn">⚠️ อย่าสับสน <b>เตียวเลี้ยว</b> (ทหารของโจโฉ ผู้เกลี้ยกล่อม) กับ <b>เตียวหุย</b> (น้องร่วมสาบานของเล่าปี่) · เล่าปี่ กวนอู เตียวหุย เป็น<b>พี่น้องร่วมสาบาน</b> ไม่ใช่พี่น้องร่วมสายเลือด</div>
+    </div>
+
+    <div class="card">
+      <h2>🗣️ ใครพูด</h2>
+      <p class="sub">ข้อความจากต้นฉบับตอนที่ ๒๒ (สะกดแบบปัจจุบัน) เลือกว่าใครเป็นคนพูด</p>
+      <div class="clsbox" data-cls="who"></div>
+    </div>
+  </section>
+
+  <!-- ===== แท็บ 3: เรื่องย่อ ===== -->
+  <section id="t3" class="tab">
+    <div class="card">
+      <h2>🗺️ เรื่องย่อ 6 ขั้น</h2>
+      <p class="sub">หัวข้อตามสไลด์หน้า 14 · ข้อความยกตามสไลด์หน้า 15–20 · รายละเอียดเพิ่มจากต้นฉบับตอนที่ ๒๒ · แตะเพื่อเปิด</p>
+      <div class="tl">
+        <details open><summary><span class="n">1</span>โจโฉคิดกำจัดเล่าปี่</summary><div class="body">
+          <ul>
+            <li>เทียหยกเตือนว่าถ้ายกไปรบเล่าปี่ อ้วนเสี้ยวอาจยกมาตีเมืองฮูโต๋</li>
+            <li>โจโฉตอบว่าต้องรีบกำจัดเล่าปี่ก่อนจะมีกำลังมาก ส่วนอ้วนเสี้ยว "มีทหารมากก็จริง แต่สติปัญญาน้อย"</li>
+            <li>โจโฉคิดไว้แล้ว แต่ยัง<b>ถามกุยแก</b>เพื่อหยั่งความคิด กุยแกตอบให้รีบตีชีจิ๋วก่อน โจโฉจึงบอกว่า "ซึ่งเราถามนี้แกล้งจะดูความคิดท่าน" <small>(แกล้ง ในภาษาเก่าคือตั้งใจ)</small> แล้วยกทัพประมาณยี่สิบหมื่นออกจากฮูโต๋</li>
+          </ul>
+          <div class="kq">…เล่าปี่นั้นเป็นคนมีสติปัญญา ถ้าละไว้ช้าก็จะมีกำลังมากขึ้น อุปมาเหมือนลูกนกอันขนปีกยังไม่ขึ้นพร้อม แม้เรานิ่งไว้ให้อยู่ในรังฉะนี้ ถ้าขนขึ้นพร้อมแล้วก็จะบินไปทางไกลได้…<span class="by">โจโฉ · สไลด์ 15</span></div>
+        </div></details>
+        <details><summary><span class="n">2</span>เล่าปี่ เตียวหุยถูกตีแตก</summary><div class="body">
+          <ul>
+            <li>เล่าปี่ให้ซุนเขียนถือหนังสือไปขอทัพอ้วนเสี้ยว แต่อ้วนเสี้ยวไม่ยกมาช่วย เพราะห่วงบุตรคนเล็กที่ป่วย</li>
+            <li>ลมพายุพัดธงชัยในทัพโจโฉหัก ที่ปรึกษาทายว่าคืนนั้นจะมีคนมาปล้นค่าย โจโฉจึงตั้งกองซุ่มไว้รอบค่ายทั้ง 8 ทิศ</li>
+            <li>เตียวหุยกับเล่าปี่ยกมาปล้นค่ายแล้วติดกล ทัพแตก เตียวหุยหนีขึ้นเขาบองเอี๋ยง เล่าปี่หนีไปพึ่งอ้วนเสี้ยวที่เมืองกิจิ๋ว</li>
+            <li>โจโฉตีได้เมืองเสียวพ่ายและเมืองชีจิ๋ว</li>
+          </ul>
+          <div class="kq">…บัดนี้เสียทีแก่โจโฉมาแต่ตัว แต่น้องข้าพเจ้าทั้งสองกับครอบครัวยังไม่รู้ว่าเป็นตายประการใด ซึ่งข้าพเจ้ามาหาท่านแต่ผู้เดียวนี้ มีความอัปยศแก่คนทั้งปวงมาก ครั้งนี้ข้าพเจ้าจะขอกินน้ำสบถอยู่ทำการด้วยท่านกว่าจะสำเร็จ…<span class="by">เล่าปี่พูดกับอ้วนเสี้ยว · สไลด์ 16</span></div>
+        </div></details>
+        <details><summary><span class="n">3</span>โจโฉต้องการกวนอูเป็นพวก เตียวเลี้ยวเกลี้ยกล่อม</summary><div class="body">
+          <ul>
+            <li>เทียหยกวางกล: ปล่อยทหารเล่าปี่ที่จับได้ราว 40 คนกลับเข้าเมืองแห้ฝือ ทำทีว่าหนีมาได้ ให้เป็นไส้ศึก</li>
+            <li>แฮหัวตุ้นยั่วให้กวนอูออกมารบแล้วแกล้งหนี ซิหลงกับเคาทูตั้งสกัด กวนอูกลับเข้าเมืองไม่ได้ ต้องขึ้นไปพักบนเนินเขาและถูกล้อมไว้</li>
+            <li>ไส้ศึกเปิดประตูเมือง โจโฉเข้าเมืองแล้วเผาเมือง "หวังจะให้กวนอูเสียน้ำใจ" แต่สั่งทหารให้รักษาครอบครัวเล่าปี่ไว้อย่างดี</li>
+            <li>เตียวเลี้ยวขึ้นเขามา วางง้าวแล้วคำนับ บอกว่ามาเพื่อแทนคุณ กวนอูตอบว่าไม่กลัวตาย "อันความตายอุปมาเหมือนนอนหลับ"</li>
+            <li>เตียวเลี้ยวจึงชี้<b>โทษ 3 ประการ</b> ถ้ากวนอูสู้จนตาย แล้วชี้<b>ประโยชน์ 3 ประการ</b> ถ้ายอมอยู่กับโจโฉก่อน <button class="go" data-go="t4">ดูแท็บชุดสามข้อ</button></li>
+          </ul>
+          <div class="kq">…ถ้าท่านเป็นอันตรายถึงสิ้นชีวิต ฝ่ายเล่าปี่เตียวหุยยังมีชีวิตอยู่จะเที่ยวตามหาท่าน หวังจะช่วยกันคิดการต่อไป เมื่อท่านตายเสียแล้วเล่าปี่เตียวหุยก็จะตายด้วย ซึ่งท่านสาบานไว้ต่อกันก็จะมิเสียความสัตย์ไปหรือ คนทั้งปวงก็จะล่วงนินทาว่าความคิดท่านน้อย…<span class="by">เตียวเลี้ยว · สไลด์ 17</span></div>
+        </div></details>
+        <details><summary><span class="n">4</span>กวนอูยื่นข้อเสนอ</summary><div class="body">
+          <p>กวนอูขอ<b>สัญญา 3 ข้อ</b> ถ้าโจโฉไม่ยอมข้อใดข้อหนึ่งจะสู้จนตาย โจโฉยอมข้อ 1 และข้อ 2 (ข้อเบี้ยหวัดจะให้เพิ่มขึ้นอีกด้วย) แต่ข้อ 3 ที่จะไปหาเล่าปี่โดยไม่ลา โจโฉสั่นศีรษะไม่ยอม</p>
+          <div class="kq">…กวนอูจะยอมเป็นข้าพระเจ้าเหี้ยนเต้ก็เหมือนเป็นบ่าวเรา ถ้าเราบังคับบัญชาราชการประการใดกวนอูก็จะไม่ขัดได้ … แต่ข้อซึ่งกวนอูรู้ว่าเล่าปี่อยู่แห่งใดมิได้ลาเราก่อนจะไปหากันนั้น โจโฉสั่นศีรษะไม่ยอม…<span class="by">โจโฉ · สไลด์ 18</span></div>
+        </div></details>
+        <details><summary><span class="n">5</span>เตียวเลี้ยวเล่านิทาน</summary><div class="body">
+          <p>เตียวเลี้ยวเล่านิทาน<b>อิเยียง ยอดกตัญญู</b> แล้วสรุปว่าถ้าโจโฉเลี้ยงกวนอูให้ดีกว่าที่เล่าปี่เลี้ยง กวนอูก็จะกตัญญูต่อโจโฉ โจโฉจึงยอม เพราะคิดว่าสักวันกวนอูจะสวามิภักดิ์ต่อตน</p>
+          <p>ซุนฮกเตือนว่ากวนอูอาจยอมเป็นกลอุบาย โจโฉตอบว่ากวนอูเป็นคนมีความสัตย์ กวนอูเข้าไปปรึกษาพี่สะใภ้ทั้งสองก่อน แล้วจึงไปพบโจโฉ</p>
+          <div class="kq">…อันน้ำใจกวนอูนั้น ถ้าผู้ใดมีคุณแล้วเห็นจะเป็นเหมือนอิเยียง … ถ้าท่านได้กวนอูมาไว้ทำนุบำรุงให้ถึงขนาด เห็นกวนอูจะมีกตัญญูต่อท่านยิ่งนัก<span class="by">เตียวเลี้ยว · สไลด์ 19</span></div>
+        </div></details>
+        <details><summary><span class="n">6</span>โจโฉวางอุบายและซื้อใจกวนอู</summary><div class="body">
+          <p>ให้อยู่เรือนเดียวกับพี่สะใภ้ · ให้นั่งสูงกว่าขุนนางทั้งปวง · กินโต๊ะและหญิงงาม · เสื้อและถุงใส่หนวด · ม้าเซ็กเธาว์ <span class="src">สไลด์ 13</span>
+            กวนอูรับไว้แต่ไม่เปลี่ยนใจ <button class="go" data-go="t5">ดูแท็บซื้อใจ</button></p>
+          <p>ตอนจบ เตียวเลี้ยวไปลองใจ กวนอูตอบว่าโจโฉมีคุณจริง แต่เล่าปี่มีคุณก่อนและได้สาบานกันไว้ <b>จะแทนคุณโจโฉให้มีชื่อปรากฏก่อนแล้วจึงไป</b> ซุนฮกจึงแนะให้โจโฉอย่าให้กวนอูออกศึก</p>
+          <div class="kq">…กวนอูจึงว่าเสื้อเก่านี้ของเล่าปี่ให้ บัดนี้เล่าปี่จะไปอยู่ที่ใดมิได้แจ้ง ข้าพเจ้าจึงเอาเสื้อผืนนี้ใส่ชั้นนอก หวังจะดูต่างหน้าเล่าปี่ ครั้นจะเอาเสื้อใหม่นั้นใส่ชั้นนอกคนทั้งปวงจะครหานินทาว่าได้ใหม่แล้วลืมเก่า…<span class="by">กวนอูตอบโจโฉ · สไลด์ 20</span></div>
+        </div></details>
+      </div>
+      <div class="tip">📌 ตอนที่ ๒๒ จบตรงที่ซุนฮกแนะไม่ให้กวนอูออกศึก ส่วนกวนอูฆ่างันเหลียงกับบุนทิวเพื่อแทนคุณโจโฉอยู่ในตอนที่ ๒๓ และการลาไปหาเล่าปี่อยู่ตอนต่อจากนั้น</div>
+    </div>
+
+    <div class="card">
+      <h2>🧩 เรียงเหตุการณ์</h2>
+      <p class="sub">2 ชุด ชุดละ 8 เหตุการณ์ แตะการ์ดในกองให้ไปต่อท้าย แตะในลำดับเพื่อดึงกลับ แล้วกดตรวจ</p>
+      <div class="pick" id="evPick"></div>
+      <div class="ordbox" id="evBox"></div>
+    </div>
+  </section>
+
+  <!-- ===== แท็บ 4: ชุดสามข้อ ===== -->
+  <section id="t4" class="tab">
+    <div class="card">
+      <h2>🔢 สามชุด ชุดละ 3 ข้อ</h2>
+      <p class="sub">สไลด์หน้า 10–12 · ต้นฉบับตอนที่ ๒๒</p>
+
+      <h4>① โทษ 3 ประการ (เตียวเลี้ยวชี้ ถ้ากวนอูลงไปสู้จนตาย)</h4>
+      <div class="tri">
+        <div><b class="h">ผิดคำสาบาน</b>สาบานไว้ว่าจะร่วมเป็นร่วมตาย ถ้ากวนอูตาย เล่าปี่กับเตียวหุยที่ยังมีชีวิตก็ต้องตายตาม คนจะนินทาว่าความคิดน้อย</div>
+        <div><b class="h">ทิ้งครอบครัวที่ได้รับฝาก</b>เล่าปี่ฝากภรรยาทั้งสองไว้ ถ้ากวนอูตาย พี่สะใภ้จะไม่มีใครพึ่ง</div>
+        <div><b class="h">ทิ้งงานใหญ่ของเล่าปี่</b>เล่าปี่เป็นเชื้อพระวงศ์ฮั่นที่คิดกอบกู้บ้านเมือง ถ้ากวนอูตาย จะไม่ได้ช่วยงานนั้น และตายไปก็ไม่มีชื่อปรากฏ</div>
+      </div>
+      <p><small>ต้นฉบับเรียงเป็น สาบาน → ครอบครัว → งานใหญ่ ส่วนสไลด์หน้า 10 สลับข้อ 2 กับ 3 เนื้อหาเหมือนกัน</small></p>
+
+      <h4>② ประโยชน์ 3 ประการ (ถ้ายอมอยู่กับโจโฉก่อน)</h4>
+      <div class="tri">
+        <div><b class="h">รักษาสัตย์ได้</b>ความสัตย์ที่สาบานว่าจะช่วยกันทำนุบำรุงแผ่นดินจะยังคงอยู่</div>
+        <div><b class="h">ดูแลพี่สะใภ้ได้</b>ได้อยู่ปฏิบัติรักษาพี่สะใภ้ทั้งสองไม่ให้เป็นอันตราย</div>
+        <div><b class="h">ช่วยพระเจ้าเหี้ยนเต้ได้</b>ได้ทำนุบำรุงพระเจ้าเหี้ยนเต้ให้ครองราชสมบัติสืบไป</div>
+      </div>
+      <div class="tip">💡 นี่คือ<b>วาทศิลป์ในการเจรจา</b>ที่สไลด์หน้า 25 ยกมา: เตียวเลี้ยวชี้<b>โทษก่อน</b> แล้วจึงชี้ประโยชน์ และเน้นเรื่องเล่าปี่ ซึ่งกวนอูเทิดไว้ว่าสำคัญที่สุด</div>
+
+      <h4>③ สัญญา 3 ข้อของกวนอู และโจโฉตอบอย่างไร</h4>
+      <div class="tri">
+        <div><b class="h">ข้อ 1 ขอเป็นข้าพระเจ้าเหี้ยนเต้</b>ไม่ใช่ข้าของโจโฉ เพราะสาบานกับเล่าปี่และเตียวหุยไว้ว่าจะช่วยกันทำนุบำรุงพระเจ้าเหี้ยนเต้
+          <br><span class="verdict v-ok">โจโฉหัวเราะแล้วยอม</span> <small>คิดว่าตนเป็นมหาอุปราช ข้าพระเจ้าเหี้ยนเต้ก็เหมือนบ่าวตน</small></div>
+        <div><b class="h">ข้อ 2 ขอดูแลพี่สะใภ้ทั้งสองเอง</b>ห้ามผู้ใดเข้าใกล้ประตูที่อยู่ และขอเบี้ยหวัดของเล่าปี่ให้พี่สะใภ้
+          <br><span class="verdict v-plus">ยอม และจะให้เบี้ยหวัดทวีขึ้นอีก</span></div>
+        <div><b class="h">ข้อ 3 รู้ว่าเล่าปี่อยู่ที่ใดจะไปหาทันที</b>แม้ยังไม่ได้ลาโจโฉ และถึงโจโฉจะห้ามก็ไม่ฟัง
+          <br><span class="verdict v-no">สั่นศีรษะไม่ยอม</span> <small>ยอมภายหลังเมื่อฟังนิทานอิเยียง</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📖 นิทานอิเยียง ยอดกตัญญู</h2>
+      <p class="sub">เตียวเลี้ยวเล่าให้โจโฉฟัง · สไลด์หน้า 12, 19 · ต้นฉบับตอนที่ ๒๒</p>
+      <ol>
+        <li>อิเยียงเป็นทนายรับใช้ของ<b>ต๋งหาง</b></li>
+        <li><b>คิเป๊ก</b>ฆ่าต๋งหาง แล้วตั้งอิเยียงเป็นขุนนางที่ปรึกษา อิเยียงมีความสุขมาก</li>
+        <li><b>เซียงจู</b> เจ้าเมืองหั้นก๊ก ฆ่าคิเป๊ก</li>
+        <li>อิเยียงลอบเข้าไปจะฆ่าเซียงจูเพื่อแทนคุณคิเป๊ก ถูกจับได้และถูกปล่อยถึงสองครั้ง</li>
+        <li>ครั้งที่สามถูกจับอีก อิเยียงขอเสื้อของเซียงจู แล้วเอากระบี่<b>ฟันเสื้อสามที</b>แทนการฆ่าเซียงจู</li>
+        <li>อิเยียงบอกว่าได้แทนคุณคิเป๊กแล้ว จึงเชือดคอตาย</li>
+      </ol>
+      <div class="tip">💡 <b>ทำไมนิทานนี้ทำให้โจโฉยอม</b> อิเยียงตอบแทน<b>คิเป๊กที่เลี้ยงดูตนดี</b> ไม่ใช่ต๋งหางนายคนแรก เตียวเลี้ยวจึงชี้ว่าเล่าปี่ "เลี้ยงกวนอูไม่ถึงขนาด" กวนอูยังกตัญญูขนาดนี้
+        ถ้าโจโฉซึ่งมีวาสนามากกว่าเลี้ยงกวนอูให้ถึงขนาด กวนอูจะกตัญญูต่อโจโฉยิ่งนัก<br>
+        <small>ผลจริงคือกวนอูตอบแทนคุณโจโฉ แต่ไม่ทิ้งเล่าปี่</small></div>
+      <h4>🧩 เรียงนิทานอิเยียง</h4>
+      <div class="ordbox" data-ord="iy"></div>
+    </div>
+
+    <div class="card">
+      <h2>🗂️ ข้อนี้อยู่ชุดไหน</h2>
+      <p class="sub">แยกว่าเป็นโทษ ประโยชน์ หรือสัญญาของกวนอู · ข้อพี่สะใภ้มีทั้งในโทษ ในประโยชน์ และในสัญญา ต้องอ่านว่าใครพูดและพูดในแง่ไหน</p>
+      <div class="clsbox" data-cls="tri"></div>
+    </div>
+  </section>
+
+  <!-- ===== แท็บ 5: ซื้อใจ ===== -->
+  <section id="t5" class="tab">
+    <div class="card">
+      <h2>🎁 โจโฉซื้อใจ กวนอูรับมือ</h2>
+      <p class="sub">หัวข้อตามสไลด์หน้า 13 · รายละเอียดตามต้นฉบับตอนที่ ๒๒</p>
+      <div class="tw"><table class="ref">
+        <tr><th class="l">โจโฉให้หรือทำ</th><th class="l">กวนอูทำอย่างไร</th><th class="l">แสดงว่า</th></tr>
+        <tr><td class="l">🕯️ ระหว่างทางไปฮูโต๋ ให้อยู่<b>เรือนเดียวกับพี่สะใภ้</b> หวังให้กวนอูทำผิดต่อพี่สะใภ้ ใจจะได้แตกจากเล่าปี่</td>
+            <td class="l">ให้พี่สะใภ้นอนห้องใน ตนจุดเทียนนั่งอ่านหนังสือเฝ้าอยู่<b>นอกประตูจนสว่าง</b> · ถึงฮูโต๋ โจโฉจึงให้อยู่ตึกสองหลังมีชานกลาง กวนอูให้ทหารชราราว 10 คนเฝ้าพี่สะใภ้</td>
+            <td class="l">ซื่อตรงต่อพี่สะใภ้และเล่าปี่</td></tr>
+        <tr><td class="l">🏯 พาเฝ้าพระเจ้าเหี้ยนเต้ ได้เป็นนายทหาร · กินโต๊ะ ให้<b>นั่งสูงกว่าขุนนางทั้งปวง</b> · ให้เครื่องเงิน เครื่องทอง แพรอย่างดี</td>
+            <td class="l">รับไว้ แล้ว<b>เอาของทั้งหมดไปให้พี่สะใภ้</b></td>
+            <td class="l">ไม่โลภ</td></tr>
+        <tr><td class="l">🍲 แต่งโต๊ะส่งไปให้ทุก 3 วัน 5 วัน · ให้<b>หญิงสาวรูปงาม 10 คน</b>มาปรนนิบัติ</td>
+            <td class="l">ส่งหญิงทั้ง 10 ไปรับใช้พี่สะใภ้ · ไปเยี่ยมพี่สะใภ้ทุก 3 วัน นั่งอยู่แค่นอกประตู</td>
+            <td class="l">ไม่หลงสตรี มีความสุจริต</td></tr>
+        <tr><td class="l">🧥 เห็นกวนอูห่มเสื้อขาด จึงให้<b>เสื้ออย่างดี</b></td>
+            <td class="l">ใส่<b>เสื้อใหม่ชั้นใน เสื้อเก่าของเล่าปี่ชั้นนอก</b> กลัวคนนินทาว่าได้ใหม่แล้วลืมเก่า</td>
+            <td class="l">ไม่ลืมผู้มีพระคุณ</td></tr>
+        <tr><td class="l">🧔 ถามว่าหนวดมีกี่เส้น แล้วทำ<b>ถุงแพรขาวใส่หนวด</b>ให้</td>
+            <td class="l">ใส่ถุงเข้าเฝ้า พระเจ้าเหี้ยนเต้เห็นหนวดยาวถึงอก จึงพระราชทานชื่อ<b>บีเยียงก๋ง</b> แปลว่าเจ้าหนวดงาม</td>
+            <td class="l">—</td></tr>
+        <tr><td class="l">🐎 เห็นม้ากวนอูผอม จึงให้<b>ม้าเซ็กเธาว์</b> ม้าเดิมของลิโป้</td>
+            <td class="l">ดีใจ <b>ลงจากม้าคุกเข่าคำนับ</b> เพราะม้าเดินได้วันละหมื่นเส้น รู้ข่าวเล่าปี่เมื่อไรจะไปหาได้เร็ว · โจโฉยิ่งน้อยใจ</td>
+            <td class="l">ใจยังอยู่กับเล่าปี่</td></tr>
+      </table></div>
+      <p class="src">ชื่อสะกดตามต้นฉบับว่า บีเยียงก๋ง · ใบงานบางแผ่นสะกด บีเยียงกง</p>
+      <div class="kq">โจโฉดูแลกวนอูอย่างดี แต่ก็ไม่สามารถซื้อใจกวนอูได้ โจโฉได้แต่คิดน้อยใจ แต่ก็มีความเชื่ออยู่ลึก ๆ ว่ากวนอูจะไม่ไปไหน จนกว่าจะได้ตอบแทนบุญคุณของตน<span class="by">สไลด์ 13</span></div>
+    </div>
+    <div class="card">
+      <h2>🎯 กวนอูทำแบบนี้กับอะไร</h2>
+      <p class="sub">อ่านการกระทำของกวนอู แล้วเลือกว่าตอบสนองต่อสิ่งที่โจโฉให้ข้อใด</p>
+      <div class="clsbox" data-cls="gift"></div>
+    </div>
+  </section>
+
+  <!-- ===== แท็บ 6: คุณค่า & โวหาร ===== -->
+  <section id="t6" class="tab">
+    <div class="card">
+      <h2>✒️ คุณค่าทางวรรณคดี</h2>
+      <p class="sub">สไลด์หน้า 21–25</p>
+      <h4>ด้านเนื้อหาและสังคม <span class="src">สไลด์ 21</span></h4>
+      <ul>
+        <li>เป็น<b>ยอดแห่งความเรียงนิทาน</b></li>
+        <li>ให้ความรู้เรื่อง<b>กลอุบายสงครามและการศึก</b> ในตอนนี้มี: ตั้งกองซุ่ม 8 ทิศ · ปล่อยเชลยกลับไปเป็นไส้ศึก · ยั่วให้ออกนอกเมืองแล้วตัดทางกลับ · เผาเมืองให้เสียกำลังใจ</li>
+        <li>แฝง<b>คติธรรม</b>หลายแง่ เช่น ความซื่อสัตย์ กตัญญู กล้าหาญ ฉลาดมีไหวพริบ</li>
+      </ul>
+      <h4>ด้านวรรณศิลป์ <span class="src">สไลด์ 22–25</span></h4>
+      <ol>
+        <li><b>เล่าเรื่องด้วยบรรยายโวหาร ประโยคไม่ซับซ้อน</b> อ่านแล้วรู้ทันทีว่าใคร ทำอะไร ที่ไหน เมื่อใด อย่างไร
+          <div class="kq">ครั้นอยู่มาวันหนึ่ง โจโฉจึงพากวนอูไปเข้าเฝ้าพระเจ้าเหี้ยนเต้ แล้วทูลว่ากวนอูคนนี้มีฝีมือพอจะเป็นทหารได้ พระเจ้าเหี้ยนเต้ก็มีความยินดีจึงตั้งกวนอูเป็นนายทหาร โจโฉกับกวนอูก็ลากลับมาบ้าน<span class="by">สไลด์ 22</span></div></li>
+        <li><b>ถ้อยคำไม่ใช่ศัพท์ยาก</b> แต่มีสำนวนโบราณที่ใช้ต่างจากปัจจุบัน เช่น <b>เสียน้ำใจ</b> ปัจจุบันแปลว่ารู้สึกน้อยใจ แต่ในสามก๊กแปลว่า<b>เสียกำลังใจ</b>
+          <div class="kq">โจโฉมีความยินดีก็คุมทหารเข้าเมืองแห้ฝือ แล้วให้เอาเพลิงเผาเมืองขึ้น หวังจะให้กวนอูเสียน้ำใจ<span class="by">สไลด์ 23</span></div></li>
+        <li><b>สำนวนเปรียบเทียบง่ายแต่คมคาย</b> กวนอูบอกเตียวเลี้ยวว่าพร้อมสู้อย่างไม่กลัวตาย เพราะ "อันความตายอุปมาเหมือนนอนหลับ" หมายถึงความตายเป็นเรื่องง่าย ไม่สำคัญ และเป็นเรื่องปกติของทุกคน <span class="src">สไลด์ 24</span></li>
+        <li><b>ใช้วาทศิลป์ในการเจรจาความ</b> ตอนเตียวเลี้ยวเกลี้ยกล่อม ชี้โทษ 3 ประการก่อน โดยเน้นเล่าปี่ซึ่งกวนอูเทิดไว้ว่าสำคัญที่สุด <span class="src">สไลด์ 25</span></li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>โวหาร 5 ประเภท + ตัวอย่างจากเรื่อง</h2>
+      <p class="sub">นิยามตามพจนานุกรมฉบับราชบัณฑิตยสถาน · ตัวอย่างจากต้นฉบับตอนที่ ๒๒</p>
+      <div class="tw"><table class="ref">
+        <tr><th class="l">โวหาร</th><th class="l">คืออะไร</th><th class="l">ตัวอย่างในตอนนี้</th></tr>
+        <tr><td class="l"><b>บรรยาย</b></td><td class="l">ชี้แจง อธิบาย เล่าเหตุการณ์ตามลำดับ</td><td class="l">"โจโฉจึงพากวนอูไปเข้าเฝ้าพระเจ้าเหี้ยนเต้…" (ส่วนใหญ่ของเรื่อง)</td></tr>
+        <tr><td class="l"><b>พรรณนา</b></td><td class="l">กล่าวอย่างละเอียดให้ผู้อ่านนึกเห็นภาพ</td><td class="l">"หนวดกวนอูยาวถึงอก เส้นละเอียดงามเสมอกัน"</td></tr>
+        <tr><td class="l"><b>อุปมา</b></td><td class="l">ยกสิ่งต่าง ๆ มาเปรียบเทียบประกอบ</td><td class="l">"อันความตายอุปมาเหมือนนอนหลับ" · "อุปมาเหมือนลูกนกอันขนปีกยังไม่ขึ้นพร้อม"</td></tr>
+        <tr><td class="l"><b>สาธก</b></td><td class="l">ยกตัวอย่างหรือเรื่องมาอ้างให้เห็น</td><td class="l">เตียวเลี้ยวยกนิทานอิเยียงมาเล่าให้โจโฉฟัง</td></tr>
+        <tr><td class="l"><b>เทศนา</b></td><td class="l">สั่งสอน ชี้ผิดชอบชั่วดี</td><td class="l">"ธรรมดาเกิดมาเป็นชายให้รู้จักที่หนักที่เบา ถ้าผู้ใดมิได้รู้จักที่หนักที่เบา คนทั้งปวงก็จะล่วงติเตียนว่าผู้นั้นหามีสติปัญญาไม่"</td></tr>
+      </table></div>
+      <div class="warn">⚠️ <b>กล่าวเกินจริง</b> (อติพจน์) เป็น<b>ภาพพจน์</b> ไม่ใช่โวหาร 5 ประเภทนี้ ถ้าโจทย์ถามประเภทโวหาร ให้ดูว่าข้อความนั้นเล่า บอกรายละเอียด เปรียบ ยกตัวอย่าง หรือสั่งสอน</div>
+      <h4>🎯 ข้อความนี้ใช้โวหารอะไร</h4>
+      <div class="clsbox" data-cls="voh"></div>
+    </div>
+
+    <div class="card">
+      <h2>📝 แนวเขียนตอบ (ถ้าข้อสอบให้เขียน)</h2>
+      <p class="sub">หลักคือ <b>ข้อสังเกตจากเรื่อง → ค่านิยมหรือข้อคิด → ใช้ในชีวิตจริงอย่างไร</b> ตอบให้ครบ 3 ส่วนนี้</p>
+      <details class="concept"><summary>เสื้อเก่ากับม้าเซ็กเธาว์ สะท้อนค่านิยมอะไร</summary><div class="body">
+        <p><b>จากเรื่อง:</b> กวนอูใส่เสื้อเก่าของเล่าปี่ไว้ชั้นนอกเพราะไม่อยาก "ได้ใหม่แล้วลืมเก่า" และคำนับขอบคุณเรื่องม้าเพราะจะได้ไปหาเล่าปี่ได้เร็ว</p>
+        <p><b>ค่านิยม:</b> ความกตัญญูรู้คุณ ไม่ลืมผู้มีพระคุณคนเดิมแม้ได้ของดีกว่า ความซื่อสัตย์และรักษาคำสาบาน ซึ่งสังคมไทยยกย่องเช่นเดียวกัน</p>
+        <p><b>ใช้จริง:</b> เช่น ได้งานใหม่ที่ดีกว่าก็ยังให้เกียรติครูหรือหัวหน้าคนเดิม</p>
+      </div></details>
+      <details class="concept"><summary>โจโฉซื้อใจด้วยยศและทรัพย์ ให้ข้อคิดอะไรแก่ผู้นำ</summary><div class="body">
+        <p><b>จากเรื่อง:</b> โจโฉให้ทุกอย่าง แต่กวนอูยกของให้พี่สะใภ้ และยังคิดถึงเล่าปี่ โจโฉได้แค่ความเคารพและการตอบแทนคุณ ไม่ได้ใจ</p>
+        <p><b>ข้อคิด:</b> ของนอกกายซื้อคนที่มีหลักการไม่ได้ ผู้นำต้องได้ใจคนด้วยความจริงใจและเคารพหลักการของเขา จุดที่โจโฉทำได้ดีคือ<b>รู้จักใช้คน</b> ยอมรับเงื่อนไข 3 ข้อเพื่อได้คนเก่ง และฟังที่ปรึกษา</p>
+      </div></details>
+      <details class="concept"><summary>แปลสามก๊กเพื่อราชการ สะท้อนว่าสังคมไทยสมัยก่อนให้ความสำคัญกับอะไร</summary><div class="body">
+        <p>การทหารและกลยุทธ์สงคราม · การปกครองและการใช้คน · การเจรจาและวาทศิลป์ · และการเปิดรับภูมิปัญญาต่างชาติมาปรับใช้ <span class="src">สไลด์ 4 · คำนำ</span></p>
+      </div></details>
+      <details class="concept"><summary>สำนวนหรือคติจากเรื่องที่ยังใช้ทุกวันนี้</summary><div class="body">
+        <ul>
+          <li><b>ตีตัวตายก่อนไข้</b> — เตียนห้องติอ้วนเสี้ยวที่วิตกจนไม่กล้าทำอะไร ใช้กับคนที่กังวลเกินเหตุก่อนเรื่องจะเกิด</li>
+          <li><b>ได้ใหม่ลืมเก่า</b> — มาจากเรื่องเสื้อ ใช้เตือนไม่ให้ลืมคนที่เคยมีบุญคุณ</li>
+          <li><b>รู้จักที่หนักที่เบา</b> — คำของเตียวเลี้ยว หมายถึงรู้ว่าอะไรสำคัญกว่า ควรทำอะไรก่อน</li>
+          <li><b>ตอบแทนคุณก่อนจากไป</b> — กวนอูจะไม่จากโจโฉจนกว่าจะแทนคุณ ใช้กับการลาออกอย่างมีมารยาท</li>
+        </ul>
+        <p><small>สำนวนจีน "ตัวอยู่ค่ายโจโฉ ใจอยู่ฮั่น" ก็มาจากตอนนี้ หมายถึงตัวอยู่ที่หนึ่งแต่ใจภักดีอีกฝ่าย แต่ไม่ได้อยู่ในต้นฉบับภาษาไทย</small></p>
+      </div></details>
+    </div>
+  </section>
+
+  <!-- ===== แท็บ 7: คำศัพท์ ===== -->
+  <section id="t7" class="tab">
+    <div class="card">
+      <h2>📚 คำศัพท์จากเรื่อง</h2>
+      <p class="sub">ความหมายตามพจนานุกรมฉบับราชบัณฑิตยสถาน พ.ศ. 2554 · ประโยคจากต้นฉบับตอนที่ ๒๒ (สะกดแบบปัจจุบัน) · <span class="flag">!</span> = ความหมายในเรื่องต่างจากที่คุ้น</p>
+      <div class="drill-btns"><button class="btn ghost small" id="vHide">ซ่อนความหมาย (แตะเพื่อดู)</button></div>
+      <div class="voc" id="voc"></div>
+    </div>
+    <div class="card">
+      <h2>🎯 ทดสอบคำศัพท์</h2>
+      <p class="sub">สุ่มคำ เลือกความหมายที่ถูก</p>
+      <div id="vq"></div>
+    </div>
+  </section>
+
+  <!-- ===== แท็บ 8: ใบงาน vs ต้นฉบับ ===== -->
+  <section id="t8" class="tab">
+    <div class="card">
+      <h2>⚠️ จุดที่ใบงานไม่ตรงกับต้นฉบับ</h2>
+      <p class="sub">เทียบใบงานชุดที่แจกในห้องกับต้นฉบับตอนที่ ๒๒ และค้นข้อความในสามก๊กทั้ง 87 ตอนของฉบับวชิรญาณ</p>
+      <h4>ข้อเท็จจริงที่ใบงานบางข้อเขียนผิด</h4>
+      <div class="tw"><table class="ref">
+        <tr><th class="l">เรื่อง</th><th class="l">ใบงานบางข้อเขียนว่า</th><th class="l">ต้นฉบับ (ตรงกับสไลด์)</th></tr>
+        <tr><td class="l">เสื้อ</td><td class="l">เสื้อใหม่ไว้ข้างนอก เสื้อเก่าของเล่าปี่ไว้ข้างใน</td><td class="l"><b>เสื้อใหม่ชั้นใน เสื้อเก่าชั้นนอก</b> <span class="src">สไลด์ 20</span></td></tr>
+        <tr><td class="l">ม้าเซ็กเธาว์</td><td class="l">กวนอูไม่ยอมลงจากหลังม้า</td><td class="l">กวนอู<b>ลงจากม้าคุกเข่าลงคำนับ</b>ขอบคุณ</td></tr>
+        <tr><td class="l">ม้าเดินทางได้</td><td class="l">วันละพันเส้น</td><td class="l">วันละ<b>หมื่น</b>เส้น</td></tr>
+        <tr><td class="l">ที่พัก</td><td class="l">โจโฉสร้างเรือนแยก ไม่ให้อยู่กับพี่สะใภ้ เพื่อให้เกียรติ</td><td class="l">ระหว่างทาง โจโฉ<b>จงใจให้อยู่เรือนเดียวกัน</b> หวังให้กวนอูทำผิด · ถึงฮูโต๋จึงให้อยู่ตึกสองหลังมีชานกลาง <span class="src">สไลด์ 13 ข้อ 1</span></td></tr>
+        <tr><td class="l">ขอบเขตตอน</td><td class="l">ฆ่างันเหลียง บุนทิว · เขียนหนังสือลา · ออกจากฮูโต๋ · พบเล่าปี่</td><td class="l">ไม่อยู่ในตอนนี้ ฆ่างันเหลียงกับบุนทิวอยู่ตอนที่ ๒๓ ที่เหลืออยู่ตอนต่อจากนั้น</td></tr>
+      </table></div>
+      <h4>ข้อความที่ค้นทั้ง 87 ตอนแล้วไม่เจอ</h4>
+      <p>ใบงานการตีความสำนวนโวหาร (ใบงานที่ ๖) กับใบงานวิเคราะห์โวหาร (ใบงานที่ ๗) ยกข้อความ "จากบทเรียน" มาหลายข้อที่<b>ไม่มีในต้นฉบับเลย</b> เช่น</p>
+      <ul>
+        <li>สำนวน แพ้เป็นพระ ชนะเป็นมาร</li>
+        <li>ข้อที่เปรียบน้ำใจกับฝนตกห่าใหญ่ <small>(คำว่าฝนตกห่าใหญ่มีในเรื่อง แต่เป็นฝนจริงในตอนอื่น)</small></li>
+        <li>ข้อที่เปรียบพี่สะใภ้กับทองอันหนัก · ข้อที่เปรียบตัวเองกับนกเขาที่จากฝูง</li>
+        <li>ข้อผ้าห่มเก่าของเล่าปี่ · ข้อยุดเอาผ้าผ่อนผืนเดียว · ข้อนอนมิหลับ</li>
+        <li>ข้อความสัตย์ต่อเล่าปี่หนักหนา · ข้อโจโฉว่าจะบำรุงกวนอูให้ยิ่งกว่าเล่าปี่ · ข้อเรือนที่มีเครื่องบริโภคอันงาม</li>
+        <li>ข้อเตียวเลี้ยวยกทัพไล่ตามไปทัน <small>(ในตอนนี้เตียวเลี้ยวขี่ม้าถือง้าวขึ้นเขามาหากวนอู แล้ววางง้าวลงคำนับ ไม่ได้ยกทัพมารบ)</small></li>
+      </ul>
+      <div class="tip">✅ <b>วิธีตอบในห้องสอบ</b>
+        <ul>
+          <li>ถ้าโจทย์ยกข้อความมาให้ตีความหรือบอกประเภทโวหาร ให้ตอบจากถ้อยคำที่โจทย์ให้ เช่น มีคำว่า เหมือน หรือ เปรียบ คืออุปมา ไม่ต้องสนว่าข้อความอยู่ตอนไหน</li>
+          <li>ถ้าโจทย์ถามข้อเท็จจริง เช่น เสื้อ ม้า หรือที่พัก ให้ตอบตามต้นฉบับ ซึ่งตรงกับสไลด์ของครู</li>
+          <li>ถ้าตัวเลือกไม่มีคำตอบแบบต้นฉบับเลย แสดงว่าข้อสอบใช้เนื้อหาจากใบงาน ให้เลือกข้อที่ตรงกับใบงาน</li>
+        </ul></div>
+      <p><small>ตรวจเมื่อ 2 พ.ย. 2569 · ค้นด้วยการเทียบข้อความทุกตอน โดยปรับการสะกดแบบเก่า เช่น เปน → เป็น</small></p>
+    </div>
+  </section>
+
+  <!-- ===== แท็บ 9: จำลองสอบ ===== -->
+  <section id="t9" class="tab">
+    <div class="card">
+      <h2>📝 จำลองสอบ</h2>
+      <p class="sub" id="qzSub">สุ่ม 20 ข้อจากคลัง ตัวเลือกสลับทุกรอบ ตอบแล้วเห็นเฉลยทันที</p>
+      <div class="drill-btns">
+        <button class="btn" id="qz20">เริ่มรอบใหม่ 20 ข้อ</button>
+        <button class="btn ghost" id="qzAll">ทำทั้งคลัง</button>
+        <button class="btn ghost" id="qzWrong" style="display:none">ทำเฉพาะข้อที่ผิด</button>
+      </div>
+      <div class="score" id="score"></div>
+      <div id="quiz"></div>
+      <div id="qzEnd"></div>
+    </div>
+  </section>
+
+  <!-- ===== แท็บ 10: แนวข้อสอบกลางภาค ===== -->
+  <section id="t10" class="tab">
+    <div class="card">
+      <h2>🎯 แนวข้อสอบกลางภาค</h2>
+      <p class="sub">แนวชุดนี้ไม่ค่อยถามว่าใครทำอะไร แต่ให้เอาเรื่องไปเทียบกับสถานการณ์อื่น อ่าน 5 หัวข้อนี้ก่อน เพราะสไลด์มีไม่ครบแต่แนวข้อสอบถาม · แตะเพื่อเปิด</p>
+      <details class="concept"><summary>โจโฉถามกุยแก ทั้งที่คิดไว้แล้ว</summary><div class="body">
+        <p>โจโฉตั้งใจจะตีเล่าปี่ที่ชีจิ๋วก่อนอยู่แล้ว แต่ถามกุยแกว่าถ้าอ้วนเสี้ยวฉวยโอกาสมาตีฮูโต๋จะคิดเห็นอย่างไร กุยแกตอบให้รีบตีชีจิ๋ว ตรงกับที่โจโฉคิด</p>
+        <div class="kq">ซึ่งเราถามนี้แกล้งจะดูความคิดท่าน ท่านว่ามาก็เหมือนน้ำใจเราคิด<span class="by">โจโฉพูดกับกุยแก · ต้นฉบับตอนที่ ๒๒</span></div>
+        <p><b>แกล้ง</b> ในภาษาเก่าแปลว่าตั้งใจ โจโฉถามเพื่อดูว่าลูกน้องคิดอย่างไร ไม่ได้ถามเพราะไม่รู้</p>
+      </div></details>
+      <details class="concept"><summary>ทำไมโจโฉให้กวนอูอยู่เรือนเดียวกับพี่สะใภ้</summary><div class="body">
+        <p>โจโฉหวังให้กวนอูทำผิดต่อพี่สะใภ้ "น้ำใจจะได้แตกออกจากเล่าปี่ จะได้เป็นสิทธิ์แก่ตัว" กวนอูให้พี่สะใภ้นอนห้องใน ตัวเองจุดเทียนนั่งดูหนังสือเฝ้านอกประตูจนสว่าง</p>
+      </div></details>
+      <details class="concept"><summary>รู้จักที่หนักที่เบา</summary><div class="body">
+        <p>เตียวเลี้ยวพูดกับกวนอูตอนไปลองใจท้ายเรื่อง แปลว่ารู้ว่าอะไรสำคัญกว่า อะไรควรหรือไม่ควร</p>
+        <div class="kq">ถ้าผู้ใดมิได้รู้จักที่หนักที่เบา คนทั้งปวงก็จะล่วงติเตียนว่าผู้นั้นหามีสติปัญญาไม่<span class="by">เตียวเลี้ยว · ต้นฉบับตอนที่ ๒๒</span></div>
+        <p>ประโยคนี้โน้มน้าวด้วยการบอกว่าถ้าไม่ทำแล้วจะเจออะไร</p>
+      </div></details>
+      <details class="concept"><summary>บรรยายกับสาธก ต่างกันตรงไหน</summary><div class="body">
+        <p>เล่าเพื่อให้รู้เรื่องคือ<b>บรรยาย</b> เล่าเพื่อยกเป็นตัวอย่างหนุนเหตุผลของตัวเองคือ<b>สาธก</b> ตารางโวหารครบ 5 ประเภทอยู่ในแท็บคุณค่า <button class="go" data-go="t6">เปิดแท็บนี้</button></p>
+      </div></details>
+      <details class="concept"><summary>สำนวน 4 คำที่มักเอามาเทียบกัน</summary><div class="body">
+        <ul>
+          <li><b>โยนหินถามทาง</b> — ลองหยั่งท่าทีคนอื่นก่อนลงมือจริง</li>
+          <li><b>ชักแม่น้ำทั้งห้า</b> — พูดหว่านล้อม ยกเหตุผลต่าง ๆ ให้ได้สิ่งที่ต้องการ</li>
+          <li><b>ขี่ช้างจับตั๊กแตน</b> — ลงทุนมากแต่ได้ผลนิดหน่อย</li>
+          <li><b>น้ำขึ้นให้รีบตัก</b> — มีโอกาสดีควรรีบทำ</li>
+        </ul>
+      </div></details>
+      <p><small>แนวข้อสอบสะกดชื่อบางคำต่างจากสไลด์: ล่อกวนตง = หลอกว้านจง · วุยก๊ก = วุ่ยก๊ก</small></p>
+    </div>
+    <div class="card">
+      <h2>📝 ทำแนวข้อสอบ 24 ข้อ</h2>
+      <p class="sub">โจทย์ตามแนวข้อสอบคำต่อคำ เลขข้อตามใบแนว ตัวเลือกสลับที่ทุกรอบ · เฉลยหาจากสไลด์กับต้นฉบับ ไม่ใช่เฉลยทางการ</p>
+      <div class="drill-btns">
+        <button class="btn" id="gqAll">เริ่มใหม่ทั้งชุด</button>
+        <button class="btn ghost" id="gqWrong" style="display:none">ทำเฉพาะข้อที่ผิด</button>
+      </div>
+      <div class="score" id="gqScore"></div>
+      <div id="gqBox"></div>
+      <div id="gqEnd"></div>
+    </div>
+  </section>
+
+</div>
+<script>
+/* ---- สลับแท็บ ---- */
+const tabs=document.getElementById('tabs');
+function openTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('show',t.id===id));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  window.scrollTo({top:0});
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab-btn');if(b)openTab(b.dataset.tab);});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.go)));
+openTab('t0');
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const mk=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+
+/* ===== เรียงลำดับ: แตะการ์ดในกอง -> ต่อท้ายลำดับ · แตะในลำดับ -> ดึงกลับ ===== */
+const ORD={
+  hist:{items:[
+    'ตันซิ่วจดบันทึกเป็นจดหมายเหตุ แยกเป็นก๊กวุ่ย ก๊กจ๊ก และก๊กง่อ',
+    'ผวยซงเขียนอรรถาธิบายจดหมายเหตุของตันซิ่ว และเพิ่มเหตุการณ์บางตอน',
+    'หลอกว้านจงเรียบเรียงใหม่เป็นนิทาน ชื่อสามก๊กเอี้ยนหงี',
+    'รัชกาลที่ ๑ โปรดให้เจ้าพระยาพระคลัง (หน) อำนวยการแปลเป็นภาษาไทย',
+    'วรรณคดีสโมสรยกย่องว่าเป็นยอดแห่งความเรียงเรื่องนิทาน'],
+    done:'ลำดับคือ จดหมายเหตุ → อรรถาธิบาย → นิทาน → ฉบับแปลไทย → ได้รับการยกย่อง'},
+  evA:{items:[
+    'โจโฉปรึกษาที่ปรึกษา แล้วยกทัพไปตีเล่าปี่ที่เมืองชีจิ๋ว',
+    'อ้วนเสี้ยวไม่ยกทัพมาช่วย เพราะห่วงบุตรคนเล็กที่ป่วย',
+    'ลมพัดธงชัยในค่ายโจโฉหัก โจโฉตั้งกองซุ่มรอบค่าย',
+    'เตียวหุยกับเล่าปี่ยกมาปล้นค่ายแล้วติดกล ทัพแตก',
+    'โจโฉปล่อยทหารเล่าปี่ที่จับได้กลับเข้าเมืองแห้ฝือไปเป็นไส้ศึก',
+    'แฮหัวตุ้นล่อกวนอูออกนอกเมือง กวนอูถูกล้อมบนเนินเขา',
+    'เตียวเลี้ยวขึ้นเขามาชี้โทษ 3 ประการ กวนอูขอสัญญา 3 ข้อ',
+    'เตียวเลี้ยวเล่านิทานอิเยียง โจโฉจึงยอมสัญญาทั้ง 3 ข้อ'],
+    done:'ชุดนี้คือขั้น 1–5 ของเรื่องย่อ ตั้งแต่โจโฉยกทัพจนโจโฉยอมเงื่อนไข'},
+  evB:{items:[
+    'กวนอูเข้าไปปรึกษาพี่สะใภ้ทั้งสองก่อนยอมไปกับโจโฉ',
+    'ระหว่างทาง กวนอูจุดเทียนนั่งเฝ้าพี่สะใภ้อยู่นอกประตูจนสว่าง',
+    'โจโฉพากวนอูเข้าเฝ้าพระเจ้าเหี้ยนเต้ ได้เป็นนายทหาร',
+    'โจโฉส่งหญิงงาม 10 คนมา กวนอูส่งไปรับใช้พี่สะใภ้',
+    'กวนอูใส่เสื้อใหม่ไว้ชั้นใน เสื้อเก่าของเล่าปี่ไว้ชั้นนอก',
+    'พระเจ้าเหี้ยนเต้เห็นหนวดในถุงแพร พระราชทานชื่อบีเยียงก๋ง',
+    'โจโฉให้ม้าเซ็กเธาว์ กวนอูลงจากม้าคุกเข่าคำนับ',
+    'เตียวเลี้ยวลองใจ กวนอูว่าจะแทนคุณโจโฉก่อนแล้วจึงไป'],
+    done:'ชุดนี้คือขั้น 6 ของเรื่องย่อ โจโฉซื้อใจทีละอย่าง กวนอูก็ยังคิดถึงเล่าปี่'},
+  iy:{items:[
+    'อิเยียงเป็นทนายรับใช้ของต๋งหาง',
+    'คิเป๊กฆ่าต๋งหาง แล้วตั้งอิเยียงเป็นขุนนางที่ปรึกษา',
+    'เซียงจู เจ้าเมืองหั้นก๊ก ฆ่าคิเป๊ก',
+    'อิเยียงลอบจะฆ่าเซียงจู ถูกจับแล้วถูกปล่อยถึงสองครั้ง',
+    'ถูกจับครั้งที่สาม อิเยียงขอเสื้อของเซียงจูมาฟันสามที',
+    'อิเยียงบอกว่าแทนคุณคิเป๊กแล้ว จึงเชือดคอตาย'],
+    done:'อิเยียงตอบแทนคิเป๊กที่เลี้ยงตนดี ไม่ใช่ต๋งหางนายคนแรก นี่คือจุดที่เตียวเลี้ยวใช้โน้มใจโจโฉ'}
+};
+function mountOrd(box,set){
+  const n=set.items.length;let pool,built;
+  function start(){
+    do{pool=shuffle([...Array(n).keys()]);}while(pool.every((v,i)=>v===i));
+    built=[];draw();fb.textContent='';fb.className='fb';
+  }
+  box.innerHTML='';
+  const z1=mk('div','zone'),z2=mk('div','zone');
+  z1.dataset.empty='แตะการ์ดในกองด้านล่าง เพื่อเรียงจากเหตุการณ์แรกสุด';
+  z2.dataset.empty='ใช้การ์ดครบแล้ว กดตรวจได้เลย';
+  const bw=mk('div','drill-btns'),fb=mk('div','fb');
+  const bC=mk('button','btn small','ตรวจ'),bS=mk('button','btn ghost small','ดูเฉลย'),bR=mk('button','btn ghost small','สุ่มใหม่');
+  bw.append(bC,bS,bR);
+  box.append(mk('div','zlab','ลำดับของฉัน'),z1,mk('div','zlab','กองการ์ด'),z2,bw,fb);
+  function line(i,num){
+    const d=mk('div','ln','<span class="num">'+(num?num+'.':'•')+'</span><span>'+esc(set.items[i])+'</span>');return d;}
+  function draw(){
+    z1.innerHTML='';z2.innerHTML='';
+    built.forEach((i,k)=>{const d=line(i,k+1);d.onclick=()=>{built.splice(k,1);pool.push(i);draw();fb.textContent='';};z1.appendChild(d);});
+    pool.forEach((i,k)=>{const d=line(i,0);d.onclick=()=>{pool.splice(k,1);built.push(i);draw();fb.textContent='';};z2.appendChild(d);});
+  }
+  bC.onclick=()=>{
+    if(built.length<n){fb.className='fb bad';fb.textContent='ยังเรียงไม่ครบ ('+built.length+'/'+n+')';return;}
+    let ok=0;[...z1.children].forEach((d,k)=>{const r=built[k]===k;d.classList.add(r?'ok':'bad');if(r)ok++;});
+    if(ok===n){fb.className='fb ok';fb.textContent='✓ ถูกทุกขั้น · '+set.done;}
+    else{fb.className='fb bad';fb.textContent='ถูก '+ok+'/'+n+' ตำแหน่ง · การ์ดสีแดงอยู่ผิดที่ แตะเพื่อดึงกลับแล้วเรียงใหม่';}
+  };
+  bS.onclick=()=>{built=[...Array(n).keys()];pool=[];draw();[...z1.children].forEach(d=>d.classList.add('ok'));fb.className='fb ok';fb.textContent='เฉลย · '+set.done;};
+  bR.onclick=start;
+  start();
+}
+document.querySelectorAll('[data-ord]').forEach(b=>mountOrd(b,ORD[b.dataset.ord]));
+/* เรื่องย่อมี 2 ชุด สลับด้วยปุ่ม */
+(function(){
+  const sets=[['evA','ก่อนกวนอูยอม (8)'],['evB','หลังกวนอูยอม (8)']];
+  const pk=$('evPick');
+  sets.forEach(([k,lab],i)=>{const b=mk('button','pill'+(i?'':' on'),lab);
+    b.onclick=()=>{pk.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');mountOrd($('evBox'),ORD[k]);};
+    pk.appendChild(b);});
+  mountOrd($('evBox'),ORD.evA);
+})();
+
+/* ===== จัดหมวด: อ่านทีละข้อแล้วกดหมวด (ใช้คีย์ t/k ไม่ใช่คลังข้อสอบ) ===== */
+const CLS={
+  who:{quote:1,cats:['โจโฉ','กวนอู','เตียวเลี้ยว','เล่าปี่','อ้วนเสี้ยว','เตียนห้อง','ซุนฮก'],items:[
+    {t:'อุปมาเหมือนลูกนกอันขนปีกยังไม่ขึ้นพร้อม แม้เรานิ่งไว้ให้อยู่ในรังฉะนี้ ถ้าขนขึ้นพร้อมแล้วก็จะบินไปทางไกลได้',k:0,ex:'โจโฉพูดถึงเล่าปี่ ว่าต้องรีบกำจัดก่อนจะมีกำลังมาก'},
+    {t:'อ้วนเสี้ยวนั้นมีทหารมากก็จริง แต่สติปัญญาน้อย ถึงจะคิดประการใดเราก็ไม่กลัว',k:0,ex:'โจโฉตอบเทียหยกที่เตือนว่าอ้วนเสี้ยวอาจตีฮูโต๋'},
+    {t:'ถ้าอับจนเข้าก็ให้มาหาเรา เราจะช่วยทำนุบำรุงมิให้ขัดสน',k:4,ex:'อ้วนเสี้ยวฝากซุนเขียนไปบอกเล่าปี่ หลังปฏิเสธไม่ยกทัพไปช่วย'},
+    {t:'เหตุใดท่านเจรจาเป็นความอัปมงคล',k:5,ex:'เตียนห้องติอ้วนเสี้ยวที่พูดว่าตนใกล้จะตาย'},
+    {t:'เหตุใดท่านมาคิดย่อท้อ จะมาตีตัวตายก่อนไข้นั้นไม่ควร',k:5,ex:'เตียนห้องติอ้วนเสี้ยวที่ห่วงลูกจนไม่ยอมยกทัพ'},
+    {t:'ซึ่งข้าพเจ้ามาหาท่านแต่ผู้เดียวนี้ มีความอัปยศแก่คนทั้งปวงเป็นอันมาก',k:3,ex:'เล่าปี่พูดกับอ้วนเสี้ยว เมื่อหนีมาพึ่งหลังทัพแตก'},
+    {t:'ซึ่งข้าพเจ้าขึ้นมานี้หวังจะแทนคุณท่าน',k:2,ex:'เตียวเลี้ยวบอกกวนอูบนเนินเขา เพราะกวนอูเคยช่วยชีวิตตนไว้'},
+    {t:'ตัวเราก็มิได้รักชีวิต อันความตายอุปมาเหมือนนอนหลับ',k:1,ex:'กวนอูตอบเตียวเลี้ยวว่าพร้อมลงไปรบโดยไม่กลัวตาย'},
+    {t:'กวนอูจะยอมเป็นข้าพระเจ้าเหี้ยนเต้ก็เหมือนเป็นบ่าวเรา',k:0,ex:'โจโฉหัวเราะเมื่อได้ยินสัญญาข้อ 1 เพราะตนเป็นมหาอุปราช'},
+    {t:'ถ้าท่านได้กวนอูมาไว้ทำนุบำรุงให้ถึงขนาด เห็นกวนอูจะมีกตัญญูต่อท่านยิ่งนัก',k:2,ex:'เตียวเลี้ยวสรุปนิทานอิเยียงให้โจโฉฟัง'},
+    {t:'ซึ่งกวนอูยอมแก่ท่านครั้งนี้เกลือกเป็นกลอุบาย',k:6,ex:'ซุนฮกเตือนโจโฉ · เกลือก แปลว่า บางที เผื่อว่า'},
+    {t:'กวนอูเป็นคนมีความสัตย์ เห็นจะไม่คิดอ่านล่อลวงเรา',k:0,ex:'โจโฉตอบซุนฮกที่สงสัยว่ากวนอูยอมเป็นกลอุบาย'},
+    {t:'ครั้นจะเอาเสื้อใหม่นั้นใส่ชั้นนอก คนทั้งปวงจะครหานินทาว่าได้ใหม่แล้วลืมเก่า',k:1,ex:'กวนอูตอบโจโฉที่ถามว่าทำไมใส่เสื้อใหม่ไว้ชั้นใน'},
+    {t:'ธรรมดาเกิดมาเป็นชายให้รู้จักที่หนักที่เบา',k:2,ex:'เตียวเลี้ยวไปลองใจกวนอูตอนท้ายตอน'},
+    {t:'ถึงมาตรว่าเล่าปี่จะถึงแก่ความตาย เราก็จะตายไปตามความที่ได้สาบานไว้',k:1,ex:'กวนอูตอบเตียวเลี้ยวที่ถามว่าถ้าเล่าปี่ตายจะอยู่กับโจโฉไหม'},
+    {t:'ถ้ามีศึกมาก็อย่าให้กวนอูออกอาสา',k:6,ex:'ซุนฮกแนะโจโฉ เพราะกวนอูจะแทนคุณก่อนแล้วจึงไป ถ้ายังไม่ได้ออกศึกก็ยังไม่ไป'}]},
+  tri:{cats:['โทษ 3 ประการ','ประโยชน์ 3 ประการ','สัญญา 3 ข้อ'],items:[
+    {t:'ถ้าตายไป จะผิดคำสาบานว่าจะร่วมเป็นร่วมตายกับเล่าปี่ เตียวหุย',k:0,ex:'โทษข้อ 1 ที่เตียวเลี้ยวชี้'},
+    {t:'พี่สะใภ้ทั้งสองที่เล่าปี่ฝากไว้จะไม่มีที่พึ่ง',k:0,ex:'โทษข้อ 2 · ข้อพี่สะใภ้ในแง่ "ถ้าตายจะเสียอะไร" คือโทษ'},
+    {t:'จะไม่ได้ช่วยเล่าปี่กอบกู้บ้านเมือง ตายไปก็ไม่มีชื่อปรากฏ',k:0,ex:'โทษข้อ 3'},
+    {t:'ความสัตย์ที่สาบานว่าจะช่วยกันทำนุบำรุงแผ่นดินจะยังคงอยู่',k:1,ex:'ประโยชน์ข้อ 1 ถ้ายอมอยู่กับโจโฉก่อน'},
+    {t:'ได้อยู่ปฏิบัติรักษาพี่สะใภ้ทั้งสองไม่ให้เป็นอันตราย',k:1,ex:'ประโยชน์ข้อ 2 · ข้อพี่สะใภ้ในแง่ "ถ้าอยู่จะได้อะไร" คือประโยชน์'},
+    {t:'ได้ทำนุบำรุงพระเจ้าเหี้ยนเต้ให้ครองราชสมบัติสืบไป',k:1,ex:'ประโยชน์ข้อ 3'},
+    {t:'ขอเป็นข้าพระเจ้าเหี้ยนเต้ ไม่ใช่ข้าของโจโฉ',k:2,ex:'สัญญาข้อ 1 ของกวนอู โจโฉหัวเราะแล้วยอม'},
+    {t:'ขอเบี้ยหวัดของเล่าปี่ให้พี่สะใภ้ และห้ามผู้ใดเข้าใกล้ประตูที่อยู่',k:2,ex:'สัญญาข้อ 2 · ข้อพี่สะใภ้ที่เป็น "คำขอ" ของกวนอูคือสัญญา'},
+    {t:'ถ้ารู้ว่าเล่าปี่อยู่ที่ใด จะไปหาแม้ยังไม่ได้ลา',k:2,ex:'สัญญาข้อ 3 ข้อเดียวที่โจโฉไม่ยอมตอนแรก'}]},
+  gift:{cats:['ที่พัก','เงิน ทอง แพร','หญิงงาม 10 คน','เสื้อใหม่','ถุงใส่หนวด','ม้าเซ็กเธาว์'],items:[
+    {t:'ให้พี่สะใภ้นอนห้องใน ตนจุดเทียนนั่งอ่านหนังสืออยู่นอกประตูจนสว่าง',k:0,ex:'ระหว่างทาง โจโฉจงใจให้อยู่เรือนเดียวกับพี่สะใภ้ หวังให้กวนอูทำผิด'},
+    {t:'ให้พี่สะใภ้อยู่ตึกหนึ่ง ตนอยู่อีกตึก ให้ทหารชราราวสิบคนเฝ้า',k:0,ex:'ถึงฮูโต๋ โจโฉให้อยู่ตึกสองหลังมีชานกลาง'},
+    {t:'รับไว้ แล้วกลับไปเล่าเรื่องให้พี่สะใภ้ฟังและยกของให้ทั้งหมด',k:1,ex:'โจโฉให้หลังจากเข้าเฝ้าและกินโต๊ะที่นั่งสูงกว่าขุนนางทั้งปวง'},
+    {t:'ให้ทั้งสิบคนไปอยู่ที่พี่สะใภ้ไว้ใช้สอย',k:2,ex:'โจโฉหวังผูกใจให้กวนอูหลง แต่กวนอูไม่หลงสตรี'},
+    {t:'ใส่ไว้ชั้นใน แล้วเอาของเก่าที่ขาดใส่ทับชั้นนอก',k:3,ex:'เพื่อดูต่างหน้าเล่าปี่ และไม่ให้ใครว่าได้ใหม่แล้วลืมเก่า'},
+    {t:'ใส่เข้าเฝ้า จนพระเจ้าเหี้ยนเต้พระราชทานชื่อใหม่',k:4,ex:'ชื่อบีเยียงก๋ง แปลว่าเจ้าหนวดงาม'},
+    {t:'ลงจากม้าคุกเข่าคำนับ บอกว่าคุณหาที่สุดมิได้',k:5,ex:'ดีใจเพราะม้าเดินได้วันละหมื่นเส้น จะไปหาเล่าปี่ได้เร็ว โจโฉจึงยิ่งน้อยใจ'}]},
+  voh:{quote:1,cats:['บรรยาย','พรรณนา','อุปมา','สาธก','เทศนา'],items:[
+    {t:'ครั้นอยู่มาวันหนึ่ง โจโฉจึงพากวนอูไปเข้าเฝ้าพระเจ้าเหี้ยนเต้ แล้วทูลว่ากวนอูคนนี้มีฝีมือพอจะเป็นทหารได้ พระเจ้าเหี้ยนเต้ก็มีความยินดีจึงตั้งกวนอูเป็นนายทหาร',k:0,ex:'เล่าเหตุการณ์ตามลำดับ ใครทำอะไรที่ไหน ตัวอย่างบรรยายโวหารในสไลด์ 22'},
+    {t:'โจโฉเห็นม้ากวนอูผอม จึงถามว่าเหตุใดม้าจึงผอมไม่สมตัวท่าน',k:0,ex:'เล่าเหตุการณ์และบทสนทนาตรง ๆ ไม่ได้บรรยายภาพละเอียด'},
+    {t:'พระเจ้าเหี้ยนเต้เห็นหนวดกวนอูยาวถึงอก เส้นละเอียดงามเสมอกัน',k:1,ex:'บอกลักษณะละเอียดจนผู้อ่านเห็นภาพหนวด'},
+    {t:'อันความตายอุปมาเหมือนนอนหลับ',k:2,ex:'มีคำว่า อุปมาเหมือน เปรียบความตายกับการนอนหลับ'},
+    {t:'อุปมาเหมือนลูกนกอันขนปีกยังไม่ขึ้นพร้อม ถ้าขนขึ้นพร้อมแล้วก็จะบินไปทางไกลได้',k:2,ex:'โจโฉเปรียบเล่าปี่กับลูกนก'},
+    {t:'ถึงมาตรว่าท่านจะได้ความลำบาก ก็อุปมาเหมือนหนึ่งลุยเพลิงอันลุก และข้ามพระมหาสมุทรอันกว้างใหญ่',k:2,ex:'เตียวเลี้ยวเปรียบความลำบากกับการลุยไฟและข้ามทะเล ในโทษข้อ 3'},
+    {t:'เตียวเลี้ยวเล่าเรื่องอิเยียงที่ขอเสื้อเซียงจูมาฟันสามทีเพื่อแทนคุณนาย แล้วชี้ว่ากวนอูก็มีน้ำใจอย่างเดียวกัน',k:3,nq:1,ex:'ยกเรื่องหรือตัวอย่างมาอ้างให้เห็นจริง'},
+    {t:'ธรรมดาเกิดมาเป็นชายให้รู้จักที่หนักที่เบา ถ้าผู้ใดมิได้รู้จักที่หนักที่เบา คนทั้งปวงก็จะล่วงติเตียนว่าผู้นั้นหามีสติปัญญาไม่',k:4,ex:'สอนหลักว่าควรทำอย่างไร ชี้ผิดชอบ'}]}
+};
+function mountCls(box,set){
+  let order,pos,right;
+  function start(){order=shuffle([...Array(set.items.length).keys()]);pos=0;right=0;draw();}
+  function draw(){
+    box.innerHTML='';
+    if(pos>=order.length){
+      box.append(mk('div','big','ได้ '+right+'/'+order.length+' ข้อ'));
+      const b=mk('button','btn small','เล่นอีกรอบ'),w=mk('div','drill-btns');
+      b.onclick=start;w.append(b);box.append(w);return;
+    }
+    const it=set.items[order[pos]];
+    box.append(mk('div','score','ข้อ '+(pos+1)+'/'+order.length+' · ถูก '+right));
+    box.append(mk('div','cls-item',set.quote&&!it.nq?'“'+esc(it.t)+'”':esc(it.t)));
+    const bw=mk('div','cls-btns'),fb=mk('div','fb'),nx=mk('button','btn small','ข้อต่อไป →');
+    nx.style.display='none';
+    let done=false;
+    set.cats.forEach((c,ci)=>{const b=mk('button','btn ghost small',esc(c));
+      b.onclick=()=>{if(done)return;done=true;const ok=ci===it.k;if(ok)right++;
+        b.classList.remove('ghost');b.classList.add(ok?'green':'red');
+        if(!ok){const g=bw.children[it.k];g.classList.remove('ghost');g.classList.add('green');}
+        fb.className='fb '+(ok?'ok':'bad');fb.textContent=(ok?'✓ ถูก · ':'✗ คำตอบคือ '+set.cats[it.k]+' · ')+it.ex;
+        nx.style.display='';};
+      bw.appendChild(b);});
+    nx.onclick=()=>{pos++;draw();};
+    box.append(bw,fb,nx);
+  }
+  start();
+}
+document.querySelectorAll('[data-cls]').forEach(b=>mountCls(b,CLS[b.dataset.cls]));
+
+/* ===== คำศัพท์ ===== */
+/* m = ความหมายตามพจนานุกรมฉบับราชบัณฑิตยสถาน 2554 · w2 = ใบงานให้ความหมายต่างออกไป
+   s = ประโยคจากต้นฉบับตอนที่ ๒๒ (สะกดแบบปัจจุบัน) · d = ความหมายสั้นไว้ทำตัวเลือก
+   g = กลุ่มคำที่ความหมายใกล้กัน ห้ามเป็นตัวลวงของกันและกัน */
+const VOC=[
+  {w:'กินโต๊ะ',m:'กินเลี้ยงด้วยอาหารอย่างดีแบบนั่งโต๊ะ',s:'โจโฉจึงให้เชิญกวนอูกินโต๊ะ จัดแจงให้กวนอูนั่งที่สูงกว่าขุนนางทั้งปวง',d:'กินเลี้ยงอาหารอย่างดีแบบนั่งโต๊ะ',g:'toh'},
+  {w:'แต่งโต๊ะเลี้ยง',m:'จัดอาหารเป็นชุดเลี้ยงแขก · พจนานุกรมไม่มีคำนี้เป็นคำเดียว แต่ "โต๊ะ" เป็นลักษณนามของอาหารจีนที่จัดเป็นชุด',w2:'ใบงานให้ความหมายว่า การจัดอาหารเลี้ยงแขกอย่างเป็นพิธีการ',s:'อ้วนถำได้ฟังดังนั้นก็มีความสงสารเป็นอันมาก ก็ให้แต่งโต๊ะเลี้ยง',d:'จัดอาหารเป็นชุดเลี้ยงแขก',g:'toh'},
+  {w:'เกลือก',m:'เกรง · หาก ถ้า แม้ บางที เผื่อว่า',w2:'ใบงานให้ความหมายว่า น่าจะ เห็นก็จะ บางทีอาจจะ',s:'ซึ่งกวนอูยอมแก่ท่านครั้งนี้เกลือกเป็นกลอุบาย',d:'บางที เผื่อว่า เกรงว่า',g:'if'},
+  {w:'ขัดสน',m:'ฝืดเคือง อัตคัด ขาดแคลน · ลำบาก',s:'ถ้าอับจนเข้าก็ให้มาหาเรา เราจะช่วยทำนุบำรุงมิให้ขัดสน',d:'ขาดแคลน ฝืดเคือง ลำบาก'},
+  {w:'ตีตัวตายก่อนไข้',m:'สำนวน หมายถึงวิตกทุกข์ร้อนไปก่อนที่เรื่องจะเกิด · ไม่มีในพจนานุกรมฉบับนี้',s:'เหตุใดท่านมาคิดย่อท้อ จะมาตีตัวตายก่อนไข้นั้นไม่ควร',d:'วิตกกังวลไปก่อนเรื่องจะเกิด'},
+  {w:'น้ำสบถ',m:'สบถ คือเปล่งถ้อยคำอ้างสิ่งศักดิ์สิทธิ์ให้ลงโทษตน ถ้าไม่ทำตามที่พูด · กินน้ำสบถ คือดื่มน้ำสาบานให้คำมั่น',s:'ครั้งนี้ข้าพเจ้าจะขอกินน้ำสบถอยู่ทำการด้วยท่านกว่าจะสำเร็จ',d:'น้ำสาบาน ให้คำมั่นสัญญา'},
+  {w:'เบี้ยหวัด',m:'คำโบราณ เงินที่จ่ายเป็นรายปีแก่พระบรมวงศานุวงศ์หรือข้าราชบริพาร เรียกว่าเงินปีก็ได้',w2:'ใบงานเขียนว่าเป็นเงินที่พระราชทานเป็นรายเดือน · ถ้าเป็นข้อจับคู่ก็เลือกข้อนั้น',s:'จะขอเอาเบี้ยหวัดของเล่าปี่ซึ่งเคยได้รับพระราชทานนั้น มาให้แก่พี่สะใภ้เราทั้งสอง',d:'เงินที่พระราชทานแก่เจ้านายหรือข้าราชการ',f:1},
+  {w:'ปฏิภาณ',m:'เชาวน์ไวในการกล่าวแก้หรือโต้ตอบได้ฉับพลันทันทีและแยบคาย',s:'',d:'ไหวพริบโต้ตอบได้ทันที'},
+  {w:'ผูกความรัก',m:'ผูก แปลว่าทำให้ติดพันกันแน่น เช่น ผูกใจ ผูกมิตร · ผูกความรัก คือทำให้อีกฝ่ายรักและผูกพันด้วย',w2:'ใบงานให้ความหมายว่า การแสดงความรัก ความเมตตาต่อผู้ด้อยกว่า',s:'ข้าพเจ้าเห็นว่ามหาอุปราชมีใจเมตตาผูกความรักท่านถึงเพียงนี้',d:'ทำให้อีกฝ่ายรักผูกพันด้วยความเมตตา',g:'woo'},
+  {w:'มาตรว่า',m:'หากว่า ถ้าว่า',s:'ถึงมาตรว่าเล่าปี่จะถึงแก่ความตาย เราก็จะตายไปตามความที่ได้สาบานไว้',d:'หากว่า ถ้าว่า',g:'if'},
+  {w:'อัปมงคล',m:'ปราศจากมงคล ไม่เจริญ เป็นลางร้าย',s:'เหตุใดท่านเจรจาเป็นความอัปมงคล',d:'ไม่เป็นมงคล เป็นลางร้าย'},
+  {w:'อัปยศ',m:'ไร้ยศ · เสื่อมเสียชื่อเสียง น่าอับอายขายหน้า',s:'ซึ่งข้าพเจ้ามาหาท่านแต่ผู้เดียวนี้ มีความอัปยศแก่คนทั้งปวงเป็นอันมาก',d:'เสื่อมเสียชื่อเสียง น่าอับอาย'},
+  {w:'ทูล',m:'ราชาศัพท์ แปลว่า บอก กล่าว ใช้แก่เจ้านาย',s:'โจโฉจึงพากวนอูเข้าไปเฝ้าพระเจ้าเหี้ยนเต้แล้วทูลว่า กวนอูคนนี้มีฝีมือพอจะเป็นทหารได้',d:'บอก กล่าว แก่เจ้านาย'},
+  {w:'สัจจะ',m:'ความจริง ความจริงใจ',s:'ต้นฉบับใช้คำว่า "ความสัตย์" แทน เช่น กวนอูเป็นคนมีความสัตย์',d:'ความจริง ความจริงใจ'},
+  {w:'กตัญญู',m:'รู้อุปการะที่ท่านทำให้ รู้คุณท่าน เป็นคำคู่กับกตเวที',s:'ถ้าท่านได้กวนอูมาไว้ทำนุบำรุงให้ถึงขนาด เห็นกวนอูจะมีกตัญญูต่อท่านยิ่งนัก',d:'รู้คุณท่าน'},
+  {w:'เสียน้ำใจ',m:'ในสามก๊กแปลว่าเสียกำลังใจ · ปัจจุบันแปลว่ารู้สึกน้อยใจ',s:'โจโฉ…ให้เอาเพลิงเผาเมืองขึ้น หวังจะให้กวนอูเสียน้ำใจ',d:'เสียกำลังใจ',f:1},
+  {w:'เกลี้ยกล่อม',m:'ชักชวนจูงใจให้ร่วมพวก พูดจูงใจให้คล้อยตามหรือปฏิบัติตาม',s:'เราจะแต่งคนให้ไปเกลี้ยกล่อมกวนอูจึงจะได้',d:'ชักชวนจูงใจให้มาเข้าพวก',g:'woo'},
+  {w:'ไส้ศึก',m:'ผู้ที่นำความลับในหมู่ที่ตัวร่วมด้วยไปบอกฝ่ายที่เป็นปฏิปักษ์',s:'ถ้าเราจะทำการก็ให้เป็นไส้ศึกอยู่เมือง',d:'คนที่แอบนำความลับไปบอกฝ่ายตรงข้าม'}
+];
+(function(){
+  const box=$('voc');
+  VOC.forEach(v=>{
+    const c=mk('div','vc');
+    c.innerHTML='<div class="w">'+esc(v.w)+(v.f?' <span class="flag">!</span>':'')+'</div>'+
+      '<div class="m">'+esc(v.m)+(v.w2?'<br><small>'+esc(v.w2)+'</small>':'')+'</div>'+
+      (v.s?'<div class="ex">“'+esc(v.s)+'”</div>':'<div class="ex">ไม่มีคำนี้ในตอนที่ ๒๒ มาจากใบงานคำศัพท์</div>');
+    c.querySelector('.m').onclick=e=>e.currentTarget.classList.toggle('peek');
+    box.appendChild(c);});
+  $('vHide').onclick=()=>{const on=box.classList.toggle('hideM');
+    box.querySelectorAll('.m').forEach(m=>m.classList.remove('peek'));
+    $('vHide').textContent=on?'แสดงความหมายทั้งหมด':'ซ่อนความหมาย (แตะเพื่อดู)';};
+  let last=-1,done=0,right=0;
+  function next(){
+    let i;do{i=Math.floor(Math.random()*VOC.length);}while(i===last);last=i;
+    const v=VOC[i];
+    const pool=shuffle(VOC.filter(x=>x!==v&&!(v.g&&x.g===v.g))).slice(0,3);
+    const opts=shuffle([v].concat(pool));
+    const q=$('vq');q.innerHTML='';
+    q.append(mk('div','q-text','คำว่า <b>'+esc(v.w)+'</b> หมายถึงข้อใด'));
+    const bw=mk('div','cls-btns'),fb=mk('div','fb'),nx=mk('button','btn small','คำต่อไป →'),sc=mk('div','score');
+    nx.style.display='none';let ans=false;
+    opts.forEach(o=>{const b=mk('button','btn ghost small',esc(o.d));
+      b.onclick=()=>{if(ans)return;ans=true;done++;const ok=o===v;if(ok)right++;
+        b.classList.remove('ghost');b.classList.add(ok?'green':'red');
+        if(!ok)[...bw.children][opts.indexOf(v)].classList.replace('ghost','green');
+        fb.className='fb '+(ok?'ok':'bad');
+        fb.textContent=(ok?'✓ ถูก · ':'✗ '+v.w+' = '+v.d+' · ')+(v.s?'“'+v.s+'”':v.m);
+        sc.textContent='ทำไปแล้ว '+done+' คำ · ถูก '+right;nx.style.display='';};
+      bw.appendChild(b);});
+    nx.onclick=next;
+    sc.textContent=done?'ทำไปแล้ว '+done+' คำ · ถูก '+right:'';
+    q.append(bw,fb,nx,sc);
+  }
+  next();
+})();
+
+/* ===== จำลองสอบ: คลังข้อสอบ ans:0 ทุกข้อ แล้วสลับตัวเลือกตอนแสดง ===== */
+const QZ=[
+ {q:'ผู้อำนวยการแปลสามก๊กเป็นภาษาไทยคือใคร',ch:['เจ้าพระยาพระคลัง (หน)','หลอกว้านจง','พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลก','ตันซิ่ว'],ans:0,
+  ex:'รัชกาลที่ ๑ ทรงโปรดให้แปล ผู้อำนวยการแปลคือเจ้าพระยาพระคลัง (หน) · หลอกว้านจงแต่งนิยายภาษาจีน · ตันซิ่วจดจดหมายเหตุ'},
+ {q:'สามก๊กฉบับภาษาไทยแปลขึ้นในรัชกาลใด',ch:['รัชกาลที่ ๑','รัชกาลที่ ๒','รัชกาลที่ ๓','รัชกาลที่ ๕'],ans:0,
+  ex:'รัชกาลที่ ๑ โปรดให้เจ้าพระยาพระคลัง (หน) อำนวยการแปล'},
+ {q:'ผู้นำจดหมายเหตุของตันซิ่วและอรรถาธิบายของผวยซงมาเรียบเรียงใหม่เป็นนิทานคือใคร',ch:['หลอกว้านจง','ผวยซง','ตันซิ่ว','เจ้าพระยาพระคลัง (หน)'],ans:0,
+  ex:'ตันซิ่วจดจดหมายเหตุ → ผวยซงเขียนอรรถาธิบาย → หลอกว้านจงเรียบเรียงเป็นนิทาน → เจ้าพระยาพระคลัง (หน) อำนวยการแปลเป็นไทย'},
+ {q:'นิทานสามก๊กที่หลอกว้านจงเรียบเรียงขึ้นมีชื่อว่าอะไร',ch:['สามก๊กเอี้ยนหงี','สามก๊กจี่','จดหมายเหตุก๊กวุ่ย','ไซ่ฮั่น'],ans:0,
+  ex:'สามก๊กเอี้ยนหงีคือฉบับนิทานที่ใช้แปลเป็นไทย · สามก๊กจี่เป็นชื่อที่คนจีนเรียกเรื่องสามก๊ก · ไซ่ฮั่นเป็นพงศาวดารจีนอีกเรื่อง'},
+ {q:'วรรณคดีสโมสรยกย่องสามก๊กว่าเป็นยอดของวรรณกรรมประเภทใด',ch:['ความเรียงเรื่องนิทาน','บทละครพูดร้อยแก้ว','นิราศคำกลอน','พงศาวดารร้อยกรอง'],ans:0,
+  ex:'ยกย่องว่าเป็นยอดแห่งความเรียงเรื่องนิทาน เพราะเนื้อความชัดเจน สำนวนไพเราะ และเป็นต้นแบบการแปลนิยายจีนเรื่องอื่น'},
+ {q:'สามก๊กแต่งด้วยคำประพันธ์ชนิดใด',ch:['ร้อยแก้ว','กาพย์ยานี ๑๑','กลอนสุภาพ','โคลงสี่สุภาพ'],ans:0,
+  ex:'สามก๊กเป็นร้อยแก้วประเภทความเรียง ได้รับยกย่องเป็นยอดแห่งความเรียงเรื่องนิทาน'},
+ {q:'จุดประสงค์ของการแปลสามก๊กตรงกับข้อใดมากที่สุด',ch:['เป็นประโยชน์แก่ราชการบ้านเมืองและการรู้จักใช้คน','ใช้เป็นบทละครแสดงในราชสำนัก','เผยแผ่ศาสนาให้แก่ประชาชน','เฉลิมพระเกียรติพระมหากษัตริย์'],ans:0,
+  ex:'แปลเพื่อประโยชน์แก่ราชการบ้านเมืองและการรู้จักใช้คน เช่น การปกครอง การทหาร กลยุทธ์สงคราม'},
+ {q:'ข้อใดจับคู่ก๊กกับผู้นำได้ถูกต้อง',ch:['วุ่ยก๊ก – โจโฉ','จ๊กก๊ก – ซุนกวน','ง่อก๊ก – เล่าปี่','วุ่ยก๊ก – อ้วนเสี้ยว'],ans:0,
+  ex:'วุ่ยก๊ก = โจโฉ · จ๊กก๊ก = เล่าปี่ · ง่อก๊ก = ซุนกวน · อ้วนเสี้ยวเป็นเจ้าเมืองกิจิ๋ว ไม่ใช่ผู้นำก๊กใดในสามก๊ก'},
+ {q:'ในตอนนี้ กวนอูอยู่รักษาเมืองใด',ch:['เมืองแห้ฝือ','เมืองชีจิ๋ว','เมืองฮูโต๋','เมืองกิจิ๋ว'],ans:0,
+  ex:'กวนอูรักษาเมืองแห้ฝือพร้อมครอบครัวเล่าปี่ · ชีจิ๋วเป็นของเล่าปี่ · ฮูโต๋เป็นฐานของโจโฉ · กิจิ๋วเป็นของอ้วนเสี้ยว'},
+ {q:'เมื่อทัพแตก เล่าปี่หนีไปพึ่งผู้ใด',ch:['อ้วนเสี้ยว','ซุนกวน','พระเจ้าเหี้ยนเต้','เตียวหุย'],ans:0,
+  ex:'เล่าปี่หนีไปหาอ้วนถำที่เมืองเซียงจิ๋วก่อน แล้วไปพึ่งอ้วนเสี้ยวผู้เป็นบิดาที่เมืองกิจิ๋ว'},
+ {q:'อ้วนเสี้ยวไม่ยกทัพไปช่วยเล่าปี่ เพราะเหตุใด',ch:['ห่วงบุตรคนเล็กที่ป่วยอยู่','เกรงฝีมือของกวนอู','ได้รับของกำนัลจากโจโฉ','เพิ่งแพ้ศึกกับซุนกวน'],ans:0,
+  ex:'อ้วนเสี้ยววิตกถึงบุตรคนสุดท้องที่ป่วย จนเตียนห้องติว่า "ตีตัวตายก่อนไข้"'},
+ {q:'กลอุบายที่ทำให้โจโฉเข้าเมืองแห้ฝือได้คืออะไร',ch:['ปล่อยทหารเล่าปี่ที่จับได้กลับเข้าเมืองไปเป็นไส้ศึก','ขุดอุโมงค์ลอดกำแพงเข้าไปในเมือง','ปลอมหนังสือของเล่าปี่เรียกกวนอูออกมา','ล้อมเมืองไว้จนเสบียงในเมืองหมด'],ans:0,
+  ex:'เทียหยกวางกล ปล่อยทหารเล่าปี่ทำทีว่าหนีมาได้ พอกวนอูถูกล่อออกนอกเมือง ไส้ศึกก็เปิดประตูรับโจโฉ'},
+ {q:'โจโฉสั่งเผาเมืองแห้ฝือเพราะหวังผลข้อใด',ch:['ให้กวนอูเสียกำลังใจ','ให้กวนอูรู้สึกน้อยใจ','ทำลายเสบียงของเล่าปี่','ล่อให้เตียวหุยกลับมาช่วย'],ans:0,
+  ex:'ต้นฉบับเขียนว่า "หวังจะให้กวนอูเสียน้ำใจ" · เสียน้ำใจในสามก๊กแปลว่าเสียกำลังใจ ไม่ใช่น้อยใจแบบปัจจุบัน'},
+ {q:'ผู้ที่ขึ้นเขาไปเกลี้ยกล่อมกวนอูคือใคร',ch:['เตียวเลี้ยว','เตียวหุย','แฮหัวตุ้น','ซุนฮก'],ans:0,
+  ex:'เตียวเลี้ยวเป็นทหารของโจโฉ · เตียวหุยเป็นน้องร่วมสาบานของกวนอู อย่าสับสนกัน'},
+ {q:'เหตุใดเตียวเลี้ยวจึงอาสาไปเกลี้ยกล่อมกวนอู',ch:['เคยถูกกวนอูช่วยชีวิตไว้ จึงอยากแทนคุณ','เป็นญาติกับกวนอูมาก่อน','อยากได้บำเหน็จจากโจโฉ','เคยร่วมสาบานกับกวนอู'],ans:0,
+  ex:'เตียวเลี้ยวบอกกวนอูว่า "ท่านได้มีคุณช่วยชีวิตข้าพเจ้าไว้ … ข้าพเจ้าจึงอุตส่าห์ขึ้นมาหวังจะแทนคุณท่าน"'},
+ {q:'“อันความตายอุปมาเหมือนนอนหลับ” ผู้พูดต้องการสื่อว่าอย่างไร',ch:['ตนไม่กลัวตาย ความตายเป็นเรื่องธรรมดา','ตนเหนื่อยล้าอยากพักผ่อนเต็มที','ความตายน่ากลัวเหมือนฝันร้าย','ตนยังไม่พร้อมจะลงไปสู้'],ans:0,
+  ex:'กวนอูบอกว่าพร้อมรบโดยไม่กลัวตาย เพราะความตายเป็นเรื่องง่าย ไม่สำคัญ และเป็นเรื่องปกติของทุกคน'},
+ {q:'ข้อใดไม่ใช่โทษ 3 ประการที่เตียวเลี้ยวชี้แก่กวนอู',ch:['โจโฉจะยกทัพไปตีเล่าปี่ต่อ','ผิดคำสาบานที่จะร่วมเป็นร่วมตาย','พี่สะใภ้ทั้งสองจะไม่มีที่พึ่ง','ไม่ได้ช่วยเล่าปี่กอบกู้บ้านเมือง'],ans:0,
+  ex:'โทษ 3 ประการคือ ผิดคำสาบาน · ทิ้งพี่สะใภ้ที่ได้รับฝาก · ไม่ได้ช่วยงานใหญ่ของเล่าปี่ ตายไปก็ไม่มีชื่อปรากฏ'},
+ {q:'ข้อเสนอข้อใดของกวนอูที่โจโฉไม่ยอมในตอนแรก',ch:['รู้ว่าเล่าปี่อยู่ที่ใดจะไปหาโดยไม่ต้องลา','ขอเป็นข้าพระเจ้าเหี้ยนเต้ ไม่ใช่ข้าโจโฉ','ขอเบี้ยหวัดของเล่าปี่ให้พี่สะใภ้','ห้ามผู้ใดเข้าใกล้ประตูที่อยู่พี่สะใภ้'],ans:0,
+  ex:'โจโฉยอมข้อ 1 และข้อ 2 แต่ข้อ 3 "สั่นศีรษะไม่ยอม" จนเตียวเลี้ยวเล่านิทานอิเยียงจึงยอม'},
+ {q:'เมื่อกวนอูขอเป็นข้าพระเจ้าเหี้ยนเต้ โจโฉคิดอย่างไร',ch:['ตนเป็นมหาอุปราช ข้าพระเจ้าเหี้ยนเต้ก็เหมือนบ่าวตน','กวนอูดูหมิ่นตน จึงโกรธมากจนสั่งเตรียมทัพ','กวนอูคิดกบฏ จึงสั่งให้คนคอยจับตาดู','ข้อนี้ยอมไม่ได้ จึงสั่นศีรษะปฏิเสธ'],ans:0,
+  ex:'โจโฉหัวเราะแล้วว่า "กวนอูจะยอมเป็นข้าพระเจ้าเหี้ยนเต้ก็เหมือนเป็นบ่าวเรา" เพราะตนกุมอำนาจเหนือฮ่องเต้'},
+ {q:'เมื่อกวนอูขอเบี้ยหวัดของเล่าปี่ให้พี่สะใภ้ โจโฉตอบอย่างไร',ch:['ยอม และจะให้เพิ่มขึ้นอีก','ยอม แต่ให้ได้เพียงครึ่งเดียว','ไม่ยอม เพราะเล่าปี่เป็นศัตรู','ไม่ยอม จนกว่ากวนอูจะออกศึก'],ans:0,
+  ex:'โจโฉว่า "ซึ่งกวนอูจะขอเอาเบี้ยหวัดเล่าปี่ให้แก่พี่สะใภ้นั้น เราจะให้ทวีขึ้นอีก"'},
+ {q:'ในนิทานที่เตียวเลี้ยวเล่า อิเยียงแทนคุณคิเป๊กด้วยวิธีใด',ch:['ขอเสื้อของเซียงจูมาฟันสามทีแทนการฆ่า','ยกทัพไปตีเมืองหั้นก๊กจนแตก','ฆ่าเซียงจูได้สำเร็จในครั้งที่สาม','บวชอุทิศส่วนกุศลให้คิเป๊ก'],ans:0,
+  ex:'อิเยียงลอบฆ่าเซียงจูไม่สำเร็จ ถูกจับ 3 ครั้ง ครั้งสุดท้ายขอเสื้อเซียงจูมาฟันสามที แล้วเชือดคอตาย'},
+ {q:'นิทานอิเยียงทำให้โจโฉยอมรับเงื่อนไข เพราะเตียวเลี้ยวชี้ให้เห็นว่าอะไร',ch:['ถ้าโจโฉเลี้ยงกวนอูให้ดีกว่าเล่าปี่ กวนอูจะกตัญญูต่อโจโฉ','กวนอูจะคิดฆ่าโจโฉเหมือนที่อิเยียงคิดฆ่าเซียงจู','กวนอูเป็นคนโลภ ให้ทรัพย์มากพอก็จะอยู่ด้วย','เล่าปี่ตายแล้ว กวนอูจึงไม่มีที่ไปอีก'],ans:0,
+  ex:'อิเยียงกตัญญูต่อคิเป๊กที่เลี้ยงตนดี เตียวเลี้ยวจึงว่าเล่าปี่ "เลี้ยงกวนอูไม่ถึงขนาด" ถ้าโจโฉเลี้ยงให้ถึงขนาด กวนอูจะกตัญญูต่อโจโฉยิ่งนัก'},
+ {q:'ระหว่างทางไปฮูโต๋ โจโฉให้กวนอูพักเรือนเดียวกับพี่สะใภ้ กวนอูทำอย่างไร',ch:['จุดเทียนนั่งอ่านหนังสือเฝ้าอยู่นอกประตูจนสว่าง','ขอแยกไปนอนรวมกับทหารในค่าย','ให้ทหารชราสิบคนนอนเฝ้าแทนตน','พาพี่สะใภ้หนีออกจากค่ายตอนกลางคืน'],ans:0,
+  ex:'โจโฉหวังให้กวนอูทำผิดต่อพี่สะใภ้ ใจจะได้แตกจากเล่าปี่ แต่กวนอูให้พี่สะใภ้นอนห้องใน ตนเฝ้าอยู่นอกประตูยังรุ่ง · ทหารชราสิบคนเป็นเรื่องตอนถึงฮูโต๋แล้ว'},
+ {q:'กวนอูทำอย่างไรกับเครื่องเงิน เครื่องทอง และแพรที่โจโฉให้',ch:['นำไปให้พี่สะใภ้ทั้งหมด','ส่งคืนโจโฉทั้งหมด','แจกจ่ายให้ทหารของตน','เก็บไว้รอให้เล่าปี่'],ans:0,
+  ex:'กวนอูรับไว้ แล้วกลับไปบอกเรื่องทั้งหมดแก่พี่สะใภ้และยกของให้ แสดงว่าไม่โลภ'},
+ {q:'กวนอูใส่เสื้อที่โจโฉให้อย่างไร',ch:['ใส่เสื้อใหม่ไว้ชั้นใน เสื้อเก่าของเล่าปี่ไว้ชั้นนอก','ใส่เสื้อใหม่ไว้ชั้นนอก เสื้อเก่าของเล่าปี่ไว้ชั้นใน','ไม่ใส่เสื้อใหม่เลย เก็บไว้ในหีบ','ใส่เสื้อใหม่แทน แล้วคืนเสื้อเก่าให้พี่สะใภ้'],ans:0,
+  ex:'ต้นฉบับ: "เอาเสื้อใหม่นั้นใส่ชั้นใน เอาเสื้อเก่าใส่ชั้นนอก" ตรงกับสไลด์หน้า 20 · ใบงานบางข้อเขียนกลับด้าน'},
+ {q:'เหตุผลที่กวนอูใส่เสื้อเก่าไว้ชั้นนอกคือข้อใด',ch:['ไม่อยากให้คนนินทาว่าได้ใหม่แล้วลืมเก่า','เสื้อใหม่ตัวเล็กเกินไป ใส่ทับไม่ได้','อากาศหนาว จึงต้องใส่สองชั้น','ไม่อยากให้โจโฉรู้ว่าชอบเสื้อใหม่'],ans:0,
+  ex:'กวนอูใส่เสื้อเก่า "หวังจะดูต่างหน้าเล่าปี่" และกลัวคนจะ "ครหานินทาว่าได้ใหม่แล้วลืมเก่า"'},
+ {q:'ใครพระราชทานชื่อ “บีเยียงก๋ง” ให้กวนอู และชื่อนี้แปลว่าอะไร',ch:['พระเจ้าเหี้ยนเต้ · เจ้าหนวดงาม','โจโฉ · เจ้าหนวดงาม','พระเจ้าเหี้ยนเต้ · ขุนพลผู้ซื่อสัตย์','โจโฉ · เจ้าแห่งกลยุทธ์'],ans:0,
+  ex:'พระเจ้าเหี้ยนเต้เห็นหนวดยาวถึงอกในถุงแพรที่โจโฉทำให้ จึงพระราชทานชื่อ บีเยียงก๋ง แปลว่าเจ้าหนวดงาม · โจโฉเป็นแค่คนทำถุง'},
+ {q:'กวนอูดีใจที่ได้ม้าเซ็กเธาว์มากกว่าทรัพย์สินอื่น เพราะเหตุใด',ch:['ม้าเดินทางได้เร็ว รู้ข่าวเล่าปี่เมื่อไรจะไปหาได้ทันที','ม้าเคยเป็นของลิโป้ ศัตรูเก่าของตน','ม้าตัวนี้มีราคาสูงที่สุดในแผ่นดิน','ม้าเดิมของตนเพิ่งตายในสงคราม'],ans:0,
+  ex:'ม้าเซ็กเธาว์ "เดินทางได้วันละหมื่นเส้น" กวนอูจะไปหาเล่าปี่ได้เร็ว โจโฉได้ฟังก็ยิ่งน้อยใจ'},
+ {q:'เมื่อได้รับม้าเซ็กเธาว์ กวนอูแสดงกิริยาอย่างไร',ch:['ลงจากม้า คุกเข่าคำนับขอบคุณ','ขึ้นม้าแล้วควบออกไปทันที','ไม่ยอมลงจากหลังม้า','รับไว้เฉย ๆ ไม่แสดงอาการใด'],ans:0,
+  ex:'ต้นฉบับ: "กวนอูมีความยินดี ลงจากม้าคุกเข่าลงคำนับ" · ใบงานบางข้อเขียนว่าไม่ยอมลงจากหลังม้า ซึ่งไม่ตรงต้นฉบับ'},
+ {q:'ตอนท้าย เตียวเลี้ยวไปลองใจ กวนอูบอกว่าจะทำสิ่งใดก่อนจากโจโฉไป',ch:['แทนคุณโจโฉให้มีชื่อปรากฏก่อน','ขอพระราชานุญาตจากพระเจ้าเหี้ยนเต้','รอให้เล่าปี่ส่งคนมารับไป','คืนของทุกอย่างที่โจโฉให้'],ans:0,
+  ex:'กวนอูว่า "ถึงมาตรว่าเราจะไปจากก็จะขอแทนคุณเสียก่อนให้มีชื่อปรากฏไว้เราจึงจะไป" ซุนฮกจึงแนะไม่ให้กวนอูออกศึก'},
+ {q:'ซุนฮกแนะนำโจโฉอย่างไรในตอนท้าย',ch:['อย่าให้กวนอูออกศึก จะได้ยังไม่ได้แทนคุณ','ให้รีบฆ่ากวนอูก่อนจะหนีไป','ให้ส่งกวนอูไปตีอ้วนเสี้ยวทันที','ให้แยกพี่สะใภ้ไปไว้ที่อื่น'],ans:0,
+  ex:'ซุนฮกว่า "ถ้ามีศึกมาก็อย่าให้กวนอูออกอาสา" เพราะถ้ากวนอูยังไม่ได้แทนคุณก็จะยังอยู่ด้วย'},
+ {q:'ข้อความ “ครั้นอยู่มาวันหนึ่ง โจโฉจึงพากวนอูไปเข้าเฝ้าพระเจ้าเหี้ยนเต้ แล้วทูลว่า…” ใช้โวหารใด',ch:['บรรยายโวหาร','พรรณนาโวหาร','อุปมาโวหาร','เทศนาโวหาร'],ans:0,
+  ex:'เล่าเหตุการณ์ตามลำดับด้วยประโยคไม่ซับซ้อน อ่านแล้วรู้ว่าใครทำอะไร ที่ไหน · เป็นตัวอย่างบรรยายโวหารในสไลด์หน้า 22'},
+ {q:'ข้อใดใช้สาธกโวหาร',ch:['เตียวเลี้ยวยกเรื่องอิเยียงมาเล่าให้โจโฉฟัง','“อันความตายอุปมาเหมือนนอนหลับ”','“หนวดกวนอูยาวถึงอก เส้นละเอียดงามเสมอกัน”','“ธรรมดาเกิดมาเป็นชายให้รู้จักที่หนักที่เบา”'],ans:0,
+  ex:'สาธก = ยกเรื่องหรือตัวอย่างมาอ้าง · ข้อนอนหลับเป็นอุปมา · ข้อหนวดเป็นพรรณนา · ข้อที่หนักที่เบาเป็นเทศนา'},
+ {q:'“ถึงมาตรว่าเล่าปี่จะถึงแก่ความตาย เราก็จะตายไปตามความที่ได้สาบานไว้” คำว่า มาตรว่า หมายความว่าอย่างไร',ch:['หากว่า','เพราะว่า','ทั้งที่','ครั้นเมื่อ'],ans:0,
+  ex:'มาตรว่า แปลว่า หากว่า ถ้าว่า'},
+ {q:'สำนวน “ตีตัวตายก่อนไข้” หมายความว่าอย่างไร',ch:['วิตกกังวลไปก่อนที่เรื่องจะเกิด','ยอมเสียสละตนเพื่อผู้อื่น','ทำร้ายตนเองเพราะเสียใจ','ป่วยหนักจนลุกไม่ขึ้น'],ans:0,
+  ex:'เตียนห้องติอ้วนเสี้ยวที่วิตกว่าตนใกล้ตายและห่วงลูกจนไม่ยอมยกทัพ'},
+ {q:'คำว่า “เบี้ยหวัด” หมายถึงอะไร',ch:['เงินที่พระราชทานแก่เจ้านายหรือข้าราชการ','เบี้ยที่ใช้เล่นการพนัน','ยาแก้ไข้หวัดสมัยโบราณ','ภาษีที่ราษฎรต้องเสียทุกปี'],ans:0,
+  ex:'พจนานุกรมให้ความหมายว่าเงินที่จ่ายเป็นรายปี ส่วนใบงานเขียนว่ารายเดือน · ทั้งสองแบบคือเงินที่พระราชทานแก่เจ้านายหรือข้าราชการ'},
+ {q:'พฤติกรรมของกวนอูตลอดตอนนี้สะท้อนค่านิยมใดเด่นที่สุด',ch:['ความกตัญญูและซื่อสัตย์ต่อผู้มีพระคุณ','ความทะเยอทะยานอยากได้ยศศักดิ์','การรู้จักเอาตัวรอดเหนือสิ่งอื่นใด','การยอมตามผู้มีอำนาจมากกว่าตน'],ans:0,
+  ex:'กวนอูรักษาคำสาบาน ดูแลพี่สะใภ้ ไม่หลงทรัพย์และสตรี และแม้จะอยู่กับโจโฉก็ยังคิดถึงเล่าปี่'},
+ {q:'จุดเด่นของโจโฉที่เห็นได้จากตอนนี้คือข้อใด',ch:['รู้จักใช้คน ยอมรับเงื่อนไขเพื่อได้คนเก่ง','ซื่อสัตย์ต่อพระเจ้าเหี้ยนเต้อย่างที่สุด','ไม่ยอมฟังที่ปรึกษาคนใดเลย','รักสงบ ไม่ชอบทำสงคราม'],ans:0,
+  ex:'โจโฉรู้จักใช้คน ฟังที่ปรึกษา และยอมรับเงื่อนไขทั้ง 3 ข้อเพื่อให้ได้กวนอูมาเป็นทหาร'},
+ {q:'วาทศิลป์ของเตียวเลี้ยวตอนเกลี้ยกล่อมกวนอูเด่นที่สุดตรงไหน',ch:['ชี้โทษก่อนแล้วจึงชี้ประโยชน์ โดยยกเล่าปี่เป็นเหตุผล','ข่มขู่ว่าจะทำร้ายพี่สะใภ้ถ้าไม่ยอม','เสนอทรัพย์สินและยศให้ก่อนเจรจา','ยกพระราชโองการมาบังคับให้ยอม'],ans:0,
+  ex:'เตียวเลี้ยวชี้โทษ 3 ประการก่อน โดยเน้นเรื่องเล่าปี่ซึ่งกวนอูเทิดไว้ว่าสำคัญที่สุด แล้วจึงชี้ประโยชน์ 3 ประการ'},
+ {q:'เพราะเหตุใดเล่าปี่ กวนอู และเตียวหุยจึงรักกันเหมือนพี่น้อง',ch:['ได้สาบานเป็นพี่น้องกัน','เป็นพี่น้องร่วมบิดามารดา','เป็นลูกพี่ลูกน้องกัน','เคยรับราชการกับโจโฉด้วยกัน'],ans:0,
+  ex:'เตียวเลี้ยวพูดเองว่า "เล่าปี่กับกวนอูนั้นมิได้เป็นพี่น้องกัน ซึ่งมีความรักนั้น เพราะได้สาบานต่อกัน"'}
+];
+/* แนวข้อสอบกลางภาค ข้อ 17–40 คำต่อคำ (old:1 = ห้ามแก้ถ้อยคำ) */
+const GQ=[
+ {n:17,old:1,q:"การยกย่องสามก๊กของวรรณคดีสโมสรเน้นความสำเร็จด้านใด",ch:["กลอนบทละคร","ความเรียงประเภทนิทาน","บทละครพูด","คำฉันท์"],ans:1,
+  ex:"วรรณคดีสโมสรยกสามก๊กเป็น \"ยอดแห่งความเรียงเรื่องนิทาน\" · ฉบับไทยเป็นร้อยแก้ว จึงตัดกลอนกับคำฉันท์ได้ทันที ส่วนบทละครพูดเขียนไว้ให้แสดงบนเวที · สไลด์ 4"},
+ {n:18,old:1,q:"หากจัดนิทรรศการประวัติการแปลสามก๊กในสมัยรัชกาลที่ 1 ควรกล่าวถึงบุคคลใดในฐานะผู้อำนวยการแปล",ch:["เจ้าพระยาบดินทรเดชา","เจ้าพระยาโกษาธิบดี","เจ้าพระยาพระคลัง (หน)","เจ้าพระยาวิชาเยน"],ans:2,
+  ex:"รัชกาลที่ ๑ มีพระราชดำรัสให้เจ้าพระยาพระคลัง (หน) อำนวยการแปล · บดินทรเดชาเป็นขุนนางสมัยรัชกาลที่ ๓ · วิชาเยนอยู่สมัยสมเด็จพระนารายณ์ · โกษาธิบดีเป็นตัวลวงที่ชื่อใกล้ที่สุด ให้มองหาคำว่า (หน) · สไลด์ 3–4"},
+ {n:19,old:1,q:"นักเรียนต้องแยกผู้บันทึกจดหมายเหตุสามก๊กออกจากผู้เรียบเรียงเรื่องเป็นนิยาย บุคคลใดอยู่ในกลุ่มแรก",ch:["โจโฉ","ล่อกวนตง","เล่าปี่","ตันซิ่ว"],ans:3,
+  ex:"ตันซิ่วจดเป็นจดหมายเหตุ 3 ก๊ก · ล่อกวนตงคือคนเดียวกับหลอกว้านจง แค่สะกดต่างกัน เขาเรียบเรียงเป็นนิยาย จึงอยู่กลุ่มหลัง · โจโฉกับเล่าปี่เป็นตัวละคร · สไลด์ 3"},
+ {n:20,old:1,q:"ข้อใดแสดงความเข้าใจความสัมพันธ์ระหว่างประวัติศาสตร์กับวรรณคดีสามก๊ก",ch:["เรื่องเล่าได้รับการเรียบเรียงจากเค้าเหตุการณ์ทางประวัติศาสตร์","ทุกบทสนทนาเป็นหลักฐานประวัติศาสตร์โดยตรง","เรื่องทั้งหมดไม่มีเค้าประวัติศาสตร์","ฉบับภาษาไทยแต่งขึ้นก่อนฉบับจีน"],ans:0,
+  ex:"ตันซิ่วจดเหตุการณ์ไว้ก่อน หลอกว้านจงจึงเอามาเรียบเรียงใหม่ให้สนุก เรื่องจึงมีเค้าจริง แต่ไม่ได้จริงทุกคำพูด · \"ทุกบทสนทนา\" กับ \"ทั้งหมดไม่มี\" สุดโต่งคนละด้าน · ฉบับไทยแปลมาจากฉบับจีน จึงมาทีหลัง · สไลด์ 3–4"},
+ {n:21,old:1,q:"หากแผนภาพแบ่งอำนาจเป็นวุยก๊กและจ๊กก๊กแล้ว ต้องเติมชื่อใดจึงครบ",ch:["ฮั่นก๊ก","ง่อก๊ก","จิ้นก๊ก","ฉินก๊ก"],ans:1,
+  ex:"สามก๊กคือ วุ่ยก๊ก จ๊กก๊ก และง่อก๊ก · ฮั่น จิ้น และฉิน เป็นชื่อราชวงศ์จีน ไม่ใช่ก๊กในสามก๊ก · สไลด์ 5, 7"},
+ {n:22,old:1,q:"คู่ใดเชื่อมโยงผู้นำฝ่ายต่าง ๆ ได้เหมาะสม",ch:["เล่าปี่–ง่อก๊ก","ซุนกวน–จ๊กก๊ก","โจโฉ–ฝ่ายวุยก๊ก","เตียวหุย–ฝ่ายวุยก๊ก"],ans:2,
+  ex:"โจโฉคู่กับวุ่ย เล่าปี่คู่กับจ๊ก ซุนกวนคู่กับง่อ · สองข้อแรกสลับก๊กกัน · เตียวหุยเป็นน้องร่วมสาบานของเล่าปี่ อยู่จ๊กก๊ก ระวังจำสลับกับเตียวเลี้ยวที่เป็นทหารของโจโฉ · สไลด์ 5–6"},
+ {n:23,old:1,q:"ผู้บริหารศึกษาวิธีตัดสินใจและวางกลยุทธ์จากสามก๊ก สอดคล้องกับประโยชน์ด้านใดของการแปล",ch:["การฝึกแต่งคำประพันธ์","การศึกษาพิธีกรรม","การเรียนรู้ภูมิศาสตร์ไทย","การศึกษาการเมืองและยุทธวิธี"],ans:3,
+  ex:"สามก๊กแปลเพื่อประโยชน์แก่ราชการบ้านเมืองและการรู้จักใช้คน และให้ความรู้เรื่องกลอุบายการศึก การตัดสินใจกับวางกลยุทธ์จึงตรงด้านนี้ · อีกสามข้อไม่ใช่จุดประสงค์ของการแปล · สไลด์ 4, 21"},
+ {n:24,old:1,q:"โจโฉจัดสำรับอาหารให้กวนอูเป็นระยะ พฤติกรรมนี้สะท้อนวิธีสร้างความสัมพันธ์อย่างไร",ch:["ใช้การเอาใจใส่และเลี้ยงดูเพื่อผูกใจ","ใช้การลงโทษให้หวาดกลัว","หลีกเลี่ยงการติดต่อ","ลดความสำคัญของกวนอู"],ans:0,
+  ex:"การเลี้ยงโต๊ะเป็นหนึ่งในวิธีซื้อใจกวนอู เหมือนการให้เสื้อ ถุงใส่หนวด และม้า · โจโฉยกย่องกวนอูให้สูงกว่าขุนนางทั้งหมด จึงไม่ใช่การลดความสำคัญ · สไลด์ 13"},
+ {n:25,old:1,q:"นักเรียนเล่าเรื่องบุคคลในอดีตเพื่อสนับสนุนเหตุผลของตน เช่นเดียวกับเตียวเลี้ยวยกเรื่องอิเยียง นักเรียนใช้โวหารใด",ch:["พรรณนาโวหาร","สาธกโวหาร","บรรยายโวหาร","อุปมาโวหาร"],ans:1,
+  ex:"สาธกคือยกเรื่องมาเป็นตัวอย่างประกอบ เตียวเลี้ยวเล่าเรื่องอิเยียงเพื่อหนุนเหตุผลของตน · จำง่าย: เล่าเพื่อให้รู้เรื่องคือบรรยาย เล่าเพื่อยกเป็นตัวอย่างคือสาธก · พรรณนาคือให้เห็นภาพละเอียด · อุปมาคือเปรียบเทียบ · สไลด์ 12, 19"},
+ {n:26,old:1,q:"การจัดให้กวนอูพักร่วมเรือนกับภรรยาเล่าปี่ เป็นการทดสอบกวนอูในด้านใดตามเจตนาของโจโฉ",ch:["ความสามารถด้านการรบ","ความชำนาญในการเจรจา","ความมั่นคงต่อเล่าปี่และการรักษาความประพฤติ","ความสามารถในการจัดการทรัพย์สิน"],ans:2,
+  ex:"โจโฉหวังให้กวนอูทำผิดต่อพี่สะใภ้ \"น้ำใจจะได้แตกออกจากเล่าปี่\" · กวนอูให้พี่สะใภ้นอนห้องใน ตัวเองจุดเทียนนั่งดูหนังสือเฝ้านอกประตูจนสว่าง จึงผ่านทั้งเรื่องความภักดีและความประพฤติ · สไลด์ 13"},
+ {n:27,old:1,q:"หากแผนการทำให้กวนอูแตกคอกับเล่าปี่สำเร็จ โจโฉคาดว่าจะได้รับประโยชน์ใด",ch:["เล่าปี่จะยอมสละเมืองทันที","เตียวเลี้ยวจะออกจากกองทัพ","ภรรยาเล่าปี่จะเป็นแม่ทัพ","กวนอูจะเข้ามาเป็นคนของโจโฉอย่างเต็มตัว"],ans:3,
+  ex:"ทุกอย่างที่โจโฉทำในตอนนี้มีเป้าหมายเดียวคือได้ตัวกวนอู ตัวบทว่าถ้าใจแตกจากเล่าปี่แล้ว \"จะได้เป็นสิทธิ์แก่ตัว\" · เล่าปี่เสียเมืองไปแล้ว จึงไม่มีเมืองให้สละ · สไลด์ 12"},
+ {n:28,old:1,q:"นักเรียนได้รับของใหม่จากเพื่อน แต่ยังรักษาของที่ผู้มีพระคุณเคยมอบให้ พฤติกรรมนี้คล้ายกวนอูในด้านใด",ch:["ไม่ลืมผู้มีพระคุณเดิม","ไม่ยอมรับความช่วยเหลือ","ต้องการอวดทรัพย์สิน","กลัวการเปลี่ยนแปลง"],ans:0,
+  ex:"เหมือนตอนกวนอูใส่เสื้อเก่าของเล่าปี่ไว้ชั้นนอก เพื่อดูต่างหน้าเล่าปี่ · \"ไม่ยอมรับความช่วยเหลือ\" ผิด เพราะกวนอูรับเสื้อใหม่มาใส่ชั้นในด้วย · สไลด์ 20"},
+ {n:29,old:1,q:"เหตุใดเรื่องอิเยียงจึงเหมาะที่จะนำมาประกอบการเจรจาเกี่ยวกับกวนอู",ch:["เน้นความมั่งคั่ง","แสดงความซื่อสัตย์ต่อผู้ที่ตนรับใช้","สอนวิธีใช้อาวุธ","แสดงการเปลี่ยนฝ่ายเพื่อผลประโยชน์"],ans:1,
+  ex:"อิเยียงเสี่ยงตายเพื่อแทนคุณคิเป๊กผู้เป็นนาย เตียวเลี้ยวจึงใช้บอกว่ากวนอูก็กตัญญูแบบเดียวกัน · ระวังข้อเปลี่ยนฝ่าย: อิเยียงเคยเปลี่ยนนายจริง แต่เพราะนายคนแรกถูกฆ่า ไม่ได้ย้ายไปหาผลประโยชน์ · สไลด์ 12, 19"},
+ {n:30,old:1,q:"หัวหน้ามีแผนอยู่แล้วแต่ถามลูกทีมเพื่อหยั่งดูความคิดก่อนเปิดเผยแผน พฤติกรรมนี้ตรงกับสำนวนใด",ch:["ขี่ช้างจับตั๊กแตน","ชักแม่น้ำทั้งห้า","โยนหินถามทาง","น้ำขึ้นให้รีบตัก"],ans:2,
+  ex:"โยนหินถามทางคือลองหยั่งท่าทีคนอื่นก่อนลงมือจริง · ขี่ช้างจับตั๊กแตนคือลงทุนมากแต่ได้ผลนิดหน่อย · ชักแม่น้ำทั้งห้าคือพูดหว่านล้อมให้ได้สิ่งที่ต้องการ · น้ำขึ้นให้รีบตักคือมีโอกาสดีควรรีบทำ · ข้อนี้ไม่มีในสไลด์"},
+ {n:31,old:1,q:"การที่โจโฉถามกุยแกทั้งที่มีความคิดอยู่แล้ว แสดงทักษะใดเด่นที่สุด",ch:["การหลีกเลี่ยงความรับผิดชอบ","การยอมตามทุกความเห็น","การตัดสินใจโดยไม่ไตร่ตรอง","การหยั่งเชิงและประเมินความคิดผู้อื่น"],ans:3,
+  ex:"โจโฉคิดไว้แล้วว่าจะตีเล่าปี่ก่อน แต่ยังถามกุยแก พอกุยแกตอบตรงกันจึงเฉลยว่า \"ซึ่งเราถามนี้แกล้งจะดูความคิดท่าน\" (แกล้งในภาษาเก่าคือตั้งใจ) · ไม่ใช่การยอมตาม เพราะโจโฉไม่ได้เปลี่ยนแผนเลย · ข้อนี้ไม่มีในสไลด์"},
+ {n:32,old:1,q:"ผู้พูดเตือนว่าหากไม่รู้จักสิ่งควรไม่ควร ย่อมถูกคนอื่นตำหนิ ใช้กลวิธีโน้มน้าวใด",ch:["ชี้ผลที่จะตามมาจากการกระทำ","สร้างความขบขัน","บรรยายทิวทัศน์","ยกย่องรูปลักษณ์"],ans:0,
+  ex:"รูปประโยคคือ \"ถ้าทำแบบนี้ จะเกิดผลแบบนี้\" จึงเป็นการชี้ผล · มาจากคำที่เตียวเลี้ยวพูดกับกวนอูว่า ถ้าผู้ใดไม่รู้จักที่หนักที่เบา \"คนทั้งปวงก็จะล่วงติเตียน\" · ตอนอยู่บนเขาก็ใช้วิธีเดียวกัน คือเตือนว่าคนจะนินทาว่าความคิดน้อย · ข้อนี้ไม่มีในสไลด์"},
+ {n:33,old:1,q:"การตัดสินใจใดสอดคล้องกับแนวคิดรู้จักที่หนักที่เบา",ch:["ยืนยันความคิดตนทุกกรณี","พิจารณาความเหมาะสมและผลกระทบก่อนลงมือ","เลือกทางที่ง่ายที่สุดเสมอ","ทำตามคนส่วนใหญ่โดยไม่คิด"],ans:1,
+  ex:"รู้จักที่หนักที่เบาคือรู้ว่าอะไรสำคัญกว่า อะไรควรหรือไม่ควร จึงต้องคิดก่อนทำ · อีกสามข้อไม่ได้ชั่งน้ำหนักอะไรเลย สังเกตคำว่า ทุกกรณี เสมอ และ โดยไม่คิด · ข้อนี้ไม่มีในสไลด์"},
+ {n:34,old:1,q:"เหตุผลที่เตียวเลี้ยวเสนอให้กวนอูรักษาชีวิตไว้ มีแก่นสำคัญร่วมกันอย่างไร",ch:["ให้ละทิ้งคำสาบาน","ให้แสวงหาทรัพย์สิน","ให้รักษาชีวิตเพื่อทำหน้าที่และรับผิดชอบต่อผู้อื่น","ให้หลีกเลี่ยงการรบตลอดชีวิต"],ans:2,
+  ex:"เหตุผล 3 ข้อคือ รักษาคำสาบาน ดูแลพี่สะใภ้ และช่วยงานกู้บ้านเมือง ทั้งหมดเป็นหน้าที่ต่อคนอื่น · ข้อละทิ้งคำสาบานตรงข้ามเลย เพราะเตียวเลี้ยวอ้างคำสาบานเป็นเหตุผลให้อยู่ต่อ · สไลด์ 10"},
+ {n:35,old:1,q:"เงื่อนไขที่กวนอูขอไปหาเล่าปี่เมื่อทราบที่อยู่ แสดงว่าการอยู่กับโจโฉมีลักษณะใด",ch:["ยอมเปลี่ยนนายอย่างถาวร","ไม่ต้องการรับใช้ผู้ใด","ต้องการตำแหน่งสูงขึ้น","เป็นการอยู่ชั่วคราวโดยยังรักษาพันธะเดิม"],ans:3,
+  ex:"รู้ข่าวเล่าปี่เมื่อไรจะไปทันที แปลว่าอยู่แค่ชั่วคราว และยังถือว่าเล่าปี่เป็นนาย · ข้อไม่รับใช้ผู้ใดผิด เพราะกวนอูขอเป็นข้ารับใช้พระเจ้าเหี้ยนเต้ · สไลด์ 11"},
+ {n:36,old:1,q:"เหตุใดบทบาทของเตียวเลี้ยวจึงสำคัญต่อการตัดสินใจของกวนอู",ch:["ใช้เหตุผลเจรจาให้เห็นทางเลือกนอกเหนือจากการสู้จนตาย","มอบตำแหน่งกษัตริย์ให้กวนอู","บังคับให้กวนอูละทิ้งเล่าปี่","รับหน้าที่ดูแลเมืองแทนโจโฉ"],ans:0,
+  ex:"ตอนแรกกวนอูจะลงไปสู้จนตาย เตียวเลี้ยวชี้โทษ 3 ประการ กวนอูจึงเปลี่ยนใจ · ไม่ใช่การบังคับ และเตียวเลี้ยวยกเล่าปี่เป็นเหตุผลหลักด้วยซ้ำ · สไลด์ 10, 25"},
+ {n:37,old:1,q:"การเปรียบความตายกับการนอนหลับในคำพูดของกวนอู มีผลต่อการสื่ออารมณ์อย่างไร",ch:["ทำให้เห็นความลังเล","เน้นความไม่หวาดกลัวต่อความตาย","แสดงความต้องการพักผ่อน","แสดงความเสียใจที่ต้องจากเมือง"],ans:1,
+  ex:"\"อันความตายอุปมาเหมือนนอนหลับ\" บอกว่าความตายเป็นเรื่องธรรมดา กวนอูพูดตอนพร้อมจะลงไปรบ · ข้ออยากพักผ่อนคือการแปลตรงตัว ลืมว่าเป็นคำเปรียบ · สไลด์ 24"},
+ {n:38,old:1,q:"หากต้องเลือกพฤติกรรมที่แสดงการรู้คุณโจโฉโดยไม่ขัดกับความภักดีต่อเล่าปี่ ควรเลือกข้อใด",ch:["ปฏิเสธบุญคุณทั้งหมด","ลืมเล่าปี่เมื่อได้รับรางวัล","ยอมรับว่าโจโฉมีพระคุณแต่ยังระลึกถึงเล่าปี่","ยอมทำทุกอย่างเพื่อให้โจโฉพอใจ"],ans:2,
+  ex:"ต้องครบทั้งสองเงื่อนไขในโจทย์ · กวนอูบอกว่าโจโฉมีคุณจริง แต่เล่าปี่มีคุณก่อนและได้สาบานกันไว้ จะแทนคุณโจโฉก่อนแล้วจึงไป · ข้อแรกไม่รู้คุณโจโฉ อีกสองข้อขัดกับความภักดีต่อเล่าปี่ · สไลด์ 13"},
+ {n:39,old:1,q:"สถานการณ์ใดตรงข้ามกับสำนวน ได้ใหม่แล้วลืมเก่า",ch:["เปลี่ยนเพื่อนทันทีเมื่อพบคนมีฐานะดีกว่า","ทิ้งของเดิมเพราะอยากอวดของใหม่","เลิกติดต่อผู้เคยช่วยเหลือเมื่อประสบความสำเร็จ","มีเพื่อนใหม่แต่ยังรักษามิตรภาพกับเพื่อนเดิม"],ans:3,
+  ex:"โจทย์ถาม \"ตรงข้าม\" จึงต้องหาคนที่ได้ใหม่แล้วไม่ลืมเก่า · อีกสามข้อคือคนที่ได้ใหม่แล้วลืมเก่าทั้งหมด ใครอ่านข้ามคำว่าตรงข้ามจะพลาดตรงนี้ · สไลด์ 20"},
+ {n:40,old:1,q:"หากสรุปคุณธรรมของกวนอูจากการรักษาคำสาบานและเงื่อนไขที่ให้ไว้ ควรเน้นข้อใด",ch:["ความมีวาจาสัตย์และมั่นคงต่อพันธะ","ความสามารถสะสมทรัพย์สิน","ความยืดหยุ่นเพื่อผลประโยชน์","ความต้องการมีอำนาจเหนือผู้อื่น"],ans:0,
+  ex:"กวนอูพูดเองว่า \"ตัวเราเกิดมาเป็นชายรักษาสัตย์มิให้เสียวาจา\" · เรื่องทรัพย์สินผิด เพราะกวนอูเอาเงินทองที่โจโฉให้ไปให้พี่สะใภ้ · สไลด์ 21"}
+];
+/* ids: กล่องข้อ / คะแนน / สรุปท้าย / ปุ่มทำข้อผิดซ้ำ · inOrder = เรียงตามใบแนว ไม่สลับข้อ */
+function mkQuiz(ids,inOrder){
+  let cur=[],qState=[],wrong=[];
+  function finish(){
+    const right=qState.filter(x=>x).length;
+    wrong=cur.filter((q,i)=>!qState[i]);
+    const pct=Math.round(right*100/cur.length);
+    $(ids.end).innerHTML='<div class="'+(pct>=80?'tip':'warn')+'"><span class="big">ได้ '+right+'/'+cur.length+' ข้อ ('+pct+'%)</span><br>'+
+      (wrong.length?'ผิด '+wrong.length+' ข้อ กดปุ่ม "ทำเฉพาะข้อที่ผิด" ด้านบนเพื่อฝึกซ้ำ':(inOrder?'ถูกทุกข้อ':'ถูกทุกข้อ ลองสุ่มรอบใหม่อีกครั้ง'))+'</div>';
+    $(ids.again).style.display=wrong.length?'':'none';
+  }
+  function draw(list){
+    cur=list;qState=cur.map(()=>null);
+    const bx=$(ids.box);bx.innerHTML='';$(ids.end).innerHTML='';
+    cur.forEach((q,qi)=>{
+      const opts=shuffle(q.ch.map((c,i)=>({c,i})));
+      const d=document.createElement('div');d.style.margin='14px 0';
+      d.innerHTML='<div class="q-text"><b>'+(q.n||qi+1)+'.</b> '+esc(q.q)+'</div><div class="drill-btns"></div><div class="fb"></div>';
+      const bw=d.querySelector('.drill-btns'),fb=d.querySelector('.fb');
+      opts.forEach(o=>{const b=document.createElement('button');b.className='btn ghost small';b.textContent=o.c;
+        b.onclick=()=>{if(qState[qi]!==null)return;const ok=o.i===q.ans;qState[qi]=ok;
+          b.classList.add(ok?'green':'red');b.classList.remove('ghost');
+          fb.innerHTML=(ok?'✓ ถูกต้อง · ':'✗ ยังไม่ใช่ — คำตอบคือ "'+esc(q.ch[q.ans])+'" · ')+esc(q.ex)+(q.n?' · ในใบแนวคือข้อ '+'กขคง'[q.ans]:'');fb.className='fb '+(ok?'ok':'bad');
+          const done=qState.filter(x=>x!==null).length,right=qState.filter(x=>x).length;
+          $(ids.score).textContent='ทำไปแล้ว '+done+'/'+cur.length+' ข้อ · ถูก '+right+' ข้อ';
+          if(done===cur.length)finish();};
+        bw.appendChild(b);});
+      bx.appendChild(d);
+    });
+    $(ids.score).textContent='';
+    $(ids.again).style.display='none';
+  }
+  $(ids.again).onclick=()=>draw(inOrder?wrong:shuffle(wrong));
+  return draw;
+}
+const drawQuiz=mkQuiz({box:'quiz',score:'score',end:'qzEnd',again:'qzWrong'});
+$('qz20').onclick=()=>drawQuiz(shuffle(QZ).slice(0,20));
+$('qzAll').onclick=()=>drawQuiz(shuffle(QZ));
+$('qzAll').textContent='ทำทั้งคลัง '+QZ.length+' ข้อ';
+$('qzSub').textContent='สุ่ม 20 ข้อจากคลัง '+QZ.length+' ข้อ ตัวเลือกสลับทุกรอบ ตอบแล้วเห็นเฉลยทันที';
+drawQuiz(shuffle(QZ).slice(0,20));
+const drawGuide=mkQuiz({box:'gqBox',score:'gqScore',end:'gqEnd',again:'gqWrong'},true);
+$('gqAll').onclick=()=>drawGuide(GQ);
+drawGuide(GQ);
+</script>
+<!--KIT-UI v5.1 | แหล่งจริง: _kit/ui-controls.js — อย่าแก้ตรงนี้ ให้แก้ไฟล์นั้นแล้วรัน _kit/apply-ui.ps1-->
+<script>
+/* =============================================================================
+   _kit/ui-controls.js  —  KIT UI  v1.0
+   แถบเครื่องมือกลางของ widget ทุกตัวในวอลต์
+     🌙/☀️  โหมดมืด / สว่าง   (จำค่าไว้ใน localStorage)
+     A- / A+ ปรับขนาดตัวหนังสือ 5 ระดับ (จำค่าไว้)
+     ✏️  ที่ทด — เขียนด้วยปากกา/สไตลัส แบบ GoodNotes (หลายหน้า, undo, เซฟอัตโนมัติ)
+     🧮  เครื่องคิดเลขวิทยาศาสตร์ (parser จริง ไม่ใช้ eval)
+
+   ── วิธีใช้ ────────────────────────────────────────────────────────────────
+   ห้ามแก้โค้ดนี้ในไฟล์ widget!  แก้ที่ไฟล์นี้ไฟล์เดียว แล้วสั่ง:
+       pwsh -File _kit/apply-ui.ps1
+   สคริปต์จะฝัง/อัปเดตบล็อก KIT-UI (คั่นด้วย HTML comment) ในทุก widget ให้เอง
+   (ฝังแบบ inline เพื่อให้ยังเป็น "ไฟล์เดียวจบ" ส่งเพื่อนทางไลน์/เปิดออฟไลน์ได้)
+
+   !! ห้ามพิมพ์ลำดับอักขระเปิด-HTML-comment หรือ ปิด-script-tag ลงในไฟล์นี้เด็ดขาด
+      เพราะจะทำให้ตัวแยกวิเคราะห์ HTML หลุดออกจากบล็อก script แล้วหน้าเว็บพัง
+
+   ── เปิด/ปิดเครื่องมือรายไฟล์ ─────────────────────────────────────────────
+   ใส่แอตทริบิวต์ที่ tag body:  data-tools="pen,calc"  = บังคับเปิด
+                              data-tools="none"      = ปิดทั้งคู่ (เหลือธีม+ขนาดอักษร)
+   ไม่ใส่เลย = เปิดอัตโนมัติเมื่อ data-subject เป็น math / physics / chem
+              หรือไฟล์อยู่ในโฟลเดอร์ Physics / Math / Chemist
+   ============================================================================= */
+(function(){
+if(window.__KITUI__) return; window.__KITUI__='5.1';   /* ⚠️ เลขนี้ถูกใช้เป็น ?v= ของ ask-panel/feedback/tour ด้วย
+   -> แก้ไฟล์ลูกเมื่อไร **ต้องขยับเลขนี้ทุกครั้ง** ไม่งั้นเบราว์เซอร์เสิร์ฟของเก่าจากแคช */   /* 3.8 = เลื่อนปุ่ม "ข้อต่อไป" ที่เพิ่งโผล่มาให้เห็น (เพื่อนกดตอบแล้วนึกว่าเว็บค้าง) */   /* 3.7 = ปุ่มถาม AI เปิดเป็น "แผงข้าง" ไม่เด้งออกจากหน้า (site/ask-panel.js) · 3.6 = แถบพื้นหลังใต้ปุ่มลอย (กันเนื้อหาไหลผ่านช่องเหนือแท็บ) · 3.5 = tour.js · 3.4 = feedback.js */   /* เดิม 3.3 = ส่ง ?from= ไปด้วย ปุ่มกลับในหน้าถามจะได้กลับหน้าเดิม ไม่ใช่หน้ารวม · 3.2 = ปุ่ม 🔎 ถาม AI · 3.1 = ขยายปุ่มกลับ */
+
+/* ---------- helper ---------- */
+const D=document, R=D.documentElement;
+const get=k=>{try{return localStorage.getItem('kitui-'+k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem('kitui-'+k,v)}catch(e){}};
+const el=(t,c,h)=>{const e=D.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+
+/* =============================================================================
+   1) สไตล์: โทเคนโหมดมืด + หน้าตาแถบเครื่องมือ/แผง
+   ============================================================================= */
+const CSS=`
+/* ===== DARK TOKENS (คู่กับ _kit/design-tokens.css) ===== */
+:root[data-theme="dark"]{
+  --bg:#0f172a;--ink:#e5e9f0;--muted:#94a3b8;--line:#334155;--card:#1b2536;--soft:#151e2e;
+  --shadow:0 1px 4px rgba(0,0,0,.45);--ok:#34d399;--bad:#f87171;
+  --warn-bg:#33230f;--warn-bd:#f97316;--tip-bg:#0f2b22;--tip-bd:#10b981;
+  --info-bg:#132840;--info-bd:#60a5fa;--steps-bg:#2a2410;--steps-bd:#a16207;--steps-dash:#4d4218;
+  --hot-bg:#45191c;--hot-ink:#fca5a5;--badge-bg:#3c3512;--badge-ink:#fde68a;
+}
+:root[data-theme="dark"] body{--accent:#818cf8;--accent-head:#c7d2fe;--accent-ink:#a5b4fc;--accent-soft:#1e1b4b;--accent-bd:#3f3a8f;--accent-chip:#2b2870;--accent-ghost:#4f46e5;--bg:#0f172a}
+:root[data-theme="dark"] body[data-subject="physics"]{--accent:#818cf8;--accent-head:#c7d2fe;--accent-ink:#a5b4fc;--accent-soft:#1e1b4b;--accent-bd:#3f3a8f;--accent-chip:#2b2870;--accent-ghost:#4f46e5;--bg:#0f1220}
+:root[data-theme="dark"] body[data-subject="bio"]{--accent:#4ade80;--accent-head:#bbf7d0;--accent-ink:#86efac;--accent-soft:#0f2a1a;--accent-bd:#256b41;--accent-chip:#14532d;--accent-ghost:#15803d;--bg:#0d1912}
+:root[data-theme="dark"] body[data-subject="chem"]{--accent:#fb923c;--accent-head:#fed7aa;--accent-ink:#fdba74;--accent-soft:#2b1a0c;--accent-bd:#8a3d12;--accent-chip:#6d2c10;--accent-ghost:#c2410c;--bg:#1a130c}
+:root[data-theme="dark"] body[data-subject="christ"]{--accent:#a78bfa;--accent-head:#ddd6fe;--accent-ink:#c4b5fd;--accent-soft:#241a3d;--accent-bd:#5b21b6;--accent-chip:#4c1d95;--accent-ghost:#6d28d9;--bg:#16121f}
+:root[data-theme="dark"] body[data-subject="islam"]{--accent:#2dd4bf;--accent-head:#99f6e4;--accent-ink:#5eead4;--accent-soft:#0d2b28;--accent-bd:#12615a;--accent-chip:#134e4a;--accent-ghost:#0f766e;--bg:#0c1917}
+:root[data-theme="dark"] body[data-subject="history"]{--accent:#fbbf24;--accent-head:#fde68a;--accent-ink:#fcd34d;--accent-soft:#2a1f0a;--accent-bd:#8a4b0c;--accent-chip:#6d3a0a;--accent-ghost:#b45309;--bg:#191509}
+:root[data-theme="dark"] body[data-subject="math"]{--accent:#38bdf8;--accent-head:#bae6fd;--accent-ink:#7dd3fc;--accent-soft:#0c2434;--accent-bd:#0b5a80;--accent-chip:#0c4a6e;--accent-ghost:#0369a1;--bg:#0b1620}
+:root[data-theme="dark"] body[data-subject="eng"]{--accent:#f472b6;--accent-head:#fbcfe8;--accent-ink:#f9a8d4;--accent-soft:#2e1122;--accent-bd:#8d1748;--accent-chip:#731839;--accent-ghost:#be185d;--bg:#1c0f16}
+:root[data-theme="dark"] body[data-subject="thai"]{--accent:#f87171;--accent-head:#fecaca;--accent-ink:#fca5a5;--accent-soft:#2d1414;--accent-bd:#8d2020;--accent-chip:#7f1d1d;--accent-ghost:#b91c1c;--bg:#1a0f0f}
+:root[data-theme="dark"] body[data-subject="hindu"]{--accent:#facc15;--accent-head:#fef08a;--accent-ink:#fde047;--accent-soft:#2a2408;--accent-bd:#7a6410;--accent-chip:#5c4b0c;--accent-ghost:#a16207;--bg:#191708}
+:root[data-theme="dark"] img,:root[data-theme="dark"] .svg-box{filter:brightness(.92)}
+/* ช่องกรอก/ดรอปดาวน์ที่ widget เก่ากำหนดพื้นขาวตายตัวไว้ */
+:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color])
+{background-color:var(--soft);color:var(--ink);border-color:var(--line)}
+
+/* ===== แถบเครื่องมือลอย ===== */
+#kitui-bar{position:fixed;right:10px;bottom:10px;z-index:99990;display:flex;gap:6px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 7px;
+  box-shadow:0 4px 16px rgba(0,0,0,.18);font-family:var(--font,system-ui);max-width:calc(100vw - 20px)}
+#kitui-bar button{border:0;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;
+  font-size:15px;line-height:1;padding:8px;border-radius:999px;min-width:38px;min-height:38px;display:flex;
+  align-items:center;justify-content:center;font-weight:700}
+#kitui-bar button:hover{background:var(--soft)}
+#kitui-bar button:active{transform:scale(.93)}
+#kitui-bar button.on{background:var(--accent);color:#fff}
+#kitui-bar .kitui-sep{width:1px;height:22px;background:var(--line);flex:0 0 1px}
+#kitui-bar .kitui-fs{font-size:11px;color:var(--muted);min-width:34px;text-align:center;font-weight:700}
+#kitui-bar.hidden > *:not(#kitui-grip):not(#kitui-home){display:none}
+#kitui-grip{font-size:17px}
+
+/* ===== แผงลอย (ที่ทด / เครื่องคิดเลข) ===== */
+.kitui-sheet{position:fixed;left:0;right:0;bottom:0;z-index:99991;background:var(--card);
+  border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 26px rgba(0,0,0,.22);
+  display:none;flex-direction:column;font-family:var(--font,system-ui);color:var(--ink);
+  height:52vh;max-height:92vh;min-height:180px}
+.kitui-sheet.open{display:flex}
+.kitui-sheet.full{height:100vh;border-radius:0}
+.kitui-head{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);
+  flex-wrap:wrap;touch-action:none;cursor:ns-resize}
+.kitui-head b{font-size:.9rem;color:var(--accent-ink);margin-right:2px;white-space:nowrap}
+.kitui-head button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;
+  padding:6px 9px;font-size:.82rem;cursor:pointer;font-family:inherit;min-height:34px;font-weight:600}
+.kitui-head button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kitui-head .kitui-spacer{flex:1}
+.kitui-sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;min-height:0}
+.kitui-sw.on{border-color:var(--ink);transform:scale(1.12)}
+.kitui-padwrap{flex:1;position:relative;overflow:hidden;background:var(--soft)}
+.kitui-padwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+:root[data-theme="dark"] .kitui-padwrap{background:#0c1220}
+
+/* ===== เครื่องคิดเลข ===== */
+#kitui-calc{height:auto;max-height:90vh}
+.kitui-disp{padding:8px 12px;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);
+  border-bottom:1px solid var(--line)}
+.kitui-disp .ex{font-size:.95rem;color:var(--muted);min-height:1.3em;word-break:break-all}
+.kitui-disp .rs{font-size:1.6rem;font-weight:700;color:var(--accent-ink);word-break:break-all}
+.kitui-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px}
+.kitui-keys button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;
+  font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;min-height:44px;padding:2px}
+.kitui-keys button:active{transform:scale(.95)}
+.kitui-keys button.fn{font-size:.8rem;color:var(--accent-ink)}
+.kitui-keys button.op{background:var(--accent-soft);color:var(--accent-ink)}
+.kitui-keys button.eq{background:var(--accent);color:#fff;grid-row:span 2}
+.kitui-keys button.del{background:var(--hot-bg);color:var(--hot-ink)}
+.kitui-keys button.w3{grid-column:span 3}
+@media(max-width:420px){.kitui-keys button{font-size:.88rem;min-height:40px}.kitui-keys button.fn{font-size:.72rem}}
+@media(min-width:760px){
+  .kitui-sheet{left:auto;right:12px;bottom:12px;width:430px;border-radius:16px;border:1px solid var(--line)}
+  .kitui-sheet.full{left:0;right:0;width:auto;height:100vh;border-radius:0}
+  #kitui-pad{width:560px}
+}
+#kitui-nav{position:fixed;top:8px;left:8px;z-index:99992;display:flex;gap:8px;align-items:center}
+#kitui-ask{border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;
+  padding:0 16px 0 13px;height:44px;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 14px rgba(15,23,42,.22);line-height:1;display:flex;align-items:center;gap:6px;
+  text-decoration:none;white-space:nowrap}
+#kitui-ask .ar{font-size:18px;line-height:1}
+#kitui-ask:active{transform:scale(.95)}
+#kitui-back{display:flex;align-items:center;gap:7px;
+  border:1.5px solid var(--accent-bd,var(--line));background:var(--card);color:var(--ink);
+  border-radius:999px;padding:0 18px 0 14px;height:44px;font-family:inherit;font-size:15.5px;
+  font-weight:700;cursor:pointer;box-shadow:0 3px 14px rgba(15,23,42,.22);line-height:1}
+#kitui-back .ar{font-size:20px;line-height:1;margin-top:-1px}
+#kitui-back{white-space:nowrap}
+#kitui-back:active{transform:scale(.95)}
+#kitui-back:hover{background:var(--soft)}
+/* แท็บเป็น sticky top:0 ถ้าไม่ดันลงมาปุ่มจะทับแท็บแรกจนกดไม่ได้
+   ตัวเลขนี้ผูกกับความสูงปุ่ม (8 บน + 44 ปุ่ม + ระยะห่าง) แก้ความสูงปุ่มต้องแก้ตรงนี้ด้วย */
+body.kitui-hasback .tabs{top:60px}
+body.kitui-hasback .wrap{padding-top:56px}
+/* พื้นหลังทึบใต้ปุ่มลอย — พอดันแท็บ sticky ลงมา 60px จะเกิดช่องว่างเหนือมัน
+   แล้วเนื้อหาที่เลื่อนผ่านช่องนั้นจะโผล่ให้เห็น ดูเหมือนมีแถบลอยซ้อนกันสองชั้น
+   ใช้ element จริงไม่ใช่ body::before เพราะหน้า Unit18 ใช้ ::before ของตัวเองอยู่แล้ว */
+#kitui-topbg{position:fixed;top:0;left:0;right:0;height:60px;background:var(--bg);
+  z-index:99988;pointer-events:none}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   โหมดเรียบง่าย (minimal) — เจ้าของเลือกจากแคนวาสออกแบบ 2026-09-09
+   ---------------------------------------------------------------------------
+   หลัก: ลด "ชั้นของภาพ" ไม่ใช่ลดข้อมูล
+     ① เงาใต้การ์ดออก -> ใช้เส้นขอบบาง ๆ แทน (ไม่งั้นการ์ดจะกลืนพื้นจนหาขอบไม่เจอ)
+     ② พื้นหลังเป็นสีกลางสีเดียวทุกวิชา -> เดิมย้อมคนละเฉด 11 แบบ
+        สีประจำวิชายังอยู่ครบที่ตัวเน้น (หัวข้อ ปุ่ม ป้าย) จึงยังแยกวิชาออก
+   ทำงานทั้งโหมดสว่างและโหมดมืด — ทดสอบวัดค่าความต่างสีแล้วทั้งสองโหมด
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{--shadow:none}
+:root[data-theme="dark"]{--shadow:none}
+
+/* การ์ดต้องมีเส้นขอบแทนเงา ไม่งั้นพื้น #f8fafc กับการ์ด #fff แทบแยกไม่ออก
+   (.card.sh ของหน้า EAP มี specificity สูงกว่า จึงยังคงกรอบหนา 2px ของตัวเองไว้) */
+.card{border:1px solid var(--line)}
+
+/* พื้นหลังสีกลาง — ตัวเลือกนี้ specificity เท่ากับของหน้าเป๊ะ แต่มาทีหลังจึงชนะ */
+body[data-subject]{--bg:#f8fafc}
+:root[data-theme="dark"] body[data-subject]{--bg:#0f172a}
+
+/* ③ สถานะ "ถูกเลือก" — เลิกใช้พื้นทึบสี --accent
+   เดิม: background:var(--accent) + color:#fff
+     โหมดมืดวัดได้ 2.98 (accent เป็นสีอ่อน ขาวทับแล้วจม)
+     โหมดสว่างของวิชาโทนอุ่น (เคมี ส้ม / ประวัติ น้ำตาล / ฮินดู เหลือง) ก็ได้แค่ ~3.0
+   ลองเปลี่ยนตัวหนังสือเป็น --accent-soft แล้ว หน้าเคมีกลับแย่ลงเป็น 1.59
+   -> ใช้คู่ที่ระบบสีออกแบบมาให้ตัดกันจริง: พื้น --accent-chip + ตัวหนังสือ --accent-head
+      พลิกด้านเองทั้งสองโหมด · วัดครบทุกวิชาแล้วต่ำสุด 8.4 · ดูเรียบกว่าพื้นทึบด้วย */
+.tab-btn.active,.seg button.on,.chip.on{
+  background:var(--accent-chip);color:var(--accent-head);border-color:var(--accent)}
+
+/* ④ หัวตาราง — --accent-ink บนพื้น --accent-soft ของวิชาโทนอุ่นได้ 4.27 ไม่ถึงเกณฑ์
+   --accent-head เข้มกว่าอีกขั้น ใช้แล้วผ่านทุกวิชา */
+table.ref th{color:var(--accent-head)}
+
+/* ⑧ วิชาโทนอุ่น (เคมี ส้ม · ประวัติ น้ำตาล · ฮินดู เหลือง · ดนตรี เขียวมะกอก)
+   --accent-ink / --accent บนพื้นอ่อน ยังตกเกณฑ์ในโหมดสว่าง วัดหน้าพอลิเมอร์ 2026-09-30 ได้:
+       .chip 3.96 · .formula 4.27 · .big-val 3.02   (เกณฑ์ 4.5)
+   --accent-head เข้มกว่าอีกขั้น ใช้แล้วผ่านทุกวิชาทั้งสองโหมด (ต่ำสุด 9.0)
+   ⚠️ ใช้ "header .chip" ไม่ใช่ ".chip" เฉย ๆ — ชิปตัวกรองของหน้าแรกไม่ได้อยู่ใน <header>
+      ถ้าเขียนกว้างจะไปเปลี่ยนหน้าแรกด้วยทั้งที่หน้าแรกไม่มีปัญหา */
+header .chip{color:var(--accent-head)}
+.formula{color:var(--accent-head)}
+.big-val{color:var(--accent-head)}
+
+/* ⑤ ปุ่ม — เลิกฝัง #fff บนพื้นสีทึบ (วัดได้ 1.92–3.02 ตกเกณฑ์ทั้งสองโหมด)
+   ปุ่มหลักใช้ head+soft ซึ่งพลิกด้านเอง · ปุ่มถูก/ผิดใช้พื้นอ่อน + ตัวหนังสือ --ink
+   + กรอบสีความหมาย (เครื่องหมาย ✔/✘ บนปุ่มบอกความหมายอยู่แล้ว) */
+.btn{background:var(--accent-head);color:var(--accent-soft)}
+.btn.ghost{background:var(--card);color:var(--accent-ink);border:1.5px solid var(--accent-ghost)}
+.btn.green{background:var(--tip-bg);color:var(--ink);border:1.5px solid var(--tip-bd)}
+.btn.red{background:var(--hot-bg);color:var(--ink);border:1.5px solid var(--bad)}
+
+/* ⑥ เคยลองขยับ --muted ให้เข้มขึ้น (#64748b -> #5f6e85) เพื่อไล่ค่า 4.48 ให้ถึงเกณฑ์
+   **ถอยกลับแล้ว 2026-09-09** — วัดหน้าคณิต (สื่อตัวแปรสุ่มต่อเนื่อง) แล้วแย่ลงเป็น 3.54
+   เพราะหน้ารุ่นเก่าบางหน้าเป็น "ธีมเข้มในตัวเอง" ไม่ได้ติด data-theme="dark"
+   ค่า --muted ฝั่งสว่างจึงไปตกบนพื้นเข้ม = ยิ่งจม
+   -> ยอมทิ้งส่วนต่าง 0.02 ดีกว่าทำหน้าอื่นพัง ถ้าจะแก้จริงต้องแก้ทีละหน้าที่พื้นอุ่น */
+
+/* ⑦ ป้ายที่ใช้ "สีเส้นขอบ" มาเป็นสีตัวหนังสือ — เช่นป้าย "ตรวจอีกที" ในหน้าประวัติศาสตร์
+   --warn-bd (#f97316 ส้มสด) บนพื้น --warn-bg วัดได้ 2.64 อ่านยากมาก
+   โทเคน *-bd ออกแบบมาเป็น "เส้นขอบ" ไม่ใช่ตัวหนังสือ -> ใช้ --ink แล้วคงสีไว้ที่กรอบแทน */
+.pill.unsure,[class*="pill"][class*="unsure"]{color:var(--ink);border:1px solid var(--warn-bd)}
+
+@media print{#kitui-bar,.kitui-sheet,#kitui-back{display:none!important}}
+`;
+const st=el('style'); st.id='kitui-style'; st.textContent=CSS; D.head.appendChild(st);
+
+/* -----------------------------------------------------------------------------
+   1.5) ซ่อมโหมดมืดให้ widget รุ่นเก่า
+   widget หลายไฟล์เขียนสีพื้นตายตัวไว้ (background:#fff, #ecfdf5, #fef2f2 ฯลฯ)
+   พอสลับเป็นโหมดมืด ตัวหนังสือจะกลายเป็นสีอ่อนบนพื้นอ่อน = อ่านไม่ออก
+   แก้แบบทั่วไป: ไล่อ่านทุกกฎ CSS ในหน้า หากพื้นหลัง "สว่างมาก" ให้สร้างกฎทับ
+   เฉพาะตอนโหมดมืด โดยคงเฉดสีเดิมไว้แต่ทำให้เข้ม (ไม่ต้องไปแก้ทีละไฟล์)
+----------------------------------------------------------------------------- */
+/* สีพาสเทลสว่าง -> สีเข้มที่ยังคง "เฉดเดิม" ไว้ (เขียว=ถูก / แดง=ผิด ต้องยังแยกออก)
+   ทำผ่าน HSL: คง H, ดัน S ขึ้นให้ยังเห็นสี, กด L ลงให้เข้ม */
+function darken(cr,cg,cb){
+  const r=cr/255,g=cg/255,b=cb/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  let h=0; if(d){ h = mx===r ? ((g-b)/d+(g<b?6:0)) : mx===g ? ((b-r)/d+2) : ((r-g)/d+4); h*=60; }
+  /* ⚠️ ห้ามใช้ saturation ของ HSL ตรง ๆ ตัดสิน: ที่ความสว่างเกือบ 1 ตัวหารจะเล็กมาก
+     ทำให้สีที่แทบเป็นสีขาว (เช่น #fdf8f4) ได้ค่าอิ่มสีสูงลิ่ว แล้วกลายเป็นสีน้ำตาลจัดตอนกดให้เข้ม
+     ให้ดูจาก "ช่วงห่างของแม่สี" (chroma) แทน แล้วแปลงเป็นความอิ่มสีแบบไล่ระดับ */
+  const s = Math.min(.45, Math.max(.08, d*4));
+  const l = d<.02 ? .13 : .17;                       /* เทา/ขาวล้วนให้เข้มกว่าสีนิดหน่อย */
+  const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m2=l-c/2;
+  let rr,gg,bb;
+  if(h<60){rr=c;gg=x;bb=0}else if(h<120){rr=x;gg=c;bb=0}else if(h<180){rr=0;gg=c;bb=x}
+  else if(h<240){rr=0;gg=x;bb=c}else if(h<300){rr=x;gg=0;bb=c}else{rr=c;gg=0;bb=x}
+  return 'rgb('+Math.round((rr+m2)*255)+','+Math.round((gg+m2)*255)+','+Math.round((bb+m2)*255)+')';
+}
+function darkFix(){
+  const out=[], seen=new Set();
+  const take=r=>{
+    if(!r.style || !r.selectorText) return;
+    if(r.selectorText.indexOf('kitui')>-1) return;               /* ของเราเองใช้ token อยู่แล้ว */
+    const bg=r.style.backgroundColor;
+    if(!bg || bg.indexOf('var(')>-1) return;
+    const m=bg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+    if(!m) return;
+    if(m[4]!==undefined && +m[4]<0.6) return;                    /* โปร่งใสอยู่แล้ว ปล่อยไว้ */
+    const cr=+m[1], cg=+m[2], cb=+m[3];
+    if((0.2126*cr+0.7152*cg+0.0722*cb)/255 < 0.82) return;       /* ไม่สว่างพอ ไม่ต้องยุ่ง */
+    const key=r.selectorText+'|'+bg; if(seen.has(key)) return; seen.add(key);
+    const repl = (cr>250&&cg>250&&cb>250) ? 'var(--card)' : darken(cr,cg,cb);
+    let css='background-color:'+repl;
+    /* ถ้ากฎนั้นกำหนดสีตัวอักษรเข้มไว้ด้วย ต้องพลิกเป็นสีอ่อน ไม่งั้นดำบนดำ */
+    const fg=r.style.color, fm=fg&&fg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if(fm && (0.2126*+fm[1]+0.7152*+fm[2]+0.0722*+fm[3])/255 < 0.5) css+=';color:var(--ink)';
+    out.push(':root[data-theme="dark"] '+r.selectorText+'{'+css+'}');
+  };
+  /* ⚠️ กฎธรรมดาก็มี .cssRules เป็น list "ว่าง" ได้ (รองรับ CSS nesting)
+        ห้ามใช้ if(r.cssRules) แล้ว continue ไม่งั้นข้ามทุกกฎ */
+  const visit=rules=>{
+    for(let i=0;i<rules.length;i++){
+      const r=rules[i];
+      if(r.selectorText) take(r);
+      if(r.cssRules && r.cssRules.length) visit(r.cssRules);     /* @media / @supports / nesting */
+    }
+  };
+  for(let i=0;i<D.styleSheets.length;i++){
+    let rr; try{ rr=D.styleSheets[i].cssRules; }catch(e){ continue; }   /* ข้ามชีตข้ามโดเมน */
+    if(rr) visit(rr);
+  }
+  if(out.length){ const s=el('style'); s.id='kitui-darkfix'; s.textContent=out.join('\n'); D.head.appendChild(s); }
+  return out.length;
+}
+try{ window.__KITUI_DARKFIX__ = (D.body.getAttribute('data-kit-theme')==='off') ? 'locked' : darkFix(); }
+catch(e){ window.__KITUI_DARKFIX__='err:'+e.message; }
+
+/* darkFix ข้างบนซ่อมได้เฉพาะสีที่เขียนตายตัวในไฟล์ CSS
+   แต่ยังมีอีกกรณี: widget ใช้ตัวแปรธีมเป็น "พื้นหลัง" เช่น background:var(--accent-head)
+   ซึ่งในโหมดมืดตัวแปรนั้นกลายเป็นสีอ่อน (เพราะปกติใช้เป็นสีหัวข้อ) -> อ่อนบนอ่อน
+   จับกรณีนี้ตอนรันจริง: ถ้าพื้นหลัง "สว่าง" และตัวหนังสือก็ "สว่าง" = อ่านไม่ออกแน่นอน ให้กดพื้นให้เข้ม */
+const rgbOf=c=>{const m=c&&c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null;};
+const lumOf=v=>v?(0.2126*v[0]+0.7152*v[1]+0.0722*v[2])/255:null;
+/* ตรงข้ามกับ darken(): ดึงสีตัวอักษรเข้ม ๆ ให้สว่างขึ้นแต่คงเฉดเดิม
+   (เช่น สูตรสีน้ำเงินเข้ม -> ฟ้าอ่อน ไม่ใช่กลายเป็นขาวหมดจนแยกไม่ออก) */
+function lighten(cr,cg,cb){
+  const r=cr/255,g=cg/255,b=cb/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  if(d<0.04) return 'var(--ink)';                    /* เทา/ดำล้วน -> ใช้สีตัวอักษรของธีม */
+  let h = mx===r ? ((g-b)/d+(g<b?6:0)) : mx===g ? ((b-r)/d+2) : ((r-g)/d+4); h*=60;
+  const l0=(mx+mn)/2, s0=d/(1-Math.abs(2*l0-1));
+  const s=Math.min(.92,Math.max(.55,s0)), l=.72;
+  const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m2=l-c/2;
+  let rr,gg,bb;
+  if(h<60){rr=c;gg=x;bb=0}else if(h<120){rr=x;gg=c;bb=0}else if(h<180){rr=0;gg=c;bb=x}
+  else if(h<240){rr=0;gg=x;bb=c}else if(h<300){rr=x;gg=0;bb=c}else{rr=c;gg=0;bb=x}
+  return 'rgb('+Math.round((rr+m2)*255)+','+Math.round((gg+m2)*255)+','+Math.round((bb+m2)*255)+')';
+}
+const SKIP={CANVAS:1,IMG:1,VIDEO:1,SVG:1,IFRAME:1,PICTURE:1,OBJECT:1};
+const OBS_OPT={childList:true,subtree:true,attributes:true,attributeFilter:['class','style']};
+let patched=[], obs=null;
+function elementFix(){
+  /* ⚠️ ตัวเราเองแก้ inline style => MutationObserver จะเด้งกลับมาเรียกซ้ำไม่รู้จบ (กินแบตมือถือ)
+        ต้องปลดการเฝ้าดูระหว่างทำงาน แล้วค่อยต่อกลับ */
+  if(obs) obs.disconnect();
+  try{ elementFixCore(); } finally { if(obs) obs.observe(D.body,OBS_OPT); }
+}
+function elementFixCore(){
+  if(D.body.getAttribute('data-kit-theme')==='off') return;   /* หน้าที่ล็อกธีมไว้ ห้ามไปยุ่งสี */
+  /* ⚠️ ห้ามลบสีเดิมทิ้งทุกครั้งที่สแกน! หน้าที่มี transition จะเริ่มไล่สีใหม่ทุกๆ รอบ = กะพริบไม่หยุด
+     ตอนอยู่โหมดมืดให้ "ทาเฉพาะตัวที่ยังสว่าง" เท่านั้น ตัวที่ทาไปแล้วจะคำนวณได้ค่าเข้ม -> ถูกข้ามเอง
+     จะลบสีที่เราทาไว้ ก็ต่อเมื่อสลับกลับเป็นโหมดสว่างเท่านั้น */
+  if(R.getAttribute('data-theme')!=='dark'){
+    patched.forEach(e=>{ e.style.removeProperty('background-color'); e.style.removeProperty('color'); });
+    patched=[];
+    return;
+  }
+  /* ไล่ทั้งหน้า: อะไรที่พื้นยัง "สว่าง" อยู่ในโหมดมืด ให้กดให้เข้ม (คงเฉดสีเดิม)
+     ครอบคลุมทั้งกรณีสีเขียนตายตัว, สีจากตัวแปรธีม, และไฟล์ CSS แยกที่อ่านกฎไม่ได้ */
+  /* ต้องรวม html/body ด้วย บาง widget ตั้งพื้นหลังหน้าไว้ที่สองตัวนี้ (querySelectorAll ไม่นับ) */
+  const all=[R, D.body].concat([].slice.call(D.body.querySelectorAll('*')));
+  for(let i=0;i<all.length;i++){
+    const e=all[i];
+    if(e.id&&e.id.indexOf('kitui')===0) continue;
+    if(e.closest&&(e.closest('#kitui-bar')||e.closest('.kitui-sheet'))) continue;
+    if(SKIP[e.tagName]) continue;                      /* พื้นที่วาดภาพ/สื่อ อย่าไปยุ่ง */
+    const s=getComputedStyle(e);
+    const bg=rgbOf(s.backgroundColor);
+    if(!bg || bg[3]<0.6) continue;                     /* โปร่งใส = เห็นพื้นข้างหลังอยู่แล้ว */
+    if(lumOf(bg)<0.72) continue;                       /* เข้มพออยู่แล้ว */
+    /* ต้องใส่ important เพราะบาง widget ประกาศ background ... !important ไว้ ซึ่งชนะ inline ธรรมดา */
+    e.style.setProperty('background-color', darken(bg[0],bg[1],bg[2]), 'important');
+    const fg=rgbOf(s.color);
+    if(fg && lumOf(fg)<0.5) e.style.setProperty('color','var(--ink)','important');  /* ตัวหนังสือเข้ม -> พลิกเป็นอ่อน */
+    patched.push(e);
+  }
+  /* รอบสอง: ตัวอักษรสีเข้มที่ "ตกอยู่บนพื้นเข้ม" (พื้นมาจาก element แม่ที่เพิ่งถูกกดให้มืด)
+     ถ้าไม่พลิกด้วย จะกลายเป็นเข้มบนเข้ม อ่านไม่ออก — คงเฉดสีเดิมไว้ให้ยังแยกความหมายได้ */
+  const bgCache=new Map();
+  const effBg=n=>{
+    for(let p=n;p;p=p.parentElement){
+      if(bgCache.has(p)) return bgCache.get(p);
+      const b=rgbOf(getComputedStyle(p).backgroundColor);
+      if(b && b[3]>0.5){ bgCache.set(n,b); return b; }
+    }
+    return null;
+  };
+  for(let i=2;i<all.length;i++){
+    const e=all[i];
+    if(SKIP[e.tagName] || (e.id&&e.id.indexOf('kitui')===0)) continue;
+    if(e.closest&&(e.closest('#kitui-bar')||e.closest('.kitui-sheet'))) continue;
+    if(e.style.color) continue;                         /* จัดการไปแล้วในรอบแรก */
+    if(!e.textContent || !e.textContent.trim()) continue;
+    const fg=rgbOf(getComputedStyle(e).color);
+    if(!fg || lumOf(fg)>=0.45) continue;                 /* ตัวอักษรสว่างอยู่แล้ว */
+    const bg=effBg(e);
+    if(!bg || lumOf(bg)>=0.5) continue;                  /* พื้นยังสว่าง อ่านออกอยู่ */
+    e.style.setProperty('color', lighten(fg[0],fg[1],fg[2]), 'important');
+    patched.push(e);
+  }
+}
+let efT=0;
+const scheduleFix=()=>{ clearTimeout(efT); efT=setTimeout(elementFix,220); };
+try{
+  obs=new MutationObserver(scheduleFix);
+  obs.observe(D.body,OBS_OPT);
+}catch(e){}
+
+/* =============================================================================
+   2) ธีม + ขนาดตัวอักษร
+   ============================================================================= */
+const FS=[.85,1,1.15,1.3,1.5], FSNAME=['เล็กสุด','เล็ก','ปกติ','ใหญ่','ใหญ่สุด'];
+let fsIdx=parseInt(get('fs')); if(isNaN(fsIdx)||fsIdx<0||fsIdx>4) fsIdx=1;
+let theme=get('theme') || (matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+
+/* หน้าที่ออกแบบธีมมาเองครบแล้ว (เช่น "หนังสือทบทวน" พื้นเข้มทั้งเล่ม) ให้ปิดระบบธีมของ KIT UI
+   ไม่งั้นโทเคน --bg/--ink ของเราจะไปทับสีที่หน้านั้นตั้งไว้ แล้วหน้าเพี้ยน
+   ใส่ที่ tag body:  data-kit-theme="off"   (ปุ่มปรับขนาดตัวอักษรยังใช้ได้ตามปกติ) */
+const themeLock = D.body.getAttribute('data-kit-theme')==='off';
+
+function applyTheme(){
+  if(themeLock) return;
+  R.setAttribute('data-theme',theme);
+  R.style.colorScheme = theme==='dark'?'dark':'light';   /* ให้ select/input เป็นสีเข้มด้วย */
+  const b=D.getElementById('kitui-theme'); if(b){b.textContent=theme==='dark'?'☀️':'🌙';b.title=theme==='dark'?'สลับเป็นโหมดสว่าง':'สลับเป็นโหมดมืด';}
+  set('theme',theme);
+  clearTimeout(efT);                                   /* ยกเลิกคิวเก่าที่ค้างจากธีมก่อนหน้า */
+  if(typeof elementFix==='function') elementFix();
+  /* ⚠️ ห้ามอ้างถึงตัวแปรของส่วน "ที่ทด" ตรงนี้!
+     applyTheme() ถูกเรียกก่อนที่ `let pad` ในส่วนที่ 4 จะทำงาน → ชน temporal dead zone
+     แล้ว ReferenceError จะทำให้สคริปต์ตายทั้งก้อน (ปุ่มขนาดอักษร/ที่ทด/เครื่องคิดเลขหายหมด)
+     ใช้วิธียิง event แทน ใครสนใจค่อยไปดักฟังเอง */
+  try{ D.dispatchEvent(new CustomEvent('kitui-theme')); }catch(e){}
+}
+function applyFS(){
+  R.style.fontSize=(16*FS[fsIdx])+'px';
+  const l=D.getElementById('kitui-fslabel'); if(l)l.textContent=FSNAME[fsIdx];
+  set('fs',fsIdx);
+}
+
+/* =============================================================================
+   3) แถบเครื่องมือ
+   ============================================================================= */
+const subj=(D.body.getAttribute('data-subject')||'').toLowerCase();
+/* หลาย widget ไม่ได้ใส่ data-subject ที่ <body> → เดาจากโฟลเดอร์ที่ไฟล์อยู่ด้วย */
+const inPath=/\/(physics|math|chemist)\//i.test(decodeURIComponent(location.pathname));
+const tAttr=D.body.getAttribute('data-tools');
+const wantTools = tAttr!=null ? tAttr.toLowerCase()
+                : ((['math','physics','chem'].includes(subj) || inPath) ? 'pen,calc' : '');
+const hasPen  = wantTools.includes('pen');
+const hasCalc = wantTools.includes('calc');
+
+/* ปุ่มกลับหน้าหลัก — โผล่เฉพาะตอนเปิดจากเว็บห้องติว (พาธมี /app/ อยู่)
+   เปิดไฟล์จากเครื่องตรง ๆ จะไม่มีปุ่มนี้ เพราะไม่มีหน้าหลักให้กลับ ลิงก์จะเสียเปล่า ๆ */
+const homeHref = (()=>{
+  const attr = D.body.getAttribute('data-home');     /* หน้าไหนไม่ได้อยู่ใต้ /app/ ให้ระบุเองได้ */
+  if(attr) return attr;
+  try{
+    const p = decodeURIComponent(location.pathname);
+    const i = p.indexOf('/app/');
+    return i < 0 ? null : p.slice(0, i+1) + 'index.html';
+  }catch(e){ return null; }
+})();
+
+const bar=el('div'); bar.id='kitui-bar';
+bar.innerHTML =
+  `<button id="kitui-grip" title="ย่อ/ขยายแถบเครื่องมือ">⚙️</button>`+
+  (homeHref ? `<button id="kitui-home" title="กลับหน้าหลัก">🏠</button><span class="kitui-sep"></span>` : '')+
+  (themeLock ? '' : `<button id="kitui-theme" title="สลับโหมดมืด/สว่าง">🌙</button><span class="kitui-sep"></span>`)+
+  `<button id="kitui-fsdown" title="ตัวหนังสือเล็กลง">A−</button>`+
+  `<span class="kitui-fs" id="kitui-fslabel">ปกติ</span>`+
+  `<button id="kitui-fsup" title="ตัวหนังสือใหญ่ขึ้น">A+</button>`+
+  (hasPen ? `<span class="kitui-sep"></span><button id="kitui-penbtn" title="ที่ทด (เขียนด้วยปากกา)">✏️</button>`:'')+
+  (hasCalc? `<button id="kitui-calcbtn" title="เครื่องคิดเลขวิทยาศาสตร์">🧮</button>`:'');
+D.body.appendChild(bar);
+
+if(!themeLock) D.getElementById('kitui-theme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();};
+D.getElementById('kitui-fsup').onclick=()=>{if(fsIdx<4){fsIdx++;applyFS();}};
+D.getElementById('kitui-fsdown').onclick=()=>{if(fsIdx>0){fsIdx--;applyFS();}};
+D.getElementById('kitui-grip').onclick=()=>bar.classList.toggle('hidden');
+if(homeHref) D.getElementById('kitui-home').onclick=()=>{ location.href=homeHref; };
+
+/* ปุ่มกลับแบบลอยมุมซ้ายบน — มีคำว่า "กลับ" เต็ม ๆ ไม่ใช่ไอคอนเปล่า
+   (ของเดิมเป็น 🏠 เล็ก ๆ ปนอยู่ในแถบมุมขวาล่าง เพื่อนหาไม่เจอเลยไม่กด) */
+if(homeHref){
+  const back=el('button'); back.id='kitui-back';
+  back.type='button'; back.title='กลับหน้ารวมวิชา';
+  back.innerHTML='<span class="ar">←</span><span>กลับ</span>';
+  back.onclick=()=>{ location.href=homeHref; };
+  const nav=el('div'); nav.id='kitui-nav';
+  nav.appendChild(back);
+
+  /* ปุ่มถาม AI — เจ้าของทักว่าไม่มีใครย้อนกลับไปหน้ารวมเพื่อกดถาม ต้องถามจากหน้าที่เรียนอยู่ได้เลย
+     ส่งวิชาของหน้านี้ไปด้วย (?s=) หน้าถามจะได้เลือกวิชาให้เอง ไม่ต้องมากดซ้ำ
+     v3.7: site/ask-panel.js จะมาดักปุ่มนี้ให้เปิดเป็น "แผงข้าง" แทนการเด้งออกจากหน้า
+     ถ้าไฟล์นั้นโหลดไม่ได้ ปุ่มก็ยังเป็นลิงก์ธรรมดาใช้ได้เหมือนเดิม (ไม่พังทั้งคู่) */
+  const onAsk = /(^|\/)ask\.html$/.test(location.pathname);
+  if(!onAsk){
+    const subj = D.body.getAttribute('data-subject') || '';
+    const a=el('a'); a.id='kitui-ask';
+    /* ส่งหน้าปัจจุบันไปด้วย หน้าถามจะได้ทำปุ่มกลับให้ย้อนมาที่หน้านี้ ไม่ใช่เด้งไปหน้ารวม */
+    const q=[];
+    if(subj) q.push('s='+encodeURIComponent(subj));
+    q.push('from='+encodeURIComponent(location.pathname));
+    a.href = homeHref.replace(/index\.html$/,'ask.html') + '?' + q.join('&');
+    a.title='ถาม AI เรื่องที่กำลังอ่านอยู่';
+    a.innerHTML='<span class="ar">🔎</span><span>ถาม AI</span>';
+    nav.appendChild(a);
+  }
+  const tb=el('div'); tb.id='kitui-topbg'; D.body.appendChild(tb);
+  D.body.appendChild(nav);
+  D.body.classList.add('kitui-hasback');
+
+  /* ปุ่ม 💬 ส่งความเห็น — เก็บโค้ดไว้ที่ site/feedback.js ไฟล์เดียว ไม่ฝังซ้ำใน 200 กว่าไฟล์
+     ⚠️ เดิมคิดจาก homeHref โดยสมมติว่าลงท้าย index.html เสมอ (ตัด 10 ตัว)
+        แต่หน้า ask.html ที่มากับ ?from= จะตั้ง data-home เป็น "พาธของหน้าที่มา" ซึ่งไม่ได้ลงท้ายแบบนั้น
+        ตัด 10 ตัวจึงได้พาธเพี้ยน กลายเป็น ".../ชื่อไฟล์.hfeedback.js" แล้วสคริปต์โหลดไม่ขึ้นเงียบ ๆ
+        (เจอ 2026-09-05 ตอนทำแผงถาม AI) → คิดรากเว็บจาก location เองแทน ไม่พึ่ง data-home */
+  const rootURL = (function(){
+    try{
+      const p = decodeURIComponent(location.pathname);
+      const i = p.indexOf('/app/');
+      if(i >= 0) return p.slice(0, i+1);            /* หน้าเรียนใต้ /app/ -> รากเว็บ */
+    }catch(e){}
+    return location.pathname.replace(/[^/]*$/, '');  /* หน้าอื่น (เช่น ask.html ที่ราก) */
+  })();
+  /* ask-panel.js ไว้หน้าสุด จะได้ผูกปุ่ม "ถาม AI" ให้เปิดแผงได้เร็วที่สุด
+     ถ้าผู้ใช้กดก่อนสคริปต์มาถึง ปุ่มก็ยังเป็นลิงก์ธรรมดา เด้งไปหน้าถามเต็มจอ ไม่พัง */
+  /* ต่อ ?v=<เวอร์ชัน KIT UI> ท้ายชื่อไฟล์ — ไม่งั้นเบราว์เซอร์เสิร์ฟไฟล์เก่าจากแคช
+     เจอ 2026-09-07: อัปเดต feedback.js เป็น 2.1 แล้ว แต่หน้าเว็บยังได้ 1.0 อยู่
+     เพราะสคริปต์ตัวที่ KIT UI โหลด (ไม่มี ?v=) ชิงทำงานก่อน แล้วตัวที่มี ?v= ก็ถูกกันด้วย
+     ยามกันโหลดซ้ำ (if(window.__FB__) return) -> ของใหม่ไม่มีวันได้ทำงานเลย */
+  ['ask-panel.js','feedback.js','tour.js'].forEach(function(n){
+    const s=el('script'); s.src=rootURL+n+'?v='+window.__KITUI__; s.defer=true; D.body.appendChild(s);
+  });
+}
+applyTheme(); applyFS();
+
+/* ปิดแผงด้วยปุ่ม Esc */
+D.addEventListener('keydown',e=>{ if(e.key==='Escape') D.querySelectorAll('.kitui-sheet.open').forEach(s=>s.classList.remove('open')); });
+
+/* ลากหัวแผงเพื่อปรับความสูง */
+function makeResizable(sheet){
+  const head=sheet.querySelector('.kitui-head'); let y0=0,h0=0,drag=false;
+  head.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    drag=true;y0=e.clientY;h0=sheet.getBoundingClientRect().height;head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const h=Math.min(innerHeight*.95,Math.max(180,h0+(y0-e.clientY)));
+    sheet.classList.remove('full'); sheet.style.height=h+'px';
+    if(sheet.id==='kitui-pad') fitPad();
+  });
+  head.addEventListener('pointerup',e=>{drag=false;try{head.releasePointerCapture(e.pointerId)}catch(x){}});
+}
+
+/* =============================================================================
+   4) ที่ทด — ปากกา / ปากกาเน้น / ยางลบ  หลายหน้า  เซฟอัตโนมัติ
+   ============================================================================= */
+let pad,padCv,padCx,pages=[[]],pg=0,undone=[],histo=[];
+let tool='pen',color='#111827',width=2.4,penSeen=0;
+const COLORS=['#111827','#2563eb','#dc2626','#16a34a','#f59e0b'];
+const PADKEY='pad-'+location.pathname.split('/').pop();
+
+function buildPad(){
+  pad=el('div','kitui-sheet'); pad.id='kitui-pad';
+  pad.innerHTML=
+   `<div class="kitui-head">
+      <b>✏️ ที่ทด</b>
+      <button data-t="pen" class="on">🖊️</button>
+      <button data-t="hl">🖍️</button>
+      <button data-t="er">🧽</button>
+      ${COLORS.map((c,i)=>`<button class="kitui-sw${i===0?' on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}
+      <button data-w="1.2">เส้นบาง</button><button data-w="2.4" class="on">กลาง</button><button data-w="4.5">หนา</button>
+      <span class="kitui-spacer"></span>
+      <button id="kitui-undo">↶</button><button id="kitui-redo">↷</button>
+      <button id="kitui-pgprev">‹</button><span id="kitui-pgnum" style="font-size:.82rem;font-weight:700">1/1</span><button id="kitui-pgnext">›</button>
+      <button id="kitui-pgadd">+ หน้า</button>
+      <button id="kitui-clear">ล้างหน้านี้</button>
+      <button id="kitui-full">⛶</button>
+      <button id="kitui-padclose">✕</button>
+    </div>
+    <div class="kitui-padwrap"><canvas></canvas></div>`;
+  D.body.appendChild(pad);
+  padCv=pad.querySelector('canvas'); padCx=padCv.getContext('2d');
+  makeResizable(pad);
+
+  pad.querySelector('.kitui-head').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    if(b.dataset.t){tool=b.dataset.t;pad.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));}
+    if(b.dataset.c){color=b.dataset.c;pad.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));}
+    if(b.dataset.w){width=+b.dataset.w;pad.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));}
+  });
+  D.getElementById('kitui-undo').onclick=()=>{ if(histo.length){ undone.push(pages[pg]); pages[pg]=histo.pop(); draw(); save(); } };
+  D.getElementById('kitui-redo').onclick=()=>{ if(undone.length){ histo.push(pages[pg]); pages[pg]=undone.pop(); draw(); save(); } };
+  D.getElementById('kitui-clear').onclick=()=>{ snap(); pages[pg]=[]; draw(); save(); };
+  D.getElementById('kitui-pgadd').onclick=()=>{ pages.splice(pg+1,0,[]); pg++; histo=[];undone=[]; draw(); save(); };
+  D.getElementById('kitui-pgprev').onclick=()=>{ if(pg>0){pg--;histo=[];undone=[];draw();} };
+  D.getElementById('kitui-pgnext').onclick=()=>{ if(pg<pages.length-1){pg++;histo=[];undone=[];draw();} };
+  D.getElementById('kitui-full').onclick=()=>{ pad.classList.toggle('full'); pad.style.height=''; fitPad(); };
+  D.getElementById('kitui-padclose').onclick=()=>pad.classList.remove('open');
+
+  /* ---- วาด ---- */
+  let cur=null;
+  padCv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='pen') penSeen=Date.now();
+    if(e.pointerType==='touch' && Date.now()-penSeen<1500) return;   /* กันฝ่ามือแตะตอนใช้สไตลัส */
+    const p=pt(e);
+    if(tool==='er'){ snap(); erase(p); return; }
+    snap();
+    cur={c:color,w:width,hl:tool==='hl',pts:[p]};
+    pages[pg].push(cur); draw();
+    try{ padCv.setPointerCapture(e.pointerId); }catch(x){}  /* บางเบราว์เซอร์/ปากกาโยน error ตรงนี้ ห้ามให้ล้มทั้งเส้น */
+  });
+  padCv.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch' && Date.now()-penSeen<1500) return;
+    if(tool==='er'&&e.buttons){ erase(pt(e)); return; }
+    if(!cur||!e.buttons)return;
+    /* getCoalescedEvents ให้ลายลื่นขึ้นตอนลากเร็ว แต่บางกรณีคืนอาร์เรย์ว่าง → ต้อง fallback ไม่งั้นเส้นหาย */
+    let evs=[e];
+    if(e.getCoalescedEvents){ const c=e.getCoalescedEvents(); if(c&&c.length) evs=c; }
+    evs.forEach(ev=>cur.pts.push(pt(ev)));
+    draw();
+  });
+  const end=()=>{ if(cur){cur=null;save();} };
+  padCv.addEventListener('pointerup',end); padCv.addEventListener('pointercancel',end);
+  padCv.addEventListener('pointerleave',end);
+
+  addEventListener('resize',()=>{ if(pad.classList.contains('open')) fitPad(); });
+  D.addEventListener('kitui-theme',()=>draw());   /* สลับธีมแล้ววาดลายใหม่ เส้นดำ<->ขาวตามพื้น */
+  load(); fitPad();
+}
+function pt(e){
+  const r=padCv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height,
+          p:(e.pointerType==='pen'&&e.pressure>0)?e.pressure:0.5};   /* เก็บเป็นสัดส่วน 0-1 → resize แล้วลายไม่เพี้ยน */
+}
+function snap(){ histo.push(pages[pg].slice()); if(histo.length>60)histo.shift(); undone=[]; }
+function erase(p){
+  const r=padCv.getBoundingClientRect(), rad=18/r.width;
+  const keep=pages[pg].filter(s=>!s.pts.some(q=>Math.hypot(q.x-p.x,(q.y-p.y)*(r.height/r.width))<rad));
+  if(keep.length!==pages[pg].length){ pages[pg]=keep; draw(); save(); }
+}
+function fitPad(){
+  const w=pad.querySelector('.kitui-padwrap').clientWidth, h=pad.querySelector('.kitui-padwrap').clientHeight;
+  const dpr=Math.min(devicePixelRatio||1,2.5);
+  padCv.width=Math.max(1,w*dpr); padCv.height=Math.max(1,h*dpr);
+  draw();
+}
+function draw(){
+  const W=padCv.width,H=padCv.height,dpr=Math.min(devicePixelRatio||1,2.5);
+  padCx.clearRect(0,0,W,H);
+  /* เส้นตารางจาง ๆ ให้เขียนตรง */
+  const dark=R.getAttribute('data-theme')==='dark';
+  padCx.strokeStyle=dark?'rgba(148,163,184,.14)':'rgba(100,116,139,.13)'; padCx.lineWidth=1;
+  for(let y=28*dpr;y<H;y+=28*dpr){padCx.beginPath();padCx.moveTo(0,y);padCx.lineTo(W,y);padCx.stroke();}
+  padCx.lineCap='round'; padCx.lineJoin='round';
+  pages[pg].forEach(s=>{
+    padCx.globalAlpha=s.hl?0.32:1;
+    padCx.strokeStyle=(dark&&s.c==='#111827')?'#e5e9f0':s.c;
+    for(let i=1;i<s.pts.length;i++){
+      const a=s.pts[i-1],b=s.pts[i];
+      padCx.lineWidth=(s.hl?s.w*4:s.w*(0.55+b.p))*dpr;
+      padCx.beginPath(); padCx.moveTo(a.x*W,a.y*H); padCx.lineTo(b.x*W,b.y*H); padCx.stroke();
+    }
+    if(s.pts.length===1){ /* จุดเดียว */
+      padCx.fillStyle=padCx.strokeStyle; padCx.beginPath();
+      padCx.arc(s.pts[0].x*W,s.pts[0].y*H,(s.hl?s.w*2:s.w)*dpr,0,7); padCx.fill();
+    }
+  });
+  padCx.globalAlpha=1;
+  const n=D.getElementById('kitui-pgnum'); if(n)n.textContent=(pg+1)+'/'+pages.length;
+}
+function save(){ try{ localStorage.setItem('kitui-'+PADKEY, JSON.stringify(pages)); }catch(e){} }
+function load(){
+  try{ const j=JSON.parse(localStorage.getItem('kitui-'+PADKEY)); if(Array.isArray(j)&&j.length){pages=j;pg=0;} }catch(e){}
+}
+
+if(hasPen){
+  buildPad();
+  D.getElementById('kitui-penbtn').onclick=()=>{
+    const o=pad.classList.toggle('open');
+    D.getElementById('kitui-penbtn').classList.toggle('on',o);
+    if(o) fitPad();
+  };
+}
+
+/* =============================================================================
+   5) เครื่องคิดเลขวิทยาศาสตร์  (tokenizer → shunting-yard → RPN  ไม่ใช้ eval)
+   ============================================================================= */
+const FN={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,ln:1,log:1,sqrt:1,abs:1,exp:1};
+const PREC={'+':1,'-':1,'*':2,'/':2,'^':4,'u-':3};
+function tokenize(s){
+  s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/√/g,'sqrt').replace(/π/g,'PI');
+  const out=[]; const re=/(\d+\.?\d*|\.\d+|[A-Za-z]+|\*\*|[+\-*/^%!()])/g; let m;
+  while((m=re.exec(s))) out.push(m[1]);
+  return out;
+}
+function toRPN(tk){
+  const out=[],op=[]; let prev=null;
+  for(let t of tk){
+    if(t==='**')t='^';
+    if(/^[\d.]+$/.test(t)){ out.push(parseFloat(t)); }
+    else if(t==='PI'){ out.push(Math.PI); }
+    else if(t==='e'||t==='E'){ out.push(Math.E); }
+    else if(t==='ANS'){ out.push(ANS); }
+    else if(FN[t]){ op.push(t); }
+    else if(t==='('){ op.push(t); }
+    else if(t===')'){
+      while(op.length&&op[op.length-1]!=='(') out.push(op.pop());
+      if(!op.length) throw 0; op.pop();
+      if(op.length&&FN[op[op.length-1]]) out.push(op.pop());
+    }
+    else if(t==='!'||t==='%'){ out.push(t==='!'?'fact':'pct'); }
+    else if('+-*/^'.includes(t)){
+      let o=t;
+      const unary = (prev===null||prev==='('||'+-*/^'.includes(prev));
+      if(t==='-'&&unary) o='u-';
+      else if(t==='+'&&unary){ prev=t; continue; }
+      while(op.length){
+        const top=op[op.length-1];
+        if(top==='('||FN[top])break;
+        const rightAssoc=(o==='^'||o==='u-');
+        if(PREC[top]>PREC[o] || (PREC[top]===PREC[o]&&!rightAssoc)) out.push(op.pop()); else break;
+      }
+      op.push(o);
+    }
+    else throw 0;
+    prev=t;
+  }
+  while(op.length){ const o=op.pop(); if(o==='(')throw 0; out.push(o); }
+  return out;
+}
+function evalRPN(rpn,deg){
+  const st=[], D2R=deg?Math.PI/180:1, R2D=deg?180/Math.PI:1;
+  const pop=()=>{ if(!st.length)throw 0; return st.pop(); };
+  for(const t of rpn){
+    if(typeof t==='number'){ st.push(t); continue; }
+    if(t==='fact'){ const n=pop(); if(n<0||n>170||n!==Math.floor(n))throw 0; let r=1; for(let i=2;i<=n;i++)r*=i; st.push(r); continue; }
+    if(t==='pct'){ st.push(pop()/100); continue; }
+    if(t==='u-'){ st.push(-pop()); continue; }
+    if(FN[t]){
+      const a=pop();
+      st.push( t==='sin'?Math.sin(a*D2R) : t==='cos'?Math.cos(a*D2R) : t==='tan'?Math.tan(a*D2R)
+             : t==='asin'?Math.asin(a)*R2D : t==='acos'?Math.acos(a)*R2D : t==='atan'?Math.atan(a)*R2D
+             : t==='ln'?Math.log(a) : t==='log'?Math.log10(a) : t==='sqrt'?Math.sqrt(a)
+             : t==='abs'?Math.abs(a) : Math.exp(a) );
+      continue;
+    }
+    const b=pop(),a=pop();
+    st.push( t==='+'?a+b : t==='-'?a-b : t==='*'?a*b : t==='/'?a/b : Math.pow(a,b) );
+  }
+  if(st.length!==1) throw 0;
+  return st[0];
+}
+function calc(src,deg){ return evalRPN(toRPN(tokenize(src)),deg); }
+
+let ANS=0, expr='', calcSheet, isDeg=true;
+const KEYS=[
+ ['DEG','deg','fn'],['(','(',''],[')',')',''],['⌫','del','del'],['AC','ac','del'],
+ ['sin','sin(','fn'],['cos','cos(','fn'],['tan','tan(','fn'],['π','π','fn'],['÷','÷','op'],
+ ['sin⁻¹','asin(','fn'],['cos⁻¹','acos(','fn'],['tan⁻¹','atan(','fn'],['e','e','fn'],['×','×','op'],
+ ['ln','ln(','fn'],['log','log(','fn'],['√','√(','fn'],['xʸ','^','fn'],['−','−','op'],
+ ['7','7',''],['8','8',''],['9','9',''],['x!','!','fn'],['+','+','op'],
+ ['4','4',''],['5','5',''],['6','6',''],['%','%','fn'],['ANS','ANS','fn'],
+ ['1','1',''],['2','2',''],['3','3',''],['.','.',''],['=','eq','eq'],
+ ['0','0','w3'],['x²','^2','fn']
+];
+function buildCalc(){
+  calcSheet=el('div','kitui-sheet'); calcSheet.id='kitui-calc';
+  calcSheet.innerHTML=
+   `<div class="kitui-head"><b>🧮 เครื่องคิดเลขวิทยาศาสตร์</b><span class="kitui-spacer"></span>
+      <button id="kitui-calcclose">✕</button></div>
+    <div class="kitui-disp"><div class="ex" id="kitui-ex">&nbsp;</div><div class="rs" id="kitui-rs">0</div></div>
+    <div class="kitui-keys" id="kitui-keys">
+      ${KEYS.map(k=>`<button class="${k[2]}" data-k="${k[1].replace(/"/g,'&quot;')}">${k[0]}</button>`).join('')}
+    </div>`;
+  D.body.appendChild(calcSheet);
+  D.getElementById('kitui-calcclose').onclick=()=>calcSheet.classList.remove('open');
+  const ex=D.getElementById('kitui-ex'), rs=D.getElementById('kitui-rs');
+  const show=()=>{ ex.textContent=expr||' ';
+    try{ rs.textContent = expr? fmt(calc(expr,isDeg)) : '0'; rs.style.opacity=.62; }
+    catch(e){ rs.style.opacity=.35; }
+  };
+  D.getElementById('kitui-keys').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return; const k=b.dataset.k;
+    if(k==='ac'){ expr=''; rs.textContent='0'; ex.textContent=' '; return; }
+    if(k==='del'){ expr=expr.slice(0,-1); show(); return; }
+    if(k==='deg'){ isDeg=!isDeg; b.textContent=isDeg?'DEG':'RAD'; b.classList.toggle('on',!isDeg); show(); return; }
+    if(k==='eq'){
+      rs.style.opacity=1;
+      try{
+        const v=calc(expr,isDeg);
+        if(Number.isNaN(v)){ rs.textContent='ไม่นิยาม (โดเมนไม่ถูก)'; return; }
+        if(!isFinite(v)){ rs.textContent='หารด้วย 0 ไม่ได้'; return; }
+        ANS=v; ex.textContent=expr+' ='; rs.textContent=fmt(v); expr=String(v);
+      }catch(err){ rs.textContent='รูปแบบไม่ถูกต้อง'; }
+      return;
+    }
+    expr+=k; show();
+  });
+}
+function fmt(v){
+  if(!isFinite(v)) return v>0?'∞':(v<0?'-∞':'ไม่นิยาม');
+  if(Math.abs(v)>=1e12||(Math.abs(v)<1e-9&&v!==0)) return v.toExponential(8).replace(/e/,'×10^');
+  return String(Math.round(v*1e10)/1e10);
+}
+if(hasCalc){
+  buildCalc();
+  D.getElementById('kitui-calcbtn').onclick=()=>{
+    const o=calcSheet.classList.toggle('open');
+    D.getElementById('kitui-calcbtn').classList.toggle('on',o);
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ปุ่ม "ข้อต่อไป" ที่เพิ่งโผล่ ต้องเลื่อนมาให้เห็นเอง
+   ---------------------------------------------------------------------------
+   เจอ 2026-09-07: เจ้าของแจ้งว่า **เพื่อนหลายคนทำข้อสอบไทยในเว็บไม่ได้ทั้งชุด**
+   อาการ "กดตอบแล้วไม่ไป"
+
+   ต้นเหตุ (วัดจริงบนจอ 360x640 ซึ่งเป็นขนาดมือถือที่พบบ่อย):
+     พอกดตัวเลือก คำอธิบายเฉลยยาว ~200px ถูกแทรกเข้ามา ดันปุ่ม "ข้อถัดไป →"
+     ลงไปอยู่ที่ y=711 ขณะที่จอสูงแค่ 640  ->  **ปุ่มอยู่นอกจอสนิท**
+     ผู้ใช้เห็นแค่เฉลยโผล่มา ไม่มีอะไรบอกว่ายังมีปุ่มอยู่ข้างล่าง เลยนึกว่าเว็บค้าง
+     (ยิ่งเมื่อวานเปลี่ยนจาก "เด้งเอง" เป็น "กดเอง" อาการนี้ยิ่งชัด)
+
+   แก้ที่นี่ที่เดียวเพราะหน้าข้อสอบแต่ละหน้าเขียนคนละแบบ ตามแก้ทีละไฟล์แล้วหลุดแน่
+   ทำงานกับปุ่ม/ลิงก์ที่ข้อความมีคำว่า "ข้อต่อไป" หรือ "ข้อถัดไป" เท่านั้น
+   และจะเลื่อน **หลังผู้ใช้แตะหน้าจอแล้วเท่านั้น** จะได้ไม่มีการเลื่อนเองตอนเปิดหน้า
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  /* 2026-09-09 หน้า EAP เปลี่ยนเป็นภาษาอังกฤษล้วน ปุ่มเลยเขียนว่า "Next question"
+     ถ้าจับแต่คำไทย ปุ่มบนหน้าอังกฤษจะหลุดนอกจอแล้วไม่มีอะไรเลื่อนให้ = อาการ "เว็บค้าง" เดิมกลับมา */
+  const NEXT_RE = /ข้อ\s*(ต่อ|ถัด)ไป|\bnext\s+(question|item)\b/i;
+  let interacted = false;
+  const seen = new WeakSet();
+
+  function isVisible(el){
+    return el.offsetParent !== null && el.getBoundingClientRect().height > 0;
+  }
+  function bringIntoView(el){
+    const r = el.getBoundingClientRect();
+    const bar = D.getElementById('kitui-bar');
+    /* กันไม่ให้ปุ่มไปหลบอยู่ใต้แถบเครื่องมือลอยด้านล่าง */
+    const barH = bar ? bar.getBoundingClientRect().height + 14 : 14;
+    if (r.top >= 0 && r.bottom <= innerHeight - barH) return;   /* เห็นอยู่แล้ว ไม่ต้องขยับ */
+    try { el.scrollIntoView({block:'center', behavior:'smooth'}); }
+    catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+  }
+  function scan(){
+    D.querySelectorAll('button,a').forEach(function(el){
+      if(!NEXT_RE.test(el.textContent || '')) return;
+      if(!isVisible(el)){ seen.delete(el); return; }   /* ซ่อนแล้ว -> รอบหน้าถือว่า "เพิ่งโผล่" */
+      if(seen.has(el)) return;
+      seen.add(el);
+      if(interacted) bringIntoView(el);
+    });
+  }
+  let t = 0;
+  const mo = new MutationObserver(function(){ clearTimeout(t); t = setTimeout(scan, 90); });
+  try{
+    mo.observe(D.body, {childList:true, subtree:true, attributes:true,
+                        attributeFilter:['style','class','hidden']});
+  }catch(e){}
+  D.addEventListener('click', function(){ interacted = true; setTimeout(scan, 140); }, true);
+  setTimeout(scan, 600);      /* จับสถานะตั้งต้น แต่ยังไม่เลื่อน เพราะ interacted ยัง false */
+})();
+
+})();
+
+</script>
+<!--/KIT-UI-->
+</body>
+</html>
