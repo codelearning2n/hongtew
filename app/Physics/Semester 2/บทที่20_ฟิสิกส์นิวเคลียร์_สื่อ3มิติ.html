@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ฟิสิกส์นิวเคลียร์ 3 มิติ — เห็นระดับอนุภาค</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:'Sarabun','Noto Sans Thai',system-ui,-apple-system,sans-serif;
+  --bg:#eef2f7;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--card:#fff;--soft:#f8fafc;
+  --shadow:0 1px 4px rgba(15,23,42,.08);
+  --ok:#059669;--bad:#dc2626;
+  --warn-bg:#fff7ed;--warn-bd:#f97316;--tip-bg:#ecfdf5;--tip-bd:#10b981;
+  --info-bg:#eff6ff;--info-bd:#3b82f6;
+  --radius:14px;--radius-sm:10px;--radius-pill:999px;
+  --accent:#4f46e5;--accent-head:#312e81;--accent-ink:#3730a3;--accent-soft:#eef2ff;
+  --accent-bd:#c7d2fe;--accent-chip:#e0e7ff;--accent-ghost:#a5b4fc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 70px}
+header h1{font-size:1.6rem;margin:.2em 0 .3em;color:var(--accent-head);line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chip{background:var(--accent-chip);color:var(--accent-ink);font-size:.78rem;font-weight:600;padding:4px 11px;border-radius:var(--radius-pill)}
+.chip.hot{background:#fee2e2;color:#b91c1c}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:9px 0;position:sticky;top:0;background:var(--bg);z-index:30;-webkit-overflow-scrolling:touch}
+.tab-btn{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--muted);font-family:inherit;font-size:.9rem;font-weight:600;padding:8px 15px;border-radius:var(--radius-pill);cursor:pointer}
+.tab-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab{display:none}.tab.show{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 17px;margin:13px 0;box-shadow:var(--shadow)}
+.card h2{font-size:1.14rem;margin:0 0 .4em;color:var(--accent-head)}
+.card h3{font-size:1rem;margin:1em 0 .35em;color:var(--accent-ink)}
+.sub{color:var(--muted);font-size:.9rem;margin:-.2em 0 .7em}
+.formula{display:inline-block;background:var(--accent-soft);border:1px solid var(--accent-bd);color:var(--accent-ink);font-weight:700;padding:5px 12px;border-radius:var(--radius-sm);margin:3px 0}
+.warn{background:var(--warn-bg);border-left:4px solid var(--warn-bd);padding:10px 13px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:10px 0;font-size:.93rem}
+.tip{background:var(--tip-bg);border-left:4px solid var(--tip-bd);padding:10px 13px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:10px 0;font-size:.93rem}
+.info{background:var(--info-bg);border-left:4px solid var(--info-bd);padding:10px 13px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:10px 0;font-size:.93rem}
+.btn{background:var(--accent);color:#fff;border:0;font-family:inherit;font-size:.9rem;font-weight:600;padding:8px 15px;border-radius:var(--radius-pill);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent-ink);border:1px solid var(--accent-ghost)}
+.btn.small{font-size:.82rem;padding:6px 12px}
+.btn.green{background:var(--ok)}.btn.red{background:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.stage{position:relative}
+canvas{width:100%;display:block;background:#0b1220;border-radius:var(--radius-sm);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.hint3d{position:absolute;right:10px;top:9px;background:rgba(15,23,42,.72);color:#cbd5e1;font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:999px;pointer-events:none}
+.svg-box{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px;margin:10px 0}
+.svg-box canvas{background:#0b1220;cursor:default}
+.slider-row{display:flex;align-items:center;gap:10px;margin:9px 0;flex-wrap:wrap}
+.slider-row label{font-size:.9rem;font-weight:600;min-width:150px}
+input[type=range]{flex:1;min-width:150px;accent-color:var(--accent)}
+.slider-val{font-weight:700;color:var(--accent-ink);min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.86rem;margin:9px 0}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:13px;height:13px;border-radius:50%;display:inline-block}
+.readout{display:flex;flex-wrap:wrap;gap:9px;margin:9px 0}
+.readout div{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:7px 12px;font-size:.88rem}
+.readout b{display:block;font-size:1.18rem;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.tbl th{background:var(--accent-soft);color:var(--accent-ink)}
+.dose{display:grid;grid-template-columns:92px 1fr;gap:7px 10px;align-items:center;font-size:.86rem;margin:10px 0}
+.dose .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.dose .bar{height:16px;border-radius:5px}
+.dose .t{color:var(--muted);font-size:.82rem;margin-top:2px}
+.sm-group{margin:12px 0 5px;font-weight:700;font-size:.9rem;color:var(--accent-ink)}
+.sm-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.pc{border:1px solid var(--line);border-radius:var(--radius-sm);padding:7px 5px;text-align:center;cursor:pointer;background:var(--card);font-family:inherit;color:var(--ink)}
+.pc b{display:block;font-size:1.3rem;line-height:1.25}
+.pc span{display:block;font-size:.74rem;color:var(--muted);line-height:1.3}
+.pc.q{border-top:4px solid #f97316}.pc.l{border-top:4px solid #06b6d4}
+.pc.f{border-top:4px solid #8b5cf6}.pc.h{border-top:4px solid #eab308}
+.pc.on{outline:2px solid var(--accent);outline-offset:1px}
+/* เลขมวลบน เลขอะตอมล่าง ใช้เลขปกติย่อขนาด (Sarabun มีแค่ ¹²³ ตัวอื่นไปหยิบฟอนต์สำรอง ความสูงเลยไม่เท่ากัน) */
+.nz{display:inline-flex;flex-direction:column;align-items:flex-end;vertical-align:middle;font-size:.66em;line-height:1.05;margin-right:.1em}
+.nz sup,.nz sub{font-size:1em;line-height:1.05;vertical-align:baseline}
+.nu{font-size:.68em;line-height:0}
+@media(max-width:620px){.slider-row label{min-width:120px}}
+</style>
+</head>
+<body data-subject="physics">
+<div class="wrap">
+<header>
+  <h1>ฟิสิกส์นิวเคลียร์ 3 มิติ — เห็นกันระดับอนุภาค</h1>
+  <div class="chips">
+    <span class="chip">บทที่ 20</span>
+    <span class="chip">PEC9 + สสวท เล่ม 6</span>
+    <span class="chip hot">ลากหมุนดูได้ทุกฉาก</span>
+  </div>
+  <p class="sub">ทุกฉากวาดอนุภาคทีละตัวในปริภูมิ 3 มิติ · <b>ลากเมาส์หรือนิ้วเพื่อหมุน</b> ·
+  ตัวเลขบนจอคำนวณจากสิ่งที่เห็นจริง ไม่ได้ตั้งค่าไว้ล่วงหน้า</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn on" data-tab="t1">🧱 สร้างนิวเคลียส</button>
+  <button class="tab-btn" data-tab="t2">☢️ รังสี 3 ชนิด</button>
+  <button class="tab-btn" data-tab="t3">⏳ ครึ่งชีวิต</button>
+  <button class="tab-btn" data-tab="t4">💥 ฟิชชัน ลูกโซ่</button>
+  <button class="tab-btn" data-tab="t5">⚖️ มวลพร่อง</button>
+  <button class="tab-btn" data-tab="t6">🩺 ใช้รังสี &amp; ป้องกัน</button>
+  <button class="tab-btn" data-tab="t7">⚛️ ฟิสิกส์อนุภาค</button>
+</div>
+
+<section class="tab show" id="t1">
+<div class="card">
+  <h2>🧱 ประกอบนิวเคลียสเอง แล้วหมุนดูรอบตัว</h2>
+  <p class="sub">กดเพิ่ม/ลดอนุภาค แล้วสังเกตว่า A, Z และชื่อธาตุเปลี่ยนตามอะไร</p>
+  <div class="stage"><canvas id="c1" height="360"></canvas><span class="hint3d">ลากเพื่อหมุน</span></div>
+  <div class="legend">
+    <span><i class="dot" style="background:#e11d48"></i> โปรตอน (p) ประจุ +1</span>
+    <span><i class="dot" style="background:#64748b"></i> นิวตรอน (n) ประจุ 0</span>
+    <span><i class="dot" style="background:#0ea5e9"></i> อิเล็กตรอน (e) ประจุ −1</span>
+  </div>
+  <div class="row">
+    <button class="btn small" data-add="p">+ โปรตอน</button>
+    <button class="btn small ghost" data-sub="p">− โปรตอน</button>
+    <button class="btn small" data-add="n">+ นิวตรอน</button>
+    <button class="btn small ghost" data-sub="n">− นิวตรอน</button>
+    <button class="btn small" data-add="e">+ อิเล็กตรอน</button>
+    <button class="btn small ghost" data-sub="e">− อิเล็กตรอน</button>
+  </div>
+  <div class="row">
+    <button class="btn small green" data-preset="4,2,2"><span class="nz"><sup>4</sup><sub>2</sub></span>He (แอลฟา)</button>
+    <button class="btn small green" data-preset="7,3,3"><span class="nz"><sup>7</sup><sub>3</sub></span>Li</button>
+    <button class="btn small green" data-preset="12,6,6"><span class="nz"><sup>12</sup><sub>6</sub></span>C</button>
+    <button class="btn small green" data-preset="23,11,11"><span class="nz"><sup>23</sup><sub>11</sub></span>Na</button>
+    <button class="btn small ghost" id="spin1">⏯ หมุนอัตโนมัติ</button>
+  </div>
+  <div class="readout" id="r1"></div>
+  <div class="info" id="sym1"></div>
+  <div class="tip">
+    <b>สามสูตรที่ออกสอบแน่ — พิสูจน์กับหน้านี้ได้เลย</b><br>
+    <span class="formula">จำนวน p = Z</span> <span class="formula">จำนวน n = A − Z</span>
+    <span class="formula">จำนวน e = Z − K</span><br>
+    K คือประจุรวมของอะตอม · ลองกด "− อิเล็กตรอน" ประจุจะเป็นบวก
+  </div>
+  <div class="warn">
+    <b>นิวคลีออน = โปรตอน + นิวตรอน เท่านั้น</b> ไม่นับอิเล็กตรอน
+    เพราะงั้น <b>จำนวนนิวคลีออน = A เสมอ</b> (PEC9 ข้อ 2 และ 3 ถามตรงนี้)
+  </div>
+</div>
+</section>
+
+<section class="tab" id="t2">
+<div class="card">
+  <h2>☢️ รังสี 3 ชนิด — ดูว่าอนุภาคอะไรหลุดออกมาจริง ๆ</h2>
+  <p class="sub">หมุนดูรอบนิวเคลียสได้ระหว่างที่อนุภาคพุ่งออก</p>
+  <div class="stage"><canvas id="c2" height="360"></canvas><span class="hint3d">ลากเพื่อหมุน</span></div>
+  <div class="row">
+    <button class="btn small" id="b-a">ปล่อยแอลฟา α</button>
+    <button class="btn small" id="b-b">ปล่อยบีตา β</button>
+    <button class="btn small" id="b-g">ปล่อยแกมมา γ</button>
+    <button class="btn small ghost" id="b-rst">↺ เริ่มใหม่</button>
+  </div>
+  <div class="readout" id="r2"></div>
+  <div class="info" id="exp2">เลือกชนิดรังสีที่อยากดู</div>
+  <div class="tip">
+    <b>รังสีบีตาไม่ใช่อิเล็กตรอนวงนอกที่หลุดออกมา</b><br>
+    แต่เกิดจาก <b>นิวตรอน 1 ตัวกลายเป็นโปรตอน แล้วคายอิเล็กตรอนออกมา</b><br>
+    โปรตอนอยู่ในนิวเคลียสต่อ (Z เพิ่ม 1) · นิวคลีออนรวมเท่าเดิม → <b>A คงเดิม</b><br>
+    กดปล่อยบีตาแล้วดูให้ดี จะเห็น<b>ลูกเทาเปลี่ยนเป็นลูกแดง</b>
+  </div>
+</div>
+
+<div class="card">
+  <h3>ยิงผ่านอะไรได้บ้าง</h3>
+  <p class="sub">แผ่นกั้นเป็นแท่ง 3 มิติ หมุนดูมุมอื่นได้</p>
+  <div class="stage"><canvas id="c2b" height="250"></canvas><span class="hint3d">ลากเพื่อหมุน</span></div>
+  <div class="row">
+    <button class="btn small" id="b-pen">▶ ยิงทั้ง 3 ชนิดพร้อมกัน</button>
+    <button class="btn small ghost" id="b-mag">🧲 ใส่สนามแม่เหล็กแทน</button>
+  </div>
+  <div class="warn">
+    <b>มวลมาก → ชนตัวกลางแตกตัวเก่ง → เสียพลังงานเร็ว → ไปได้ไม่ไกล</b><br>
+    เพราะงั้น <b>แอลฟาพลังงานสูงที่สุด (4–10 MeV) แต่ทะลุได้น้อยที่สุด</b>
+    (PEC9 ข้อ 23 เฉลยคือ "อนุภาคสูญเสียพลังงานเร็ว")
+  </div>
+</div>
+</section>
+
+<section class="tab" id="t3">
+<div class="card">
+  <h2>⏳ ครึ่งชีวิต — ก้อนนิวเคลียส 3 มิติที่สลายทีละตัว</h2>
+  <p class="sub">แต่ละลูกคือนิวเคลียส 1 ตัว สลายแบบ<b>สุ่มอิสระ</b> ไม่ได้นัดกัน · หมุนดูข้างในได้</p>
+  <div class="stage"><canvas id="c3" height="340"></canvas><span class="hint3d">ลากเพื่อหมุน</span></div>
+  <div class="slider-row">
+    <label for="s3t">ครึ่งชีวิต T</label>
+    <input type="range" id="s3t" min="1" max="10" step="0.5" value="4" autocomplete="off">
+    <span class="slider-val" id="v3t">4.0 วินาที</span>
+  </div>
+  <div class="row">
+    <button class="btn small" id="b3go">▶ เริ่ม</button>
+    <button class="btn small ghost" id="b3rst">↺ รีเซ็ต</button>
+    <button class="btn small ghost" data-n3="27">ลองแค่ 27 ตัว</button>
+    <button class="btn small ghost" data-n3="125">125 ตัว</button>
+    <button class="btn small ghost" data-n3="512">512 ตัว</button>
+  </div>
+  <div class="readout" id="r3"></div>
+  <div class="svg-box"><canvas id="c3g" height="180"></canvas></div>
+  <p class="sub">กราฟวาดจากจำนวนที่เหลือจริงในก้อน 3 มิติ ไม่ได้พล็อตจากสูตร — เส้นประคือ N<sub class="nu">0</sub>·2^(−t/T) ไว้เทียบ</p>
+  <div class="tip">
+    <b>จุดที่คนเข้าใจผิดบ่อย</b> — ครึ่งชีวิตไม่ได้แปลว่า "พอถึงเวลา T แล้วครึ่งหนึ่งสลายพร้อมกัน"
+    แต่แปลว่า <b>แต่ละตัวมีโอกาส 50% ที่จะสลายภายในเวลา T</b>
+    พอมีตัวเยอะ ผลรวมเลยออกมาเป็นครึ่งพอดี — ลองเหลือ 27 ตัว จะเห็นว่าเบี้ยวจากสูตรเยอะขึ้นชัดเจน
+  </div>
+  <div class="info">
+    <span class="formula">N = N<sub class="nu">0</sub> · 2^(−t/T)</span>
+    <span class="formula">T = 0.693 / λ</span>
+    <span class="formula">A = λN</span><br>
+    ⚠️ <b>1 Ci = 3.7 × 10<sup class="nu">10</sup> Bq</b> — กรอบในหนังสือ PEC9 หน้า 14 พิมพ์ 3×10<sup class="nu">10</sup> ซึ่งผิด
+  </div>
+</div>
+</section>
+
+<section class="tab" id="t4">
+<div class="card">
+  <h2>💥 ฟิชชันและปฏิกิริยาลูกโซ่ ในก้อนเชื้อเพลิง 3 มิติ</h2>
+  <p class="sub">ยิงนิวตรอน 1 ตัวเข้าไป แล้วดูว่ามันลามทั่วก้อนยังไง</p>
+  <div class="stage"><canvas id="c4" height="360"></canvas><span class="hint3d">ลากเพื่อหมุน</span></div>
+  <div class="slider-row">
+    <label for="s4k">แท่งควบคุม (ดูดนิวตรอน)</label>
+    <input type="range" id="s4k" min="0" max="90" step="5" value="0" autocomplete="off">
+    <span class="slider-val" id="v4k">0 %</span>
+  </div>
+  <div class="row">
+    <button class="btn small red" id="b4go">⚡ ยิงนิวตรอน 1 ตัว</button>
+    <button class="btn small ghost" id="b4rst">↺ เติมเชื้อเพลิงใหม่</button>
+  </div>
+  <div class="readout" id="r4"></div>
+  <div class="info">
+    <b>สมการฟิชชันที่หนังสือใช้</b><br>
+    <span class="formula"><sub class="nu">92</sub>U<sup class="nu">235</sup> + <sub class="nu">0</sub>n<sup class="nu">1</sup> → <sub class="nu">56</sub>Ba<sup class="nu">141</sup> + <sub class="nu">36</sub>Kr<sup class="nu">92</sup> + 3<sub class="nu">0</sub>n<sup class="nu">1</sup> + พลังงาน</span><br>
+    ดุลแล้ว A: 235+1 = 141+92+3 = 236 ✓ · Z: 92+0 = 56+36+0 = 92 ✓
+  </div>
+  <div class="tip">
+    <b>ลองเลื่อนแท่งควบคุมไปสัก 60–70% แล้วยิงใหม่</b> จะเห็นปฏิกิริยาเดินต่อแบบสม่ำเสมอแทนที่จะลามหมดก้อน
+    — นี่คือสิ่งที่ <b>เฟร์มี</b> ทำได้เป็นคนแรกด้วย <b>เครื่องปฏิกรณ์นิวเคลียร์</b> โดยควบคุม<b>จำนวนนิวตรอน</b>
+  </div>
+  <div class="warn">
+    <b>โรงไฟฟ้านิวเคลียร์ใช้ฟิชชัน ไม่ใช่ฟิวชัน</b> — PEC9 ข้อ 75 ดักตรงนี้
+    เชื้อเพลิงที่ใช้จริงนอกจาก U-235 ยังมี <b>Pu-239</b>
+  </div>
+</div>
+</section>
+
+<section class="tab" id="t5">
+<div class="card">
+  <h2>⚖️ มวลพร่อง — ชั่งตอนแยก กับชั่งตอนรวม ได้ไม่เท่ากัน</h2>
+  <p class="sub">ซ้ายคือนิวคลีออนที่ยังแยกกันอยู่ ขวาคือตอนรวมเป็นนิวเคลียสแล้ว</p>
+  <div class="stage"><canvas id="c5" height="330"></canvas><span class="hint3d">ลากเพื่อหมุน</span></div>
+  <div class="row">
+    <button class="btn small ghost" data-nuc="2,1"><span class="nz"><sup>2</sup><sub>1</sub></span>H</button>
+    <button class="btn small ghost" data-nuc="4,2"><span class="nz"><sup>4</sup><sub>2</sub></span>He</button>
+    <button class="btn small ghost" data-nuc="12,6"><span class="nz"><sup>12</sup><sub>6</sub></span>C</button>
+    <button class="btn small ghost" data-nuc="20,10"><span class="nz"><sup>20</sup><sub>10</sub></span>Ne</button>
+    <button class="btn small ghost" data-nuc="56,26"><span class="nz"><sup>56</sup><sub>26</sub></span>Fe</button>
+    <button class="btn small ghost" data-nuc="235,92"><span class="nz"><sup>235</sup><sub>92</sub></span>U</button>
+  </div>
+  <div class="readout" id="r5"></div>
+  <div class="info">
+    <span class="formula">มวลพร่อง = มวลนิวคลีออนรวม − มวลนิวเคลียส</span><br>
+    <span class="formula">B.E. = 931 m</span> (m หน่วย u ได้ MeV) ·
+    <span class="formula">B.E. = mc<sup class="nu">2</sup></span> (m หน่วย kg ได้ จูล)
+  </div>
+  <div class="svg-box"><canvas id="c5g" height="190"></canvas></div>
+  <p class="sub">กราฟพลังงานยึดเหนี่ยวต่อนิวคลีออน — จุดที่เลือกจะกะพริบ</p>
+  <div class="tip">
+    <b>ทำไมทั้งฟิชชันและฟิวชันถึงให้พลังงาน</b><br>
+    ยอดกราฟอยู่แถว <b>เหล็ก Fe-56</b> · ธาตุหนักกว่านั้นแตกลงมา (ฟิชชัน)
+    ธาตุเบากว่านั้นรวมขึ้นไป (ฟิวชัน) <b>ต่างก็ไต่เข้าหายอดทั้งคู่</b>
+  </div>
+  <div class="warn">
+    ⚠️ <b>โจทย์ข้อ 58 ของ PEC9 ให้มวลโปรตอน 1.007825 u</b> ซึ่งเป็นมวล<b>อะตอม</b>ไฮโดรเจน (รวมอิเล็กตรอน)
+    แต่เฉลย 2.22 MeV คิดจากมวล<b>โปรตอนเปล่า</b> 1.007276 u · หน้านี้ใช้ 1.007276 u ตามกรอบสูตรของหนังสือ
+  </div>
+</div>
+</section>
+
+<section class="tab" id="t6">
+<div class="card">
+  <h2>🛡️ ป้องกันอันตรายจากรังสี — ลองยืนเอง แล้วนับรังสีที่โดนตัวจริง</h2>
+  <p class="sub">ลูกม่วงปล่อยรังสีแกมมาออก<b>ทุกทิศแบบสุ่ม</b> · ลูกเหลืองคือคน ·
+  ตัวนับนับเฉพาะลำที่พุ่งชนตัวจริง (ลำที่พุ่งไปทางอื่นวาดให้ดูแค่บางส่วน)</p>
+  <div class="stage"><canvas id="c6" height="360"></canvas><span class="hint3d">ลากเพื่อหมุน</span></div>
+  <div class="slider-row">
+    <label for="s6d">ข้อ 1 · ระยะห่าง</label>
+    <input type="range" id="s6d" min="1" max="4" step="0.5" value="1" autocomplete="off">
+    <span class="slider-val" id="v6d">1.0 ม.</span>
+  </div>
+  <div class="row">
+    <b style="font-size:.9rem">ข้อ 2 · เวลา</b>
+    <button class="btn small ghost" data-dur="5">5 วิ</button>
+    <button class="btn small" data-dur="10">10 วิ</button>
+    <button class="btn small ghost" data-dur="20">20 วิ</button>
+    <b style="font-size:.9rem">ข้อ 3 · เครื่องกำบัง</b>
+    <button class="btn small ghost" id="b6sh">🧱 ใส่แผ่นตะกั่วกั้น</button>
+  </div>
+  <div class="row">
+    <button class="btn small red" id="b6go">▶ เริ่มรับรังสี</button>
+    <button class="btn small ghost" id="b6clr">ล้างตารางผล</button>
+  </div>
+  <div class="readout" id="r6"></div>
+  <div class="info" id="log6"></div>
+  <div class="tip">
+    <b>หลักการป้องกันอันตรายจากรังสี 3 ข้อ (สสวท.)</b><br>
+    1. <b>อยู่ห่าง</b>จากแหล่งกำเนิดรังสีให้มากที่สุด<br>
+    2. ใช้<b>เวลา</b>อยู่ใกล้ให้สั้นที่สุด<br>
+    3. ถ้าจำเป็นต้องอยู่ใกล้ ให้สวมชุดหรืออุปกรณ์ที่<b>กำบังรังสี</b>ได้ดี เช่น <b>ตะกั่ว</b><br>
+    ลองวัดที่ 1 ม. แล้วถอยไป 2 ม. — ตัวนับจะได้น้อยลงราว <b>4 เท่า</b> ไม่ใช่ 2 เท่า
+    เพราะรังสีกระจายออกทุกทิศ ยิ่งไกลยิ่งเจือจาง
+  </div>
+  <div class="warn">
+    ฉากนี้ตั้งให้ต้นกำเนิดปล่อย 1,200 ลำต่อวินาที และให้ตะกั่วดูดกลืน 90% <b>เพื่อสาธิตเท่านั้น</b>
+    ค่าจริงขึ้นกับความแรงของต้นกำเนิด ความหนาของตะกั่ว และพลังงานของรังสี ·
+    เรื่อง "ห่าง 2 เท่า ได้รับน้อยลง 4 เท่า" เป็นความรู้เสริม หนังสือบอกเพียงให้อยู่ห่างให้มากที่สุด
+  </div>
+</div>
+
+<div class="card">
+  <h3>🩸 โซเดียม-24 ช่วยหาเส้นเลือดอุดตัน</h3>
+  <p class="sub">ลูกชมพูคือโซเดียม-24 ที่ฉีดเข้ากระแสเลือด แต่ละตัวปล่อยรังสีแกมมาเป็นระยะ ·
+  เครื่องวัดแต่ละเครื่องนับรังสีจากปลายหลอดเลือดเส้นของตัวเอง</p>
+  <div class="stage"><canvas id="c6b" height="340"></canvas><span class="hint3d">ลากเพื่อหมุน</span></div>
+  <div class="readout" id="r6b"></div>
+  <div class="row">
+    <b style="font-size:.9rem">ทายว่าอุดตันตรงไหน</b>
+    <button class="btn small" data-g6="A">เส้น A</button>
+    <button class="btn small" data-g6="B">เส้น B</button>
+    <button class="btn small ghost" data-g6="none">ไม่มีเส้นไหนอุด</button>
+    <button class="btn small ghost" id="b6new">🔀 คนไข้คนใหม่</button>
+  </div>
+  <div class="info" id="exp6b"></div>
+  <div class="tip">
+    <b>ขั้นตอนในหนังสือ (รูป 20.29)</b><br>
+    1. ฉีดสารละลายโซเดียมคลอไรด์ที่มีโซเดียม-24 (<span class="nz"><sup>24</sup><sub>11</sub></span>Na) เข้าหลอดเลือด<br>
+    2. เลือดพาโซเดียม-24 ไหลไปตามส่วนต่าง ๆ ของร่างกาย<br>
+    3. ใช้เครื่องตรวจวัดรังสี วัดรังสีแกมมาที่แผ่ออกมาตามส่วนต่าง ๆ<br>
+    4. <b>ส่วนที่พบรังสีน้อยกว่าส่วนอื่น แสดงว่าอาจมีการอุดตันของเส้นเลือด</b><br>
+    การนำความรู้ฟิสิกส์มาใช้ทางการแพทย์แบบนี้เรียกว่า <b>ฟิสิกส์การแพทย์ (medical physics)</b>
+  </div>
+</div>
+
+<div class="card">
+  <h3>ใช้รังสีอะไร ทำอะไร — สรุปท้ายบทของ สสวท.</h3>
+  <table class="tbl">
+    <tr><th>ด้าน</th><th>รังสี</th><th>ใช้ทำอะไร</th></tr>
+    <tr><td>การแพทย์</td><td><b>แกมมา</b> (โคบอลต์-60)</td><td>รักษาโรคมะเร็ง — รังสีทำลายเซลล์มะเร็งที่แบ่งเซลล์อย่างรวดเร็วได้ดีกว่าเซลล์ปกติ</td></tr>
+    <tr><td>ธรณีวิทยา</td><td><b>บีตา</b></td><td>หาอายุของหิน</td></tr>
+    <tr><td>อุตสาหกรรม</td><td><b>นิวตรอน</b></td><td>เพิ่มมูลค่าให้อัญมณี</td></tr>
+    <tr><td>ความปลอดภัย</td><td><b>แอลฟา</b></td><td>ป้องกันอัคคีภัย (เครื่องตรวจจับควัน)</td></tr>
+  </table>
+  <h3>ได้รับรังสีเท่าไรถึงเป็นอันตราย — ตาราง 20.6 (ICRP)</h3>
+  <p class="sub">หน่วยมิลลิซีเวิร์ต (mSv) · แถบยาวตามสเกลลอการิทึม เพราะตัวเลขห่างกันหลายพันเท่า</p>
+  <div class="dose" id="dose6"></div>
+  <div class="info">
+    <b>จำ 3 ตัวแรกให้ได้:</b> ธรรมชาติ <b>2.2</b> · ประชาชนไม่เกิน <b>5</b> · ผู้ปฏิบัติงานทางรังสีไม่เกิน <b>50</b> mSv ต่อปี<br>
+    ความรุนแรงขึ้นกับ 4 อย่าง — <b>ปริมาณรังสี · ชนิดของรังสี · ระยะเวลาที่ได้รับ · อวัยวะที่ได้รับ</b><br>
+    ร่างกายเรามีธาตุกัมมันตรังสีอยู่แล้ว เช่น <b>โพแทสเซียม-40</b> และ <b>คาร์บอน-14</b> แต่ปริมาณน้อยจึงไม่เป็นอันตราย
+  </div>
+</div>
+</section>
+
+<section class="tab" id="t7">
+<div class="card">
+  <h2>⚛️ ซูมลงไปเรื่อย ๆ จนเจออนุภาคมูลฐาน</h2>
+  <p class="sub">กดทีละขั้น ดูว่าอะไรยัง "มีไส้ใน" และอะไรไม่มีแล้ว</p>
+  <div class="stage"><canvas id="c7" height="380"></canvas><span class="hint3d">ลากเพื่อหมุน</span></div>
+  <div class="row">
+    <button class="btn small" data-lv="0">1 · อะตอม</button>
+    <button class="btn small ghost" data-lv="1">2 · นิวเคลียส</button>
+    <button class="btn small ghost" data-lv="2">3 · โปรตอน/นิวตรอน</button>
+    <button class="btn small ghost" data-lv="3">4 · ควาร์ก</button>
+  </div>
+  <div class="row">
+    <button class="btn small green" data-n7="p">โปรตอน = uud</button>
+    <button class="btn small green" data-n7="n">นิวตรอน = udd</button>
+    <button class="btn small red" id="b7beta">☢️ สลายบีตาระดับควาร์ก</button>
+  </div>
+  <div class="readout" id="r7"></div>
+  <div class="info" id="exp7"></div>
+  <div class="warn">
+    <b>อนุภาคมูลฐาน</b> = อนุภาคที่ไม่ได้ประกอบขึ้นจากอนุภาคชนิดอื่น และไม่มีโครงสร้างภายใน<br>
+    เดิมเข้าใจว่าโปรตอนและนิวตรอนเป็นอนุภาคมูลฐาน แต่พบภายหลังว่ามี<b>ควาร์ก</b>อยู่ข้างใน
+    ยึดกันด้วย<b>แรงเข้ม</b> · ส่วน<b>อิเล็กตรอนเป็นอนุภาคมูลฐาน</b>
+  </div>
+  <p class="sub">ตัวเลขขนาดในช่องด้านบนเป็นค่าประมาณจากความรู้เสริม ไม่ได้มาจากหนังสือ</p>
+</div>
+
+<div class="card">
+  <h2>📋 แบบจำลองมาตรฐาน — กดดูทีละอนุภาค</h2>
+  <p class="sub">อนุภาคหลายร้อยชนิดที่ค้นพบ ประกอบขึ้นจากอนุภาคมูลฐาน<b>ไม่เกิน 20 ชนิด</b>
+  แบ่งเป็น 3 กลุ่ม — อนุภาคสสาร · อนุภาคสื่อแรง · ฮิกส์โบซอน</p>
+  <div id="sm"></div>
+  <div class="info" id="sm-info">กดที่อนุภาคตัวไหนก็ได้ เพื่อดูประจุ มวล และหน้าที่</div>
+  <div class="tip">
+    <b>จำง่าย:</b> อัพ–ชาร์ม–ทอป ประจุ <b>+⅔</b> · ดาวน์–สเตรนจ์–บอททอม ประจุ <b>−⅓</b> ·
+    อิเล็กตรอน มิวออน ทาว ประจุ <b>−1</b> · นิวทริโนทั้ง 3 ชนิด<b>เป็นกลาง</b> ·
+    "เลปตอน" มาจากคำกรีกที่แปลว่า "เบา"<br>
+    มวลบอกเป็น MeV/c<sup class="nu">2</sup> หรือ GeV/c<sup class="nu">2</sup> เพราะมาจาก <b>E = mc<sup class="nu">2</sup></b>
+  </div>
+  <table class="tbl">
+    <tr><th></th><th>แรงเข้ม</th><th>แรงอ่อน</th></tr>
+    <tr><td>อนุภาคสื่อแรง</td><td><b>กลูออน</b></td><td><b>W± และ Z<sup class="nu">0</sup></b></td></tr>
+    <tr><td>หน้าที่</td><td>ยึดควาร์กไว้ในโปรตอนและนิวตรอน</td><td>เกี่ยวกับ<b>การสลายให้บีตา</b></td></tr>
+    <tr><td>รัศมีทำการ</td><td>≈ 10<sup class="nu">−15</sup> ม.</td><td>≈ 10<sup class="nu">−18</sup> ม.</td></tr>
+    <tr><td>ความแรง</td><td><b>มากที่สุด</b>ในแรงพื้นฐานทั้งหมด</td><td>≈ 10<sup class="nu">−5</sup> เท่าของแรงเข้ม</td></tr>
+    <tr><td>ใครรับรู้แรงนี้</td><td>เฉพาะควาร์ก</td><td>ทั้งเลปตอนและควาร์ก</td></tr>
+  </table>
+  <div class="warn">
+    ⚠️ <b>แรงนิวเคลียร์ ≠ แรงเข้ม/แรงอ่อน</b> (กรอบข้อสังเกต สสวท. น.195)<br>
+    บางแหล่งเรียกว่า "แรงนิวเคลียร์อย่างเข้ม/อย่างอ่อน" ทำให้เข้าใจผิดว่าแรงนิวเคลียร์มี 2 ชนิด ·
+    ที่ถูกคือ <b>แรงนิวเคลียร์เป็นแรงระหว่างนิวคลีออน</b> ส่วน<b>แรงเข้มและแรงอ่อนเป็นแรงระหว่างอนุภาคมูลฐาน</b>
+  </div>
+</div>
+
+<div class="card">
+  <h3>ค้นพบอะไร ด้วยเครื่องมืออะไร</h3>
+  <table class="tbl">
+    <tr><th>ค้นพบ</th><th>ด้วยอะไร</th></tr>
+    <tr><td>โพซิตรอน</td><td>เครื่องตรวจวัดอนุภาคแบบ<b>ห้องหมอก</b></td></tr>
+    <tr><td>นิวทริโน</td><td><b>ถังน้ำขนาดใหญ่</b></td></tr>
+    <tr><td>ควาร์ก</td><td><b>เครื่องเร่งอนุภาค</b> — เร่งอิเล็กตรอนพลังงานสูงไปชนโปรตอนและนิวตรอน</td></tr>
+  </table>
+  <div class="info">
+    <b>เซิร์น (CERN)</b> ใช้เครื่องเร่งอนุภาค <b>LHC</b> เส้นรอบวงประมาณ <b>27 กม.</b> อยู่ลึกประมาณ <b>175 ม.</b>
+    ใต้พรมแดนสวิตเซอร์แลนด์–ฝรั่งเศส ร่วมกับเครื่องตรวจวัด <b>ATLAS</b> CMS และ ALICE
+  </div>
+  <div class="tip">
+    <b>ประโยชน์จากงานวิจัยฟิสิกส์อนุภาค</b><br>
+    การแพทย์ — ตรวจวินิจฉัยและรักษามะเร็งได้ดีขึ้น เช่น <b>PET</b> (Positron Emission Tomography) ·
+    อุตสาหกรรม — ใช้เครื่องเร่งอนุภาคช่วยผลิตชิป และวิเคราะห์โครงสร้างวัสดุ ·
+    <b>เวิลด์ไวด์เว็บ (WWW)</b> และจอสัมผัสแบบ capacitive ก็เกิดจากงานที่เซิร์น
+  </div>
+</div>
+</section>
+
+<footer style="color:var(--muted);font-size:.84rem;margin-top:22px;text-align:center">
+  อ้างอิง PEC9 บทที่ 20 และหนังสือเรียน สสวท ฟิสิกส์ เล่ม 6 (20.4–20.5 น.177–205)
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const EL={1:"H",2:"He",3:"Li",4:"Be",5:"B",6:"C",7:"N",8:"O",9:"F",10:"Ne",11:"Na",12:"Mg",13:"Al",
+14:"Si",15:"P",16:"S",17:"Cl",18:"Ar",19:"K",20:"Ca",26:"Fe",30:"Zn",36:"Kr",50:"Sn",56:"Ba",
+79:"Au",80:"Hg",81:"Tl",82:"Pb",83:"Bi",84:"Po",85:"At",86:"Rn",87:"Fr",88:"Ra",89:"Ac",
+90:"Th",91:"Pa",92:"U",93:"Np",94:"Pu"};
+const TH={1:"ไฮโดรเจน",2:"ฮีเลียม",3:"ลิเทียม",4:"เบริลเลียม",5:"โบรอน",6:"คาร์บอน",7:"ไนโตรเจน",
+8:"ออกซิเจน",9:"ฟลูออรีน",10:"นีออน",11:"โซเดียม",12:"แมกนีเซียม",13:"อะลูมิเนียม",26:"เหล็ก",
+36:"คริปทอน",56:"แบเรียม",80:"ปรอท",81:"แทลเลียม",82:"ตะกั่ว",83:"บิสมัท",84:"พอโลเนียม",
+85:"แอสทาทีน",86:"เรดอน",87:"แฟรนเซียม",88:"เรเดียม",89:"แอกทิเนียม",92:"ยูเรเนียม"};
+const MP=1.007276, MN=1.008665, U2MEV=931;
+const SUP="⁰¹²³⁴⁵⁶⁷⁸⁹", SUB="₀₁₂₃₄₅₆₇₈₉";
+const up=n=>String(n).split("").map(d=>SUP[+d]).join("");
+const dn=n=>String(n).split("").map(d=>SUB[+d]).join("");
+const FF=()=>getComputedStyle(document.body).fontFamily;
+/* เลขยก/เลขห้อย: ในโค้ดพิมพ์เป็นอักขระ ⁴₂ ได้ตามเดิม ตอนแสดงแปลงเป็นเลขปกติย่อขนาด · nz() ใช้กับ HTML, txt() ใช้กับแคนวาส */
+const UPC="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻",DNC="₀₁₂₃₄₅₆₇₈₉₊₋",PLC="0123456789+−",
+  NRX=new RegExp("(["+UPC+"]+)(["+DNC+"]+)|(["+UPC+"]+)|(["+DNC+"]+)","g");
+const pln=t=>[...(t||"")].map(c=>PLC[Math.max(UPC.indexOf(c),DNC.indexOf(c))]).join("");
+const nz=t=>t.replace(NRX,(m,a,b,c,e)=>a?'<span class="nz"><sup>'+pln(a)+'</sup><sub>'+pln(b)+'</sub></span>'
+  :c?'<sup class="nu">'+pln(c)+'</sup>':'<sub class="nu">'+pln(e)+'</sub>');
+function txt(g,t,x,y,dry){
+  const f=g.font,z=+f.match(/([\d.]+)px/)[1],sm=f.replace(/[\d.]+px/,(z*.66).toFixed(1)+"px"),al=g.textAlign,L=[];
+  let w=0,i=0;
+  const add=(m,u,l)=>{g.font=m?f:sm;const a=Math.max(...[m,u,l].map(q=>q?g.measureText(q).width:0));L.push([w,a,m,u,l]);w+=a;};
+  for(const k of t.matchAll(NRX)){if(k.index>i)add(t.slice(i,k.index));add("",pln(k[1]||k[3]),pln(k[2]||k[4]));i=k.index+k[0].length;}
+  if(i<t.length)add(t.slice(i));
+  if(!dry){const x0=al==="center"?x-w/2:al==="right"?x-w:x;
+    L.forEach(([o,a,m,u,l])=>{g.font=m?f:sm;g.textAlign=m?"left":"right";
+      if(m)g.fillText(m,x0+o,y);else{if(u)g.fillText(u,x0+o+a,y-z*.42);if(l)g.fillText(l,x0+o+a,y+z*.16);}});}
+  g.font=f;g.textAlign=al;return w;
+}
+/* ป้ายที่ผูกกับของในฉาก (จัดกึ่งกลาง): จะตกขอบก็เลื่อนกลับเข้ากรอบ หลบป้าย "ลากเพื่อหมุน" · ของหลุดกรอบไปแล้วไม่ต้องเขียน */
+function lb(g,t,x,y){
+  const k=g.getTransform().a,W=g.canvas.width/k,H=g.canvas.height/k,z=+g.font.match(/([\d.]+)px/)[1];
+  if(x<-30||x>W+30||y<-30||y>H+30)return;
+  g.textAlign="center";const w=txt(g,t,0,0,true)/2+6;
+  x=2*w>W?W/2:Math.max(w,Math.min(W-w,x));y=Math.max(z+4,Math.min(H-6,y));
+  if(g.canvas.nextElementSibling&&x+w>W-104&&y-z<38)y=38+z;
+  txt(g,t,x,y);
+}
+
+const SPR={};
+function shade(h,p){const n=parseInt(h.slice(1),16);
+  let r=(n>>16)+p,g2=((n>>8)&255)+p,b=(n&255)+p;
+  r=Math.max(0,Math.min(255,r));g2=Math.max(0,Math.min(255,g2));b=Math.max(0,Math.min(255,b));
+  return "#"+((1<<24)+(r<<16)+(g2<<8)+b).toString(16).slice(1);}
+function sprite(col){
+  if(SPR[col])return SPR[col];
+  const S=128,cv=document.createElement("canvas");cv.width=cv.height=S;
+  const g=cv.getContext("2d"),R=S/2-2;
+  const gr=g.createRadialGradient(S/2-R*.36,S/2-R*.40,R*.08,S/2,S/2,R);
+  gr.addColorStop(0,"#ffffff");gr.addColorStop(.22,col);gr.addColorStop(1,shade(col,-58));
+  g.beginPath();g.arc(S/2,S/2,R,0,7);g.fillStyle=gr;g.fill();
+  g.strokeStyle="rgba(0,0,0,.30)";g.lineWidth=2;g.stroke();
+  SPR[col]=cv;return cv;
+}
+function orb(g,x,y,r,col,a){
+  if(!isFinite(x)||!isFinite(y)||!isFinite(r)||r<=0)return;
+  if(a!=null)g.globalAlpha=Math.max(0,Math.min(1,a));
+  g.drawImage(sprite(col),x-r,y-r,r*2,r*2);
+  if(a!=null)g.globalAlpha=1;
+}
+const COL={p:"#e11d48",n:"#64748b",e:"#0ea5e9",u:"#f59e0b",dead:"#1e293b"};
+
+function Cam(cv,o){
+  o=o||{};
+  const S={rx:o.rx!=null?o.rx:-0.32,ry:o.ry!=null?o.ry:0.55,auto:o.auto!==false,
+           spin:o.spin||0.25,drag:false,px:0,py:0,foc:o.foc||760,_cy:1,_sy:0,_cx:1,_sx:0};
+  cv.addEventListener("pointerdown",e=>{S.drag=true;S.auto=false;S.px=e.clientX;S.py=e.clientY;
+    try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+  cv.addEventListener("pointermove",e=>{if(!S.drag)return;
+    S.ry-=(e.clientX-S.px)*0.0095;S.rx-=(e.clientY-S.py)*0.0095; /* ลากไปทางไหน ด้านหน้าของวัตถุหมุนตามไปทางนั้น */
+    S.rx=Math.max(-1.45,Math.min(1.45,S.rx));S.px=e.clientX;S.py=e.clientY;});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>cv.addEventListener(ev,()=>{S.drag=false;}));
+  return S;
+}
+function step(S,dt){ if(S.auto&&!S.drag)S.ry+=dt*S.spin;
+  S._cy=Math.cos(S.ry);S._sy=Math.sin(S.ry);S._cx=Math.cos(S.rx);S._sx=Math.sin(S.rx); }
+function prj(S,x,y,z,cx,cy,sc){
+  const X=x*S._cy+z*S._sy, Z0=-x*S._sy+z*S._cy;
+  const Y=y*S._cx-Z0*S._sx, Z=y*S._sx+Z0*S._cx;
+  const f=S.foc/(S.foc+Z*sc);
+  return {x:cx+X*sc*f, y:cy-Y*sc*f, s:f, z:Z};
+}
+function fit(c){
+  /* ความสูงที่ตั้งใจ จำไว้ครั้งเดียว: คำสั่ง c.height= เขียนทับแอตทริบิวต์ height ห้ามอ่านกลับมาคูณซ้ำ */
+  const H=+(c.dataset.h||(c.dataset.h=c.getAttribute("height"))),r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
+  const w=Math.max(60,Math.round(r.width*d)),h=Math.round(H*d),g=c.getContext("2d");
+  /* จองภาพใหม่เฉพาะตอนขนาดเปลี่ยน เฟรมปกติแค่คืนค่าปากกาแล้วล้าง */
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h;c.style.height=H+"px";c._sv=false;}
+  if(c._sv)g.restore();g.save();c._sv=true;
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w/d,H);
+  return {w:r.width,h:H,g:g};
+}
+function packBall(k){
+  const out=[],ga=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<k;i++){
+    const t=(i+0.5)/k,y=1-2*t,r=Math.sqrt(Math.max(0,1-y*y)),th=ga*i,rr=Math.cbrt((i+0.5)/k);
+    out.push({x:Math.cos(th)*r*rr,y:y*rr,z:Math.sin(th)*r*rr});
+  }
+  return out;
+}
+function pnOrder(A){
+  // ลำดับตำแหน่งแบบสุ่มที่คงที่สำหรับ A หนึ่ง ๆ (ผลเหมือนเดิมทุกครั้งที่เปิด)
+  if(pnOrder._c&&pnOrder._c.A===A)return pnOrder._c.v;
+  const idx=[];for(let i=0;i<A;i++)idx.push(i);
+  let seed=(A*7919+13)&0x7fffffff;
+  for(let i=A-1;i>0;i--){seed=(seed*1103515245+12345)&0x7fffffff;
+    const j=seed%(i+1),t=idx[i];idx[i]=idx[j];idx[j]=t;}
+  pnOrder._c={A:A,v:idx};return idx;
+}
+function mixPN(A,Z){
+  // เอา Z ตำแหน่งแรกของลำดับนั้นเป็นโปรตอน ที่เหลือเป็นนิวตรอน
+  // ข้อดี: พอ Z เพิ่ม 1 (เช่นตอนปล่อยบีตา) จะมี "ตำแหน่งเดียว" ที่เปลี่ยนจากนิวตรอนเป็นโปรตอน
+  const idx=pnOrder(A),m=new Array(A).fill("n");
+  for(let i=0;i<Z&&i<A;i++)m[idx[i]]="p";
+  return m;
+}
+
+const live={};
+const shown=id=>document.getElementById(id).classList.contains("show");
+function requeue(key,fn,tab){requestAnimationFrame(()=>{if(shown(tab))fn();else live[key]=false;});}
+document.querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("show"));
+  b.classList.add("on");document.getElementById(b.dataset.tab).classList.add("show");
+  sizeAll();kick(b.dataset.tab);
+});
+
+/* ===== 1 ===== */
+const c1=document.getElementById("c1"),K1=Cam(c1);
+let S1={p:2,n:2,e:2},t1p=0;
+function upd1(){
+  const A=S1.p+S1.n,Z=S1.p,K=Z-S1.e;
+  document.getElementById("r1").innerHTML=
+   `<div>เลขมวล A<b>${A}</b></div><div>เลขอะตอม Z<b>${Z}</b></div>
+    <div>นิวตรอน N = A−Z<b>${A-Z}</b></div><div>อิเล็กตรอน<b>${S1.e}</b></div>
+    <div>ประจุรวม K<b>${K>0?"+"+K:K}</b></div><div>นิวคลีออน<b>${A}</b></div>`;
+  document.getElementById("sym1").innerHTML = Z
+   ? `ตอนนี้คือธาตุ <b>${EL[Z]||"(ไม่อยู่ในตารางย่อของหน้านี้)"}</b> เพราะ <b>เลขอะตอม = จำนวนโปรตอน = ${Z}</b><br>
+      ${S1.e===Z?"จำนวน p = จำนวน e → <b>เป็นกลางทางไฟฟ้า</b>"
+       :(S1.e<Z?"<b>เสียอิเล็กตรอนไป → ประจุรวมเป็นบวก</b>":"<b>รับอิเล็กตรอนเข้ามา → ประจุรวมเป็นลบ</b>")}
+      ${(S1.p===2&&S1.n===2&&S1.e===0)?"<br>🎯 <b>นี่คืออนุภาคแอลฟาพอดี</b> — "+nz("⁴₂He")+" ที่ไม่มีอิเล็กตรอน":""}`
+   : "ยังไม่มีโปรตอนเลย จึงยังไม่เป็นธาตุอะไร";
+}
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.add;if(S1[k]<(k==="e"?30:60))S1[k]++;upd1();});
+document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.sub;if(S1[k]>0)S1[k]--;upd1();});
+document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{
+  const[a,z,e]=b.dataset.preset.split(",").map(Number);S1.p=z;S1.n=a-z;S1.e=e;upd1();});
+document.getElementById("spin1").onclick=()=>{K1.auto=!K1.auto;};
+function draw1(){
+  const d=fit(c1);if(d.w<30)return requeue("d1",draw1,"t1");
+  const g=d.g;g.clearRect(0,0,d.w,d.h);
+  const now=performance.now()/1000,dt=Math.min(.05,now-(t1p||now));t1p=now;
+  step(K1,dt);
+  const nar=d.w<560,cx=d.w*(nar?0.5:0.38),cy=d.h/2+(nar?20:0),A=S1.p+S1.n;
+  const sc=Math.min(d.h*0.26, 22+Math.pow(Math.max(A,1),0.36)*7);
+  const pr=Math.max(5,Math.min(17, sc/Math.pow(Math.max(A,1),0.33)*1.05));
+  const ER=1.95;
+  g.lineWidth=1.2;g.strokeStyle="rgba(14,165,233,.20)";
+  for(let ring=0;ring<Math.min(3,Math.max(1,S1.e));ring++){
+    g.beginPath();
+    for(let s=0;s<=72;s++){
+      const a=s/72*Math.PI*2;let x=Math.cos(a)*ER,y=0,z=Math.sin(a)*ER;
+      if(ring===1){y=z*0.88;z=0;}
+      if(ring===2){const t=x;x=y;y=t*0.72;}
+      const P=prj(K1,x,y,z,cx,cy,sc);s?g.lineTo(P.x,P.y):g.moveTo(P.x,P.y);
+    }
+    g.stroke();
+  }
+  const items=[],pts=packBall(A),kinds=mixPN(A,S1.p);
+  pts.forEach((q,i)=>{
+    const w=1+Math.sin(now*1.5+i)*0.035;
+    const P=prj(K1,q.x*w,q.y*w,q.z*w,cx,cy,sc);
+    items.push({x:P.x,y:P.y,z:P.z,r:pr*P.s,c:COL[kinds[i]],lab:kinds[i]==="p"?"+":""});
+  });
+  for(let i=0;i<S1.e;i++){
+    const ring=i%3,a=now*0.75+i*(Math.PI*2/Math.max(S1.e,1));
+    let x=Math.cos(a)*ER,y=0,z=Math.sin(a)*ER;
+    if(ring===1){y=z*0.88;z=0;}
+    if(ring===2){const t=x;x=y;y=t*0.72;}
+    const P=prj(K1,x,y,z,cx,cy,sc);
+    items.push({x:P.x,y:P.y,z:P.z,r:6.4*P.s,c:COL.e,lab:""});
+  }
+  items.sort((a,b)=>b.z-a.z);
+  items.forEach(it=>{
+    orb(g,it.x,it.y,it.r,it.c);
+    if(it.lab&&it.r>8){g.fillStyle="rgba(255,255,255,.92)";
+      g.font="bold "+Math.round(it.r*1.05)+"px "+FF();
+      g.textAlign="center";g.textBaseline="middle";g.fillText(it.lab,it.x,it.y);}
+  });
+  const Z=S1.p,K=Z-S1.e,sym=EL[Z]||"?";
+  g.textAlign="left";g.textBaseline="alphabetic";
+  const bx=nar?14:Math.min(d.w-160,d.w*0.71),by=nar?78:cy;
+  g.fillStyle="#94a3b8";g.font="600 13px "+FF();g.fillText("สัญลักษณ์",bx,by-52);
+  g.fillStyle="#fff";g.font="bold 42px "+FF();
+  txt(g,(A?up(A):"")+(Z?dn(Z):"")+sym+(K?(Math.abs(K)>1?up(Math.abs(K)):"")+(K>0?"⁺":"⁻"):""),bx,by);
+  g.fillStyle="#94a3b8";g.font="600 14px "+FF();
+  g.fillText(TH[Z]||(EL[Z]?"ธาตุ "+EL[Z]:"ยังไม่มีโปรตอน"),bx,by+26);
+  requeue("d1",draw1,"t1");
+}
+
+/* ===== 2 ===== */
+const c2=document.getElementById("c2"),K2=Cam(c2);
+let S2=null,t2p=0;
+function reset2(){S2={A:214,Z:83,fly:[],ex:0,flash:-1,flashIdx:-1,t:0};upd2();
+  document.getElementById("exp2").textContent="เลือกชนิดรังสีที่อยากดู";}
+function upd2(){
+  document.getElementById("r2").innerHTML=
+   `<div>เลขมวล A<b>${S2.A}</b></div><div>เลขอะตอม Z<b>${S2.Z}</b></div>
+    <div>ธาตุ<b>${EL[S2.Z]||"?"}</b></div><div>นิวตรอน<b>${S2.A-S2.Z}</b></div>`;
+}
+function fire(mode){
+  if(!S2)reset2();
+  const b={A:S2.A,Z:S2.Z,el:EL[S2.Z]||"?"};
+  const dir={x:0.70,y:0.52,z:0.49};
+  if(mode==="a"){
+    if(S2.A<8)return;
+    S2.A-=4;S2.Z-=2;S2.fly.push({k:"a",d:dir,t:0});
+    document.getElementById("exp2").innerHTML=
+     nz(`<b>แอลฟา</b> — หลุดออกไปเป็นก้อน <b>โปรตอน 2 + นิวตรอน 2</b> (คือ ⁴₂He)<br>
+      ${up(b.A)+dn(b.Z)+b.el} → ${up(S2.A)+dn(S2.Z)+(EL[S2.Z]||"?")} + ⁴₂He · <b>A ลด 4 · Z ลด 2</b>`);
+  }else if(mode==="b"){
+    if(S2.A-S2.Z<1)return;
+    S2.flashIdx=pnOrder(S2.A)[S2.Z];S2.Z+=1;S2.flash=1.4;S2.fly.push({k:"b",d:dir,t:0});
+    document.getElementById("exp2").innerHTML=
+     nz(`<b>บีตา</b> — <b>นิวตรอน 1 ตัวกลายเป็นโปรตอน</b> แล้วคาย<b>อิเล็กตรอน</b>ออกมา<br>
+      ${up(b.A)+dn(b.Z)+b.el} → ${up(S2.A)+dn(S2.Z)+(EL[S2.Z]||"?")} + ⁰₋₁e ·
+      <b>A เท่าเดิม · Z เพิ่ม 1</b> — ดูลูกที่เพิ่งเปลี่ยนเป็นแดงสว่าง`);
+  }else{
+    S2.ex=1.0;S2.fly.push({k:"g",d:dir,t:0});
+    document.getElementById("exp2").innerHTML=
+     `<b>แกมมา</b> — <b>ไม่มีอนุภาคหลุดออก A และ Z เท่าเดิม</b><br>
+      นิวเคลียสในสถานะกระตุ้น (Excited State) ลดระดับพลังงานลงสู่สถานะพื้น (Ground State)
+      แล้วคายออกมาเป็น<b>คลื่นแม่เหล็กไฟฟ้า</b> — กลไกเดียวกับอะตอมคายแสงในบทที่ 19`;
+  }
+  upd2();
+}
+document.getElementById("b-a").onclick=()=>fire("a");
+document.getElementById("b-b").onclick=()=>fire("b");
+document.getElementById("b-g").onclick=()=>fire("g");
+document.getElementById("b-rst").onclick=()=>reset2();
+function draw2(){
+  const d=fit(c2);if(d.w<30)return requeue("d2",draw2,"t2");
+  if(!S2)reset2();
+  const g=d.g;g.clearRect(0,0,d.w,d.h);
+  const now=performance.now()/1000,dt=Math.min(.05,now-(t2p||now));t2p=now;
+  step(K2,dt);S2.t+=dt;
+  if(S2.ex>0)S2.ex-=dt*0.8;
+  if(S2.flash>0)S2.flash-=dt*0.5;
+  const cx=d.w*0.40,cy=d.h/2,A=S2.A;
+  const sc=Math.min(d.h*0.25, 20+Math.pow(A,0.34)*6.4);
+  const pr=Math.max(4,Math.min(12, sc/Math.pow(A,0.33)*1.0));
+  if(S2.ex>0){
+    g.beginPath();g.arc(cx,cy,sc*(1.15+(1-S2.ex)*1.9),0,7);
+    g.strokeStyle="rgba(168,85,247,"+(S2.ex*0.6)+")";g.lineWidth=3;g.stroke();
+  }
+  const pts=packBall(A),kinds=mixPN(A,S2.Z);
+  const items=pts.map((q,i)=>{
+    const w=1+Math.sin(S2.t*1.8+i)*0.03;
+    const P=prj(K2,q.x*w,q.y*w,q.z*w,cx,cy,sc);
+    let c=COL[kinds[i]];
+    if(S2.flash>0&&i===S2.flashIdx)c="#fb7185";
+    return {x:P.x,y:P.y,z:P.z,r:pr*P.s,c:c};
+  });
+  items.sort((a,b)=>b.z-a.z);
+  items.forEach(it=>orb(g,it.x,it.y,it.r,it.c));
+  S2.fly.forEach(f=>{
+    f.t+=dt;
+    const L=f.t*(f.k==="g"?3.6:(f.k==="b"?2.6:1.7));
+    const bx=f.d.x*L,by=f.d.y*L,bz=f.d.z*L;
+    if(f.k==="a"){
+      const off=[[-.16,-.16,0],[.16,-.16,0],[-.16,.16,0],[.16,.16,0]];
+      const sub=off.map((o,j)=>{
+        const P=prj(K2,bx+o[0],by+o[1],bz,cx,cy,sc);
+        return {x:P.x,y:P.y,z:P.z,s:P.s,c:j<2?COL.p:COL.n,lab:j<2?"+":""};
+      });
+      sub.sort((a,b)=>b.z-a.z);
+      sub.forEach(s=>{orb(g,s.x,s.y,9*s.s,s.c);
+        if(s.lab&&s.s*9>7){g.fillStyle="#fff";g.font="bold 10px "+FF();
+          g.textAlign="center";g.textBaseline="middle";g.fillText(s.lab,s.x,s.y);}});
+      const P=prj(K2,bx,by,bz,cx,cy,sc);
+      g.fillStyle="#fecdd3";g.font="600 13px "+FF();g.textAlign="center";
+      g.textBaseline="alphabetic";lb(g,"α  ⁴₂He",P.x,P.y+36);
+    }else if(f.k==="b"){
+      const P=prj(K2,bx,by,bz,cx,cy,sc);
+      orb(g,P.x,P.y,8*P.s,COL.e);
+      g.fillStyle="#bae6fd";g.font="600 13px "+FF();g.textAlign="center";
+      g.textBaseline="alphabetic";lb(g,"β  ⁰₋₁e",P.x,P.y+24);
+    }else{
+      g.strokeStyle="#c084fc";g.lineWidth=2.4;g.beginPath();
+      for(let s=0;s<=70;s++){
+        const u=s/70;
+        const P=prj(K2,bx*u,by*u+Math.sin(s*.6)*0.12,bz*u,cx,cy,sc);
+        s?g.lineTo(P.x,P.y):g.moveTo(P.x,P.y);
+      }
+      g.stroke();
+      const P=prj(K2,bx,by,bz,cx,cy,sc);
+      g.fillStyle="#e9d5ff";g.font="600 13px "+FF();g.textAlign="center";
+      g.textBaseline="alphabetic";lb(g,"γ  คลื่นแม่เหล็กไฟฟ้า",P.x,P.y+26);
+    }
+  });
+  S2.fly=S2.fly.filter(f=>f.t<2.6);
+  g.textAlign="left";g.fillStyle="#94a3b8";g.font="600 14px "+FF();
+  g.textBaseline="alphabetic";txt(g,up(S2.A)+dn(S2.Z)+(EL[S2.Z]||"?"),14,d.h-14);
+  requeue("d2",draw2,"t2");
+}
+
+/* ----- ทะลุทะลวง 3D ----- */
+const c2b=document.getElementById("c2b"),K2b=Cam(c2b,{rx:-0.20,ry:0.34,spin:0.10});
+let P2={run:false,mag:false,r:[],t:0},t2bp=0;
+function startPen(mag){
+  P2.mag=!!mag;P2.run=true;P2.t=0;
+  P2.r=[{k:"α",c:"#e11d48",y:34,stop:0.28,q:2,v:52},
+        {k:"β",c:"#0ea5e9",y:0,stop:0.60,q:-1,v:88},
+        {k:"γ",c:"#a855f7",y:-34,stop:1.0,q:0,v:140}];
+}
+document.getElementById("b-pen").onclick=()=>startPen(false);
+document.getElementById("b-mag").onclick=()=>startPen(true);
+function slab(g,K,x,hw,hh,hd,cx,cy,col,lab,low){
+  const V=[[-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],
+           [-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]]
+          .map(v=>prj(K,v[0]+x,v[1],v[2],cx,cy,1));
+  const F=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]];
+  F.map(f=>({f:f,z:(V[f[0]].z+V[f[1]].z+V[f[2]].z+V[f[3]].z)/4}))
+   .sort((a,b)=>b.z-a.z)
+   .forEach(o=>{
+     g.beginPath();o.f.forEach((i,k)=>{k?g.lineTo(V[i].x,V[i].y):g.moveTo(V[i].x,V[i].y);});
+     g.closePath();g.fillStyle=col;g.globalAlpha=.40;g.fill();g.globalAlpha=1;
+     g.strokeStyle="rgba(226,232,240,.32)";g.lineWidth=1;g.stroke();
+   });
+  const P=prj(K,x,low?-hh-26:hh+18,0,cx,cy,1); /* low = เขียนป้ายไว้ใต้แผ่น */
+  g.fillStyle="#cbd5e1";g.font="600 12px "+FF();g.textAlign="center";
+  g.textBaseline="alphabetic";lb(g,lab,P.x,P.y);
+}
+function draw2b(){
+  const d=fit(c2b);if(d.w<30)return requeue("d2b",draw2b,"t2");
+  const g=d.g;g.clearRect(0,0,d.w,d.h);
+  const now=performance.now()/1000,dt=Math.min(.05,now-(t2bp||now));t2bp=now;
+  step(K2b,dt);if(P2.run)P2.t+=dt;
+  const kx=Math.min(1,(d.w-24)/470),cx=d.w/2,cy=d.h/2,X0=-205*kx,LEN=400*kx; /* จอแคบย่อระยะ ให้เห็นครบตั้งแต่ต้นกำเนิดถึงแผ่นตะกั่ว */
+  slab(g,K2b,X0-18,9,32,32,cx,cy,"#334155","ต้นกำเนิด",true);
+  if(!P2.mag){
+    slab(g,K2b,X0+LEN*0.28,5,50,50,cx,cy,"#fde68a","กระดาษ");
+    slab(g,K2b,X0+LEN*0.60,7,50,50,cx,cy,"#cbd5e1","อะลูมิเนียม",true);
+    slab(g,K2b,X0+LEN*0.95,11,50,50,cx,cy,"#64748b","ตะกั่ว");
+  }else{
+    g.fillStyle="rgba(148,163,184,.85)";g.font="12px "+FF();g.textAlign="center";
+    g.textBaseline="middle";
+    for(let i=0;i<7;i++)for(let j=0;j<3;j++)for(let k2=0;k2<2;k2++){
+      const P=prj(K2b,X0+(70+i*52)*kx,-44+j*44,-26+k2*52,cx,cy,1);
+      g.fillText("×",P.x,P.y);
+    }
+    const P=prj(K2b,X0+180*kx,-76,0,cx,cy,1);
+    g.fillStyle="#cbd5e1";g.font="600 12px "+FF();g.textBaseline="alphabetic";
+    lb(g,"สนามแม่เหล็กพุ่งเข้าจอ",P.x,P.y);
+  }
+  P2.r.forEach(r=>{
+    const T=P2.run?P2.t:0;
+    const maxL=P2.mag?r.v*T*kx:Math.min(r.v*T*kx,LEN*r.stop);
+    const path=[];
+    for(let s=0;s<=44;s++){
+      const L=maxL*s/44;let Y=r.y;
+      if(P2.mag&&r.q!==0){const k=r.q>0?1:-1,st=r.q>0?0.0009:0.0050;Y=r.y+k*st*L*L/kx;}
+      path.push(prj(K2b,X0+L,Y,0,cx,cy,1));
+    }
+    g.strokeStyle=r.c;g.lineWidth=2.4;g.globalAlpha=.65;g.beginPath();
+    path.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));
+    g.stroke();g.globalAlpha=1;
+    const h=path[path.length-1];
+    orb(g,h.x,h.y,9*h.s,r.c);
+    g.fillStyle=r.c;g.font="bold 14px "+FF();g.textAlign="center";
+    g.textBaseline="alphabetic";g.fillText(r.k,h.x,h.y-16);
+  });
+  if(P2.run&&!P2.mag&&P2.t>2.2){
+    g.textAlign="left";g.fillStyle="#e2e8f0";g.font="600 12px "+FF();
+    const T1="แอลฟาหยุดที่กระดาษ · บีตาหยุดที่อะลูมิเนียม",T2="แกมมาทะลุไปได้ไกลที่สุด";
+    if(d.w<460){g.fillText(T1,12,d.h-28);g.fillText(T2,12,d.h-10);}else g.fillText(T1+" · "+T2,12,d.h-10);
+  }
+  requeue("d2b",draw2b,"t2");
+}
+
+/* ===== 3 ===== */
+const c3=document.getElementById("c3"),c3g=document.getElementById("c3g");
+const K3=Cam(c3,{rx:-0.38,ry:0.6,spin:0.16});
+let S3={N0:512,nuc:[],t:0,run:false,T:4,hist:[],side:8,_slot:-1},t3p=0;
+function reset3(n){
+  S3.side=Math.max(2,Math.round(Math.cbrt(n||S3.N0)));
+  S3.N0=S3.side*S3.side*S3.side;
+  S3.nuc=[];S3.t=0;S3.run=false;S3.hist=[{t:0,n:S3.N0}];S3._slot=-1;
+  const s=S3.side,h=(s-1)/2;
+  for(let i=0;i<s;i++)for(let j=0;j<s;j++)for(let k=0;k<s;k++)
+    S3.nuc.push({x:i-h,y:j-h,z:k-h,a:true,f:0});
+  document.getElementById("b3go").textContent="▶ เริ่ม";
+  upd3();
+}
+function alive3(){let k=0;for(const x of S3.nuc)if(x.a)k++;return k;}
+function upd3(){
+  const a=alive3();
+  document.getElementById("r3").innerHTML=
+   `<div>เหลืออยู่<b>${a}</b></div><div>สลายไปแล้ว<b>${S3.N0-a}</b></div>
+    <div>เวลา t<b>${S3.t.toFixed(1)} วิ</b></div>
+    <div>t / T<b>${(S3.t/S3.T).toFixed(2)}</b></div>
+    <div>สูตรทำนาย<b>${Math.round(S3.N0*Math.pow(2,-S3.t/S3.T))}</b></div>`;
+}
+document.getElementById("s3t").oninput=e=>{S3.T=+e.target.value;
+  document.getElementById("v3t").textContent=S3.T.toFixed(1)+" วินาที";upd3();};
+document.getElementById("b3go").onclick=e=>{S3.run=!S3.run;e.target.textContent=S3.run?"⏸ หยุด":"▶ เริ่ม";};
+document.getElementById("b3rst").onclick=()=>reset3(S3.N0);
+document.querySelectorAll("[data-n3]").forEach(b=>b.onclick=()=>reset3(+b.dataset.n3));
+function draw3(){
+  const d=fit(c3);if(d.w<30)return requeue("d3",draw3,"t3");
+  const g=d.g;g.clearRect(0,0,d.w,d.h);
+  const now=performance.now()/1000,dt=Math.min(.05,now-(t3p||now));t3p=now;
+  step(K3,dt);
+  if(S3.run){
+    S3.t+=dt;
+    const pr=1-Math.pow(2,-dt/S3.T);
+    for(const x of S3.nuc){if(x.a){if(Math.random()<pr){x.a=false;x.f=1;}}else if(x.f>0)x.f-=dt*1.6;}
+    const slot=Math.floor(S3.t*5);
+    if(slot!==S3._slot){S3._slot=slot;S3.hist.push({t:S3.t,n:alive3()});}
+    upd3();
+  }
+  const cx=d.w/2,cy=d.h/2;
+  const sc=Math.min(d.w,d.h)*0.38/((S3.side-1)/2+1);
+  const rad=Math.max(3,sc*0.30);
+  const items=S3.nuc.map(q=>{const P=prj(K3,q.x,q.y,q.z,cx,cy,sc);
+    return {x:P.x,y:P.y,z:P.z,s:P.s,a:q.a,f:q.f};});
+  items.sort((a,b)=>b.z-a.z);
+  items.forEach(it=>{
+    if(it.a)orb(g,it.x,it.y,rad*it.s,"#38bdf8");
+    else{
+      if(it.f>0){g.beginPath();g.arc(it.x,it.y,rad*it.s*(1+(1-it.f)*1.8),0,7);
+        g.strokeStyle="rgba(248,113,113,"+Math.max(0,it.f)+")";g.lineWidth=2;g.stroke();}
+      orb(g,it.x,it.y,rad*it.s*0.62,COL.dead,0.8);
+    }
+  });
+  g.fillStyle="#94a3b8";g.font="600 12px "+FF();g.textAlign="left";g.textBaseline="alphabetic";
+  g.fillText("ก้อน "+S3.side+"×"+S3.side+"×"+S3.side+" = "+S3.N0+" นิวเคลียส",12,d.h-12);
+  const dg=fit(c3g),gg=dg.g;gg.clearRect(0,0,dg.w,dg.h);
+  const PAD=34,W=dg.w-PAD-12,H=dg.h-28,tmax=Math.max(S3.T*4,S3.t,1);
+  gg.strokeStyle="#334155";gg.lineWidth=1;gg.beginPath();
+  gg.moveTo(PAD,6);gg.lineTo(PAD,6+H);gg.lineTo(PAD+W,6+H);gg.stroke();
+  gg.setLineDash([5,4]);gg.strokeStyle="#64748b";gg.beginPath();
+  for(let i=0;i<=W;i++){const tt=i/W*tmax,nn=S3.N0*Math.pow(2,-tt/S3.T);
+    const X=PAD+i,Y=6+H-(nn/S3.N0)*H;i?gg.lineTo(X,Y):gg.moveTo(X,Y);}
+  gg.stroke();gg.setLineDash([]);
+  gg.strokeStyle="#38bdf8";gg.lineWidth=2.4;gg.beginPath();
+  S3.hist.forEach((h,i)=>{const X=PAD+h.t/tmax*W,Y=6+H-(h.n/S3.N0)*H;i?gg.lineTo(X,Y):gg.moveTo(X,Y);});
+  gg.stroke();
+  for(let k=1;k<=4;k++){const X=PAD+(S3.T*k)/tmax*W;if(X>PAD+W)break;
+    gg.strokeStyle="rgba(248,113,113,.38)";gg.lineWidth=1;gg.beginPath();
+    gg.moveTo(X,6);gg.lineTo(X,6+H);gg.stroke();
+    gg.fillStyle="#94a3b8";gg.font="11px "+FF();gg.textAlign="center";
+    gg.textBaseline="alphabetic";gg.fillText(k+"T",X,dg.h-6);}
+  gg.fillStyle="#94a3b8";gg.textAlign="right";gg.font="11px "+FF();
+  gg.fillText(String(S3.N0),PAD-4,12);gg.fillText("0",PAD-4,6+H);
+  requeue("d3",draw3,"t3");
+}
+
+/* ===== 4 ===== */
+const c4=document.getElementById("c4"),K4=Cam(c4,{rx:-0.33,ry:0.5,spin:0.14});
+let S4={fuel:[],nt:[],frag:[],fis:0,ctrl:0,side:4},t4p=0;
+function reset4(){
+  S4.fuel=[];S4.nt=[];S4.frag=[];S4.fis=0;
+  const s=S4.side,h=(s-1)/2;
+  for(let i=0;i<s;i++)for(let j=0;j<s;j++)for(let k=0;k<s;k++)
+    S4.fuel.push({x:i-h,y:j-h,z:k-h,on:true,fl:0});
+  upd4();
+}
+function upd4(){
+  document.getElementById("r4").innerHTML=
+   `<div>ฟิชชันที่เกิดแล้ว<b>${S4.fis}</b></div>
+    <div>นิวตรอนลอยอยู่<b>${S4.nt.length}</b></div>
+    <div>เชื้อเพลิงเหลือ<b>${S4.fuel.filter(f=>f.on).length} / ${S4.fuel.length}</b></div>
+    <div>พลังงานรวม<b>${(S4.fis*200).toLocaleString()} MeV</b></div>`;
+}
+document.getElementById("s4k").oninput=e=>{S4.ctrl=+e.target.value;
+  document.getElementById("v4k").textContent=S4.ctrl+" %";};
+document.getElementById("b4go").onclick=()=>{
+  S4.nt.push({x:-3.6,y:(Math.random()-.5)*0.7,z:(Math.random()-.5)*0.7,
+              vx:1.5,vy:(Math.random()-.5)*0.2,vz:(Math.random()-.5)*0.2});
+};
+document.getElementById("b4rst").onclick=reset4;
+function draw4(){
+  const d=fit(c4);if(d.w<30)return requeue("d4",draw4,"t4");
+  const g=d.g;g.clearRect(0,0,d.w,d.h);
+  const now=performance.now()/1000,dt=Math.min(.05,now-(t4p||now));t4p=now;
+  step(K4,dt);
+  const cx=d.w/2,cy=d.h/2,sc=Math.min(d.w,d.h)*0.19;
+  S4.nt.forEach(nn=>{
+    nn.x+=nn.vx*dt*2.2;nn.y+=nn.vy*dt*2.2;nn.z+=nn.vz*dt*2.2;
+    for(const f of S4.fuel){
+      if(!f.on)continue;
+      const dx=nn.x-f.x,dy=nn.y-f.y,dz=nn.z-f.z;
+      if(dx*dx+dy*dy+dz*dz<0.26){
+        if(Math.random()*100<S4.ctrl){nn.dead=true;break;}
+        f.on=false;f.fl=1;S4.fis++;nn.dead=true;
+        S4.frag.push({x:f.x,y:f.y,z:f.z,vx:-0.9,vy:0.5,vz:0.3,c:"#22d3ee",lab:"Ba-141",life:1});
+        S4.frag.push({x:f.x,y:f.y,z:f.z,vx:0.9,vy:-0.5,vz:-0.3,c:"#a3e635",lab:"Kr-92",life:1});
+        for(let q=0;q<3;q++){
+          const th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
+          S4.nt.push({x:f.x,y:f.y,z:f.z,vx:Math.sin(ph)*Math.cos(th)*1.25,
+            vy:Math.sin(ph)*Math.sin(th)*1.25,vz:Math.cos(ph)*1.25});
+        }
+        break;
+      }
+    }
+  });
+  S4.nt=S4.nt.filter(n=>!n.dead&&Math.abs(n.x)<7&&Math.abs(n.y)<7&&Math.abs(n.z)<7);
+  if(S4.nt.length>400)S4.nt.length=400;
+  S4.frag.forEach(f=>{f.x+=f.vx*dt*1.6;f.y+=f.vy*dt*1.6;f.z+=f.vz*dt*1.6;f.life-=dt*0.5;});
+  S4.frag=S4.frag.filter(f=>f.life>0);
+  S4.fuel.forEach(f=>{if(!f.on&&f.fl>0)f.fl-=dt*1.4;});
+  const items=[];
+  S4.fuel.forEach(f=>{
+    const P=prj(K4,f.x,f.y,f.z,cx,cy,sc);
+    if(f.on)items.push({x:P.x,y:P.y,z:P.z,t:"u",r:sc*0.22*P.s});
+    else if(f.fl>0)items.push({x:P.x,y:P.y,z:P.z,t:"boom",f:f.fl,r:sc*0.22*P.s});
+  });
+  S4.nt.forEach(n=>{const P=prj(K4,n.x,n.y,n.z,cx,cy,sc);
+    items.push({x:P.x,y:P.y,z:P.z,t:"n",r:sc*0.085*P.s});});
+  S4.frag.forEach(f=>{const P=prj(K4,f.x,f.y,f.z,cx,cy,sc);
+    items.push({x:P.x,y:P.y,z:P.z,t:"f",r:sc*0.15*P.s,c:f.c,lab:f.lab,a:f.life});});
+  items.sort((a,b)=>b.z-a.z);
+  items.forEach(it=>{
+    if(it.t==="u"){orb(g,it.x,it.y,it.r,COL.u);
+      if(it.r>9){g.fillStyle="#431407";g.font="bold "+Math.round(it.r*0.95)+"px "+FF();
+        g.textAlign="center";g.textBaseline="middle";g.fillText("U",it.x,it.y);}}
+    else if(it.t==="n")orb(g,it.x,it.y,Math.max(2.2,it.r),"#cbd5e1");
+    else if(it.t==="f"){orb(g,it.x,it.y,it.r,it.c,it.a);
+      g.globalAlpha=Math.max(0,it.a);g.fillStyle="#fff";g.font="bold 10px "+FF();
+      g.textAlign="center";g.textBaseline="alphabetic";
+      g.fillText(it.lab,it.x,it.y+it.r+11);g.globalAlpha=1;}
+    else{g.beginPath();g.arc(it.x,it.y,it.r*(1+(1-it.f)*2.2),0,7);
+      g.strokeStyle="rgba(251,191,36,"+Math.max(0,it.f)+")";g.lineWidth=2.5;g.stroke();}
+  });
+  if(S4.ctrl>0){
+    const h=S4.ctrl/100;
+    for(let i=0;i<3;i++){
+      const X=-1.1+i*1.1;
+      const a=prj(K4,X,2.7,0,cx,cy,sc),b=prj(K4,X,2.7-4.6*h,0,cx,cy,sc);
+      g.strokeStyle="rgba(148,163,184,.85)";g.lineWidth=Math.max(3,10*a.s);
+      g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+    }
+    g.fillStyle="#cbd5e1";g.font="600 12px "+FF();g.textAlign="left";
+    g.textBaseline="alphabetic";g.fillText("แท่งควบคุม "+S4.ctrl+"%",12,18);
+  }
+  upd4();
+  requeue("d4",draw4,"t4");
+}
+
+/* ===== 5 ===== */
+const c5=document.getElementById("c5"),c5g=document.getElementById("c5g");
+const K5=Cam(c5,{rx:-0.26,ry:0.5,spin:0.18});
+const NUC={"2,1":{m:2.013553,th:"ดิวเทอรอน"},"4,2":{m:4.001506,th:"ฮีเลียม-4"},
+ "12,6":{m:11.996706,th:"คาร์บอน-12"},"20,10":{m:19.986950,th:"นีออน-20"},
+ "56,26":{m:55.920662,th:"เหล็ก-56"},"235,92":{m:234.993422,th:"ยูเรเนียม-235"}};
+let S5={A:2,Z:1,t:0},t5p=0;
+function be(A,Z){const r=NUC[A+","+Z];if(!r)return null;
+  const tot=Z*MP+(A-Z)*MN,dm=tot-r.m;
+  return {tot:tot,m:r.m,dm:dm,be:dm*U2MEV,per:dm*U2MEV/A,th:r.th};}
+function upd5(){
+  const r=be(S5.A,S5.Z);if(!r)return;
+  document.getElementById("r5").innerHTML=
+   `<div>ชั่งแยกทีละตัว<b>${r.tot.toFixed(6)} u</b></div>
+    <div>ชั่งตอนรวมกัน<b>${r.m.toFixed(6)} u</b></div>
+    <div>มวลพร่อง<b>${r.dm.toFixed(6)} u</b></div>
+    <div>B.E. รวม<b>${r.be.toFixed(2)} MeV</b></div>
+    <div>B.E. ต่อนิวคลีออน<b>${r.per.toFixed(2)} MeV</b></div>`;
+}
+document.querySelectorAll("[data-nuc]").forEach(b=>b.onclick=()=>{
+  const[a,z]=b.dataset.nuc.split(",").map(Number);S5.A=a;S5.Z=z;upd5();});
+function draw5(){
+  const d=fit(c5);if(d.w<30)return requeue("d5",draw5,"t5");
+  const g=d.g;g.clearRect(0,0,d.w,d.h);
+  const now=performance.now()/1000,dt=Math.min(.05,now-(t5p||now));t5p=now;
+  step(K5,dt);S5.t+=dt;
+  const r=be(S5.A,S5.Z);if(!r)return requeue("d5",draw5,"t5");
+  const A=S5.A,show=Math.min(A,80);
+  const kinds=mixPN(show,Math.max(1,Math.round(S5.Z*show/A)));
+  const pts=packBall(show);
+  const L=d.w*0.26,R=d.w*0.74,cy=d.h*0.46;
+  const sc=Math.min(d.h*0.22,d.w*0.12);
+  const pr=Math.max(3.5,Math.min(11, sc/Math.pow(show,0.33)*1.0));
+  g.strokeStyle="#1e293b";g.lineWidth=1;g.beginPath();
+  g.moveTo(d.w/2,18);g.lineTo(d.w/2,d.h-46);g.stroke();
+  g.fillStyle="#cbd5e1";g.font="600 13px "+FF();g.textAlign="center";
+  g.textBaseline="alphabetic";
+  const hy=d.w<640?52:22; /* จอแคบเลื่อนหัวข้อลง หลบป้าย "ลากเพื่อหมุน" */
+  g.fillText("แยกกันอยู่",L,hy);g.fillText("รวมเป็นนิวเคลียสแล้ว",R,hy);
+  const ex=1.95+Math.sin(S5.t)*0.07,items=[];
+  pts.forEach((q,i)=>{const P=prj(K5,q.x*ex,q.y*ex,q.z*ex,L,cy,sc);
+    items.push({x:P.x,y:P.y,z:P.z,r:pr*P.s,c:COL[kinds[i]]});});
+  pts.forEach((q,i)=>{const P=prj(K5,q.x,q.y,q.z,R,cy,sc);
+    items.push({x:P.x,y:P.y,z:P.z,r:pr*P.s,c:COL[kinds[i]]});});
+  items.sort((a,b)=>b.z-a.z);
+  items.forEach(it=>orb(g,it.x,it.y,it.r,it.c));
+  if(A>show){g.fillStyle="#64748b";g.font="11px "+FF();g.textAlign="center";
+    g.fillText("(วาด "+show+" จาก "+A+" ตัว)",R,d.h-46);}
+  g.textAlign="center";g.fillStyle="#fbbf24";g.font="bold 15px "+FF();
+  g.fillText("มวลหายไป "+r.dm.toFixed(6)+" u",d.w/2,d.h-24);
+  g.fillStyle="#fde68a";g.font="600 13px "+FF();
+  g.fillText("→ กลายเป็นพลังงานยึดเหนี่ยว "+r.be.toFixed(1)+" MeV",d.w/2,d.h-7);
+  const dg=fit(c5g),gg=dg.g;gg.clearRect(0,0,dg.w,dg.h);
+  const PAD=38,W=dg.w-PAD-14,H=dg.h-30;
+  gg.strokeStyle="#334155";gg.lineWidth=1;gg.beginPath();
+  gg.moveTo(PAD,8);gg.lineTo(PAD,8+H);gg.lineTo(PAD+W,8+H);gg.stroke();
+  const P3=Object.keys(NUC).map(k=>{const[a,z]=k.split(",").map(Number),q=be(a,z);
+    return {A:a,per:q.per,sel:(a===S5.A&&z===S5.Z),th:q.th};}).sort((x,y)=>x.A-y.A);
+  const maxA=240,maxP=9.5;
+  gg.strokeStyle="#38bdf8";gg.lineWidth=2.2;gg.beginPath();
+  P3.forEach((q,i)=>{const X=PAD+Math.pow(q.A/maxA,0.5)*W,Y=8+H-(q.per/maxP)*H;
+    i?gg.lineTo(X,Y):gg.moveTo(X,Y);});
+  gg.stroke();
+  P3.forEach(q=>{const X=PAD+Math.pow(q.A/maxA,0.5)*W,Y=8+H-(q.per/maxP)*H;
+    const rr=q.sel?6+Math.sin(S5.t*5)*1.6:3.6;
+    gg.beginPath();gg.arc(X,Y,rr,0,7);gg.fillStyle=q.sel?"#fbbf24":"#38bdf8";gg.fill();
+    if(q.sel){gg.fillStyle="#fde68a";gg.font="600 11px "+FF();gg.textAlign="center";
+      gg.textBaseline="alphabetic";lb(gg,q.th,X,Y<30?Y+24:Y-13);}});
+  gg.fillStyle="#94a3b8";gg.font="11px "+FF();gg.textAlign="right";
+  gg.textBaseline="alphabetic";gg.fillText("9",PAD-4,14);gg.fillText("0",PAD-4,8+H);
+  gg.textAlign="center";gg.fillText("เลขมวล A →",PAD+W/2,dg.h-5);
+  gg.save();gg.translate(12,8+H/2);gg.rotate(-Math.PI/2);gg.textAlign="center";
+  gg.fillText("B.E./นิวคลีออน (MeV)",0,0);gg.restore();
+  requeue("d5",draw5,"t5");
+}
+
+function hexA(h,a){const n=parseInt(h.slice(1),16);
+  return "rgba("+(n>>16)+","+((n>>8)&255)+","+(n&255)+","+a+")";}
+
+/* ===== 6 · สสวท 20.4 ป้องกันอันตรายจากรังสี ===== */
+const c6=document.getElementById("c6"),K6=Cam(c6,{rx:-0.32,ry:0.16,auto:false});
+const R6=1200,RHO6=0.35,PB6=0.9,SRC6=-2.2,V6=6; // ลำ/วิ · รัศมีตัวคน (ม.) · ตะกั่วดูดกลืน 90% (สาธิต) · ตำแหน่งต้นกำเนิด · ความเร็วที่วาด
+let S6={d:1,shield:false,dur:10,run:false,wait:false,t:0,hits:0,blk:0,acc:0,ph:[],fl:[],log:[]},t6p=0;
+function upd6(){
+  document.getElementById("r6").innerHTML=
+   `<div>ระยะห่าง<b>${S6.d.toFixed(1)} ม.</b></div>
+    <div>แผ่นตะกั่ว<b>${S6.shield?"มี":"ไม่มี"}</b></div>
+    <div>เวลาที่อยู่ใกล้<b>${Math.min(S6.t,S6.dur).toFixed(1)} / ${S6.dur} วิ</b></div>
+    <div>รังสีที่โดนตัว<b>${S6.hits} ครั้ง</b></div>
+    <div>ตะกั่วกันไว้<b>${S6.blk} ครั้ง</b></div>`;
+}
+function log6(){
+  const L=document.getElementById("log6");
+  if(!S6.log.length){L.innerHTML="ยังไม่มีผล — วัดที่ <b>1 ม. ไม่มีตะกั่ว</b> ก่อน จะได้มีตัวเทียบ แล้วค่อยเปลี่ยนทีละอย่าง";return;}
+  const base=S6.log.find(r=>r.d===1&&!r.sh);
+  L.innerHTML="<b>ตารางผลที่วัดได้</b><br>"+S6.log.map((r,i)=>{
+    const rate=r.h/r.dur;
+    const cmp=(base&&r!==base)?` · <b>${(rate/(base.h/base.dur)).toFixed(2)} เท่า</b>ของที่ 1 ม. ไม่มีตะกั่ว`:"";
+    return `${i+1}. ระยะ ${r.d.toFixed(1)} ม. · ${r.dur} วิ · ${r.sh?"มีตะกั่ว":"ไม่มีตะกั่ว"} → <b>${r.h} ครั้ง</b> (${rate.toFixed(1)} ครั้ง/วิ)${cmp}`;
+  }).join("<br>");
+}
+function cancel6(){
+  S6.run=false;S6.wait=false;S6.t=0;S6.hits=0;S6.blk=0;S6.ph.forEach(p=>p.c=false);
+  document.getElementById("b6go").textContent="▶ เริ่มรับรังสี";upd6();
+}
+document.getElementById("s6d").oninput=e=>{S6.d=+e.target.value;
+  document.getElementById("v6d").textContent=S6.d.toFixed(1)+" ม.";cancel6();};
+document.getElementById("b6sh").onclick=e=>{S6.shield=!S6.shield;
+  e.target.textContent=S6.shield?"🧱 เอาแผ่นตะกั่วออก":"🧱 ใส่แผ่นตะกั่วกั้น";cancel6();};
+document.querySelectorAll("[data-dur]").forEach(b=>b.onclick=()=>{S6.dur=+b.dataset.dur;
+  document.querySelectorAll("[data-dur]").forEach(x=>x.classList.toggle("ghost",x!==b));cancel6();});
+document.getElementById("b6go").onclick=e=>{cancel6();S6.run=true;e.target.textContent="⏳ กำลังรับรังสี…";};
+document.getElementById("b6clr").onclick=()=>{S6.log=[];log6();};
+function emit6(n){
+  // ปล่อยรังสีทีละลำในทิศสุ่ม แล้วเช็กเรขาคณิตจริงว่าลำนั้นชนทรงกลม "คน" รัศมี RHO6 ที่ระยะ d หรือไม่
+  const d=S6.d,xs=d*0.55;
+  for(let i=0;i<n;i++){
+    const z=2*Math.random()-1,ph=Math.random()*6.2832,r=Math.sqrt(1-z*z);
+    const u=[z,r*Math.cos(ph),r*Math.sin(ph)];
+    const off=d*d*(1-u[0]*u[0]);
+    if(u[0]>0&&off<=RHO6*RHO6){
+      const L=d*u[0]-Math.sqrt(RHO6*RHO6-off);
+      if(S6.shield&&Math.random()<PB6)S6.ph.push({u:u,L:xs/u[0],t:0,f:"b",c:S6.run});
+      else S6.ph.push({u:u,L:L,t:0,f:"h",c:S6.run});
+    }else if(Math.random()<0.06)S6.ph.push({u:u,L:4.6,t:0,f:"m",c:false});
+  }
+}
+function draw6(){
+  const d=fit(c6);if(d.w<30)return requeue("d6",draw6,"t6");
+  const g=d.g;g.clearRect(0,0,d.w,d.h);
+  const now=performance.now()/1000,dt=Math.min(.05,now-(t6p||now));t6p=now;
+  step(K6,dt);
+  if(S6.run){S6.t+=dt;if(S6.t>=S6.dur){S6.t=S6.dur;S6.run=false;S6.wait=true;}}
+  S6.acc+=R6*dt;const n=Math.floor(S6.acc);S6.acc-=n;emit6(n);
+  for(const p of S6.ph){p.t+=dt;
+    if(p.t*V6>=p.L){p.done=true;
+      const P=[SRC6+p.u[0]*p.L,p.u[1]*p.L,p.u[2]*p.L];
+      if(p.f==="h"){if(p.c)S6.hits++;S6.fl.push({p:P,a:1,c:"#fde047"});}
+      else if(p.f==="b"){if(p.c)S6.blk++;S6.fl.push({p:P,a:1,c:"#cbd5e1"});}
+    }}
+  S6.ph=S6.ph.filter(p=>!p.done);
+  if(S6.wait&&!S6.ph.some(p=>p.c)){   // รอให้ลำที่ปล่อยออกไประหว่างจับเวลาไปถึงให้ครบก่อนสรุปผล
+    S6.wait=false;S6.log.push({d:S6.d,sh:S6.shield,dur:S6.dur,h:S6.hits});
+    if(S6.log.length>8)S6.log.shift();
+    document.getElementById("b6go").textContent="▶ วัดอีกรอบ";log6();upd6();
+  }
+  if(S6.run||S6.wait)upd6();
+  S6.fl.forEach(f=>f.a-=dt*2.4);S6.fl=S6.fl.filter(f=>f.a>0);
+  const cx=d.w*0.5,cy=d.h*0.5,sc=Math.min(d.w/5.6,d.h/2.4);
+  g.strokeStyle="rgba(148,163,184,.13)";g.lineWidth=1;
+  for(let i=0;i<=10;i++){const X=-2.6+i*0.5,a=prj(K6,X,-0.8,-1.2,cx,cy,sc),b=prj(K6,X,-0.8,1.2,cx,cy,sc);
+    g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();}
+  for(let j=0;j<=4;j++){const Z=-1.2+j*0.6,a=prj(K6,-2.6,-0.8,Z,cx,cy,sc),b=prj(K6,2.4,-0.8,Z,cx,cy,sc);
+    g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();}
+  const px=SRC6+S6.d;
+  const r1=prj(K6,SRC6,-0.8,0,cx,cy,sc),r2=prj(K6,px,-0.8,0,cx,cy,sc);
+  g.setLineDash([6,5]);g.strokeStyle="rgba(250,204,21,.7)";g.lineWidth=1.6;
+  g.beginPath();g.moveTo(r1.x,r1.y);g.lineTo(r2.x,r2.y);g.stroke();g.setLineDash([]);
+  g.fillStyle="#fde68a";g.font="600 13px "+FF();g.textAlign="center";g.textBaseline="alphabetic";
+  lb(g,"d = "+S6.d.toFixed(1)+" ม.",(r1.x+r2.x)/2,(r1.y+r2.y)/2+18);
+  if(S6.shield)slab(g,K6,(SRC6+S6.d*0.55)*sc,0.035*sc,0.62*sc,0.62*sc,cx,cy,"#64748b","ตะกั่ว");
+  const it=[],pulse=1+Math.sin(now*6)*0.08;
+  const s0=prj(K6,SRC6,0,0,cx,cy,sc);
+  it.push({x:s0.x,y:s0.y,z:s0.z,r:0.17*sc*s0.s*pulse,c:"#a855f7"});
+  const pb=prj(K6,px,0,0,cx,cy,sc),ph=prj(K6,px,0.47,0,cx,cy,sc);
+  it.push({x:pb.x,y:pb.y,z:pb.z,r:RHO6*sc*pb.s,c:"#eab308"});
+  it.push({x:ph.x,y:ph.y,z:ph.z,r:0.16*sc*ph.s,c:"#eab308"});
+  S6.ph.forEach(p=>{const L=Math.min(p.t*V6,p.L);
+    const P=prj(K6,SRC6+p.u[0]*L,p.u[1]*L,p.u[2]*L,cx,cy,sc);
+    it.push({x:P.x,y:P.y,z:P.z,r:Math.max(1.6,0.035*sc*P.s),c:p.f==="m"?"#6d28d9":"#d8b4fe"});});
+  it.sort((a,b)=>b.z-a.z);
+  it.forEach(o=>orb(g,o.x,o.y,o.r,o.c));
+  S6.fl.forEach(f=>{const P=prj(K6,f.p[0],f.p[1],f.p[2],cx,cy,sc);
+    g.beginPath();g.arc(P.x,P.y,(1-f.a)*14+3,0,7);g.strokeStyle=f.c;
+    g.globalAlpha=Math.max(0,f.a);g.lineWidth=2;g.stroke();g.globalAlpha=1;});
+  g.textAlign="center";g.textBaseline="alphabetic";g.font="600 12px "+FF();
+  g.fillStyle="#e9d5ff";lb(g,"ต้นกำเนิดรังสีแกมมา",s0.x,s0.y+0.17*sc*s0.s+18);
+  g.fillStyle="#fef08a";lb(g,"คน",ph.x,ph.y-0.16*sc*ph.s-8);
+  requeue("d6",draw6,"t6");
+}
+
+/* ----- โซเดียม-24 ในหลอดเลือด ----- */
+const c6b=document.getElementById("c6b"),K6b=Cam(c6b,{rx:-0.30,ry:0.22,auto:false});
+const PATH6={T:[[-3.2,0,0],[-0.7,0,0]],
+  A:[[-0.7,0,0],[0.4,0.8,0.45],[3.1,1.1,0.75]],
+  B:[[-0.7,0,0],[0.4,-0.8,-0.45],[3.1,-1.1,-0.75]]};
+function plen(P){const L=[0];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];
+  L.push(L[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]));}return L;}
+const PL6={T:plen(PATH6.T),A:plen(PATH6.A),B:plen(PATH6.B)};
+const len6=k=>PL6[k][PL6[k].length-1];
+function pat(k,s){const P=PATH6[k],L=PL6[k];s=Math.max(0,Math.min(len6(k),s));
+  for(let i=1;i<P.length;i++)if(s<=L[i]||i===P.length-1){const u=(s-L[i-1])/((L[i]-L[i-1])||1);
+    return [P[i-1][0]+(P[i][0]-P[i-1][0])*u,P[i-1][1]+(P[i][1]-P[i-1][1])*u,P[i-1][2]+(P[i][2]-P[i-1][2])*u];}}
+const DET6={A:(()=>{const p=pat("A",len6("A")*0.8);return [p[0],p[1]+0.6,p[2]];})(),
+            B:(()=>{const p=pat("B",len6("B")*0.8);return [p[0],p[1]-0.6,p[2]];})()};
+let S6b={blk:"A",tr:[],acc:0,cnt:{A:[],B:[]},t:0,shown:false,fl:[],ui:0},t6bp=0;
+function newPatient(){
+  const o=["A","B","none"];S6b.blk=o[Math.floor(Math.random()*3)];
+  S6b.tr=[];S6b.cnt={A:[],B:[]};S6b.t=0;S6b.shown=false;S6b.fl=[];
+  document.getElementById("exp6b").innerHTML="รอให้เลือดไหลสัก 8 วินาที ให้ตัวเลขของเครื่องวัดทั้งสองนิ่งก่อน แล้วค่อยทาย";
+}
+document.getElementById("b6new").onclick=newPatient;
+document.querySelectorAll("[data-g6]").forEach(b=>b.onclick=()=>{
+  const E=document.getElementById("exp6b");
+  if(S6b.t<7){E.innerHTML="ยังเร็วไป — รอให้ตัวเลขนิ่งอีกสักครู่";return;}
+  const nA=S6b.cnt.A.length,nB=S6b.cnt.B.length,ok=b.dataset.g6===S6b.blk;S6b.shown=true;
+  const where=S6b.blk==="none"?"ไม่มีเส้นไหนอุดตัน":"เส้นที่อุดตันคือ <b>เส้น "+S6b.blk+"</b> (ก้อนสีส้มที่เพิ่งโผล่)";
+  E.innerHTML=(ok?"✅ ถูก — ":"❌ ยังไม่ใช่ — ")+where+
+    `<br>6 วินาทีล่าสุด เครื่องวัด A นับได้ <b>${nA}</b> ครั้ง · B นับได้ <b>${nB}</b> ครั้ง<br>`+
+    (S6b.blk==="none"?"สองเส้นนับได้ใกล้เคียงกัน แปลว่าเลือดไหลผ่านพอ ๆ กัน"
+      :"เส้นที่<b>นับรังสีได้น้อยกว่าชัดเจน</b> คือเส้นที่โซเดียม-24 ไหลผ่านน้อย เพราะมีการอุดตัน — ตรงกับขั้นที่ 4 ในหนังสือ")+
+    "<br>กด 🔀 คนไข้คนใหม่ เพื่อลองอีกครั้ง";
+});
+function draw6b(){
+  const d=fit(c6b);if(d.w<30)return requeue("d6b",draw6b,"t6");
+  const g=d.g;g.clearRect(0,0,d.w,d.h);
+  const now=performance.now()/1000,dt=Math.min(.05,now-(t6bp||now));t6bp=now;
+  step(K6b,dt);S6b.t+=dt;
+  S6b.acc+=7*dt;
+  while(S6b.acc>=1){S6b.acc-=1;S6b.tr.push({k:"T",s:0,o:[(Math.random()-.5)*0.14,(Math.random()-.5)*0.14]});}
+  S6b.tr.forEach(q=>{
+    q.s+=1.3*dt;
+    if(q.k==="T"&&q.s>=len6("T")){
+      const wA=S6b.blk==="A"?0.12:1,wB=S6b.blk==="B"?0.12:1;  // เส้นที่ตันมีเลือดไหลเข้าน้อย
+      q.k=Math.random()*(wA+wB)<wA?"A":"B";q.s=0;
+    }else if(q.k!=="T"&&q.s>=len6(q.k))q.gone=true;
+    if(!q.gone&&Math.random()<2.4*dt){   // โซเดียม-24 แต่ละตัวปล่อยรังสีแกมมาแบบสุ่ม
+      const P=pat(q.k,q.s),near=q.k!=="T"&&q.s>len6(q.k)*0.55;
+      S6b.fl.push({p:[P[0],P[1]+q.o[0],P[2]+q.o[1]],a:1,det:near?q.k:null});
+      if(near)S6b.cnt[q.k].push(S6b.t);
+    }
+  });
+  S6b.tr=S6b.tr.filter(q=>!q.gone);
+  ["A","B"].forEach(k=>{S6b.cnt[k]=S6b.cnt[k].filter(t=>t>S6b.t-6);});
+  S6b.fl.forEach(f=>f.a-=dt*2);S6b.fl=S6b.fl.filter(f=>f.a>0);
+  S6b.ui+=dt;
+  if(S6b.ui>0.25){S6b.ui=0;
+    document.getElementById("r6b").innerHTML=
+     `<div>เครื่องวัด A (6 วิล่าสุด)<b>${S6b.cnt.A.length} ครั้ง</b></div>
+      <div>เครื่องวัด B (6 วิล่าสุด)<b>${S6b.cnt.B.length} ครั้ง</b></div>
+      <div>เวลาที่ผ่านไป<b>${Math.floor(S6b.t)} วิ</b></div>`;}
+  const cx=d.w*0.5,cy=d.h*0.5,sc=Math.min(d.w/7.4,d.h/4.4);
+  g.lineCap="round";
+  ["T","A","B"].forEach(k=>{
+    const pts=[];for(let i=0;i<=30;i++){const q=pat(k,len6(k)*i/30);pts.push(prj(K6b,q[0],q[1],q[2],cx,cy,sc));}
+    g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));
+    g.strokeStyle="rgba(220,38,38,.32)";g.lineWidth=Math.max(6,0.36*sc*pts[15].s);g.stroke();
+    g.strokeStyle="rgba(254,202,202,.16)";g.lineWidth=Math.max(2,0.12*sc*pts[15].s);g.stroke();
+  });
+  g.lineCap="butt";
+  if(S6b.shown&&S6b.blk!=="none"){const q=pat(S6b.blk,len6(S6b.blk)*0.4);
+    const P=prj(K6b,q[0],q[1],q[2],cx,cy,sc);orb(g,P.x,P.y,0.2*sc*P.s,"#f59e0b");}
+  const it=[];
+  S6b.tr.forEach(q=>{const p=pat(q.k,q.s);const P=prj(K6b,p[0],p[1]+q.o[0],p[2]+q.o[1],cx,cy,sc);
+    it.push({x:P.x,y:P.y,z:P.z,r:0.075*sc*P.s,c:"#f472b6"});});
+  const DP={};
+  ["A","B"].forEach(k=>{const P=prj(K6b,DET6[k][0],DET6[k][1],DET6[k][2],cx,cy,sc);DP[k]=P;
+    it.push({x:P.x,y:P.y,z:P.z,r:0.2*sc*P.s,c:"#475569"});});
+  it.sort((a,b)=>b.z-a.z);it.forEach(o=>orb(g,o.x,o.y,o.r,o.c));
+  S6b.fl.forEach(f=>{const P=prj(K6b,f.p[0],f.p[1],f.p[2],cx,cy,sc);
+    g.globalAlpha=Math.max(0,f.a);
+    if(f.det){const D=DP[f.det];g.strokeStyle="rgba(192,132,252,.45)";g.lineWidth=1;
+      g.beginPath();g.moveTo(P.x,P.y);g.lineTo(D.x,D.y);g.stroke();}
+    g.beginPath();g.arc(P.x,P.y,(1-f.a)*9+2,0,7);g.strokeStyle="#c084fc";g.lineWidth=1.6;g.stroke();
+    g.globalAlpha=1;});
+  g.font="600 12px "+FF();g.textAlign="center";g.textBaseline="alphabetic";g.fillStyle="#cbd5e1";
+  lb(g,"เครื่องวัด A",DP.A.x,DP.A.y-0.2*sc*DP.A.s-8);
+  const rB=0.2*sc*DP.B.s,yB=DP.B.y+rB+18; /* ใต้เครื่องวัดที่ไม่พอก็เขียนข้าง ๆ */
+  if(yB<d.h-6)lb(g,"เครื่องวัด B",DP.B.x,yB);else lb(g,"เครื่องวัด B",DP.B.x+rB+42,DP.B.y+4);
+  const h0=pat("T",0),H0=prj(K6b,h0[0],h0[1],h0[2],cx,cy,sc);
+  g.fillStyle="#fecaca";lb(g,"ฉีดโซเดียม-24 เข้าตรงนี้",H0.x,H0.y-16);
+  requeue("d6b",draw6b,"t6");
+}
+(function(){
+  const DOSE=[[2.2,"ระดับรังสีปกติในธรรมชาติ ที่แต่ละคนได้รับใน 1 ปี","#10b981"],
+    [5,"เกณฑ์สูงสุดที่อนุญาตให้สาธารณชนได้รับใน 1 ปี","#10b981"],
+    [50,"เกณฑ์สูงสุดที่อนุญาตให้ผู้ปฏิบัติงานทางรังสีได้รับใน 1 ปี","#10b981"],
+    [250,"ไม่ปรากฏอาการผิดปกติทั้งระยะสั้นและระยะยาว","#84cc16"],
+    [500,"เม็ดเลือดขาวลดลงเล็กน้อย","#f59e0b"],
+    [1000,"คลื่นเหียน อ่อนเพลีย เม็ดเลือดขาวลดลง","#f59e0b"],
+    [3000,"อาเจียน ท้องเสีย ผมร่วง มีไข้ … อาจเสียชีวิตภายใน 3–6 สัปดาห์","#ef4444"],
+    [6000,"อาการรุนแรงภายใน 1–2 ชั่วโมง มีโอกาสเสียชีวิต 50% ภายใน 2–6 สัปดาห์","#dc2626"],
+    [10000,"ผิวหนังพองบวม เสียชีวิตภายใน 2–3 สัปดาห์","#991b1b"]];
+  document.getElementById("dose6").innerHTML=DOSE.map(([v,t,c])=>
+    `<div class="v">${v.toLocaleString()} mSv</div><div><div class="bar" style="width:${Math.max(6,Math.log10(v)/4*100).toFixed(1)}%;background:${c}"></div><div class="t">${t}</div></div>`).join("");
+})();
+
+/* ===== 7 · สสวท 20.5 ฟิสิกส์อนุภาค ===== */
+const c7=document.getElementById("c7"),K7=Cam(c7,{rx:-0.22,ry:0.4,spin:0.22});
+const QC={u:"#fb923c",d:"#34d399"};
+function qsum(q){const v=q.map(x=>x==="u"?2:-1),s=v.reduce((a,b)=>a+b,0);
+  return v.map(x=>x===2?"+⅔":"−⅓").join(" ")+" = "+(s>0?"+":"")+(s/3);}
+const LV7=[
+ {n:"อะตอม",sz:"≈ 10⁻¹⁰ ม.",in:"นิวเคลียส + อิเล็กตรอน",el:"ไม่ใช่",
+  tx:()=>"อะตอมคาร์บอน: <b>นิวเคลียสเล็กมาก</b>อยู่ตรงกลาง อิเล็กตรอน 6 ตัวอยู่รอบนอก · "+
+         "อิเล็กตรอน (สีฟ้า) เป็น<b>อนุภาคมูลฐาน</b>อยู่แล้ว ซูมเข้าไปก็ไม่เจออะไรข้างใน — กดขั้นที่ 2 เพื่อซูมเข้านิวเคลียส"},
+ {n:"นิวเคลียส",sz:"≈ 10⁻¹⁴ ม.",in:"โปรตอน 6 + นิวตรอน 6",el:"ไม่ใช่",
+  tx:()=>"นิวเคลียสคาร์บอน-12 = โปรตอน 6 (แดง) + นิวตรอน 6 (เทา) ยึดกันด้วย<b>แรงนิวเคลียร์</b> ซึ่งเป็นแรงระหว่าง<b>นิวคลีออน</b> · "+
+         "สมัยก่อนคิดว่าโปรตอนและนิวตรอนเป็นอนุภาคมูลฐาน — กดขั้นที่ 3 ดูว่าจริงไหม"},
+ {n:"โปรตอน / นิวตรอน",sz:"≈ 10⁻¹⁵ ม.",in:"ควาร์ก 3 ตัว + กลูออน",el:"ไม่ใช่",
+  tx:s=>(s.nuc==="p"?"<b>โปรตอน = อัพ อัพ ดาวน์ (uud)</b>":"<b>นิวตรอน = อัพ ดาวน์ ดาวน์ (udd)</b>")+
+         " · เส้นหยักสีเหลืองคือ<b>กลูออน</b> อนุภาคสื่อ<b>แรงเข้ม</b>ที่ยึดควาร์กไว้ด้วยกัน<br>"+
+         "ประจุรวม: "+qsum(s.q)+" — "+(s.nuc==="p"?"ตรงกับประจุโปรตอน +1 พอดี":"ตรงกับนิวตรอนที่เป็นกลาง")},
+ {n:"ควาร์ก",sz:"ไม่พบโครงสร้างภายใน",in:"—",el:"ใช่",
+  tx:()=>"ควาร์กไม่มีโครงสร้างภายใน จึงเป็น<b>อนุภาคมูลฐาน</b> เช่นเดียวกับอิเล็กตรอน · "+
+         "อัพ–ชาร์ม–ทอป ประจุ +⅔ · ดาวน์–สเตรนจ์–บอททอม ประจุ −⅓"}];
+let S7={lv:0,from:0,k:1,nuc:"p",q:["u","u","d"],bOn:false,b:0,bi:2,wp:null,ph:0},t7p=0;
+function upd7(){
+  const L=LV7[S7.lv];
+  document.getElementById("r7").innerHTML=
+   `<div>ระดับ<b>${L.n}</b></div><div>ขนาดประมาณ<b>${nz(L.sz)}</b></div>
+    <div>ประกอบด้วย<b>${L.in}</b></div><div>เป็นอนุภาคมูลฐาน?<b>${L.el}</b></div>`+
+   (S7.lv===2?`<div>ประจุรวม<b>${qsum(S7.q)}</b></div>`:"");
+  if(!S7.bOn)document.getElementById("exp7").innerHTML=L.tx(S7);
+}
+function setLv(n){
+  if(n!==S7.lv){S7.from=S7.lv;S7.lv=n;S7.k=0;}
+  document.querySelectorAll("[data-lv]").forEach(b=>b.classList.toggle("ghost",+b.dataset.lv!==n));
+  upd7();
+}
+document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{S7.bOn=false;setLv(+b.dataset.lv);});
+document.querySelectorAll("[data-n7]").forEach(b=>b.onclick=()=>{
+  S7.bOn=false;S7.nuc=b.dataset.n7;S7.q=S7.nuc==="p"?["u","u","d"]:["u","d","d"];setLv(2);});
+document.getElementById("b7beta").onclick=()=>{
+  const wait=S7.lv!==2;
+  S7.nuc="n";S7.q=["u","d","d"];S7.bi=2;S7.wp=null;S7.ph=0;S7.bOn=true;S7.b=wait?-0.9:0;
+  setLv(2);
+  document.getElementById("exp7").innerHTML="เริ่มจาก<b>นิวตรอน (udd) ประจุ 0</b> · สังเกตควาร์กดาวน์ตัวที่กำลังสั่น…";
+};
+function qpos(i,t){const th=t*0.9+i*2.0944,j=Math.sin(t*7+i*3)*0.03;
+  return [Math.cos(th)*0.6+j,Math.sin(th*1.3+i)*0.22,Math.sin(th)*0.6-j];}
+function lvDraw(g,lv,cx,cy,s,al,t){
+  if(al<0.02||s<1)return;
+  g.save();g.globalAlpha=al;
+  const it=[];
+  const ringPt=(ring,a,R)=>{let x=Math.cos(a)*R,y=0,z=Math.sin(a)*R;
+    if(ring===1){y=z*0.88;z=0;} if(ring===2){const tt=x;x=y;y=tt*0.72;} return [x,y,z];};
+  if(lv===0){
+    g.lineWidth=1.2;g.strokeStyle="rgba(14,165,233,.28)";
+    for(let ring=0;ring<3;ring++){g.beginPath();
+      for(let k=0;k<=72;k++){const p=ringPt(ring,k/72*6.2832,1.7),P=prj(K7,p[0],p[1],p[2],cx,cy,s);
+        k?g.lineTo(P.x,P.y):g.moveTo(P.x,P.y);}
+      g.stroke();}
+    const pts=packBall(12),kd=mixPN(12,6);
+    pts.forEach((q,i)=>{const P=prj(K7,q.x*0.13,q.y*0.13,q.z*0.13,cx,cy,s);
+      it.push({x:P.x,y:P.y,z:P.z,r:0.06*s*P.s,c:COL[kd[i]]});});
+    for(let i=0;i<6;i++){const p=ringPt(i%3,t*0.8+i*1.047,1.7),P=prj(K7,p[0],p[1],p[2],cx,cy,s);
+      it.push({x:P.x,y:P.y,z:P.z,r:0.075*s*P.s,c:COL.e});}
+  }else if(lv===1){
+    const pts=packBall(12),kd=mixPN(12,6);
+    pts.forEach((q,i)=>{const w=1+Math.sin(t*1.5+i)*0.03,P=prj(K7,q.x*w,q.y*w,q.z*w,cx,cy,s);
+      it.push({x:P.x,y:P.y,z:P.z,r:0.36*s*P.s,c:COL[kd[i]],lab:kd[i]==="p"?"+":""});});
+  }else if(lv===2){
+    const C=S7.nuc==="p"?"#e11d48":"#64748b",R=1.25*s;
+    const gr=g.createRadialGradient(cx-R*.3,cy-R*.35,R*.08,cx,cy,R);
+    gr.addColorStop(0,"rgba(255,255,255,.14)");gr.addColorStop(1,hexA(C,.24));
+    g.beginPath();g.arc(cx,cy,R,0,7);g.fillStyle=gr;g.fill();
+    g.strokeStyle=hexA(C,.6);g.lineWidth=1.5;g.stroke();
+    const QP=[0,1,2].map(i=>{const p=qpos(i,t);return prj(K7,p[0],p[1],p[2],cx,cy,s);});
+    g.strokeStyle="rgba(250,204,21,.8)";g.lineWidth=1.6;
+    [[0,1],[1,2],[2,0]].forEach(([a,b])=>{const A=QP[a],B=QP[b],dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1;
+      g.beginPath();
+      for(let k=0;k<=40;k++){const u=k/40,w=Math.sin(u*Math.PI*10+t*9)*4*Math.sin(u*Math.PI);
+        const X=A.x+dx*u-dy/L*w,Y=A.y+dy*u+dx/L*w;k?g.lineTo(X,Y):g.moveTo(X,Y);}
+      g.stroke();});
+    QP.forEach((P,i)=>{let r=0.2*s*P.s;
+      if(S7.bOn&&i===S7.bi&&S7.b>=0&&S7.b<0.8)r*=1+Math.sin(S7.b*30)*0.18;
+      it.push({x:P.x,y:P.y,z:P.z,r:r,c:QC[S7.q[i]],lab:S7.q[i],sub:S7.q[i]==="u"?"+⅔":"−⅓"});});
+    if(S7.bOn&&S7.b>=0.8&&S7.wp){
+      const bw=Math.min(S7.b,1.8)-0.8,W=[S7.wp[0]+0.86*bw*1.5,S7.wp[1]+0.38*bw*1.5,S7.wp[2]+0.34*bw*1.5];
+      if(S7.b<1.8){const P=prj(K7,W[0],W[1],W[2],cx,cy,s);
+        it.push({x:P.x,y:P.y,z:P.z,r:0.17*s*P.s,c:"#a855f7",lab:"W⁻"});}
+      else{const e=S7.b-1.8;
+        const E=prj(K7,W[0]+0.75*e*1.6,W[1]+0.7*e*1.6,W[2],cx,cy,s);
+        const N=prj(K7,W[0]+0.8*e*1.9,W[1]-0.45*e*1.9,W[2]+0.4*e*1.9,cx,cy,s);
+        it.push({x:E.x,y:E.y,z:E.z,r:0.1*s*E.s,c:COL.e,lab:"e⁻ (บีตา)"});
+        it.push({x:N.x,y:N.y,z:N.z,r:0.07*s*N.s,c:"#e2e8f0",lab:"แอนตินิวทริโน"});}
+    }
+  }else{
+    const P=prj(K7,0,0,0,cx,cy,s);
+    g.setLineDash([4,6]);g.strokeStyle="rgba(251,146,60,.35)";g.lineWidth=1.2;
+    [0.6,1.0,1.4].forEach(rr=>{g.beginPath();g.arc(P.x,P.y,rr*s*P.s,0,7);g.stroke();});
+    g.setLineDash([]);
+    const gl=g.createRadialGradient(P.x,P.y,1,P.x,P.y,0.9*s);
+    gl.addColorStop(0,"rgba(251,146,60,.35)");gl.addColorStop(1,"rgba(251,146,60,0)");
+    g.fillStyle=gl;g.beginPath();g.arc(P.x,P.y,0.9*s,0,7);g.fill();
+    it.push({x:P.x,y:P.y,z:0,r:0.3*s*P.s,c:QC.u,lab:"u",sub:"+⅔"});
+    g.fillStyle="#fed7aa";g.font="600 12px "+FF();g.textAlign="center";g.textBaseline="alphabetic";
+    lb(g,"ซูมเข้าไปเท่าไรก็ยังไม่พบโครงสร้างภายใน",P.x,P.y-1.4*s*P.s-8);
+  }
+  it.sort((a,b)=>b.z-a.z);
+  it.forEach(o=>{orb(g,o.x,o.y,o.r,o.c);
+    if(!o.lab)return;
+    g.textAlign="center";
+    if(o.lab.length===1){if(o.r<8)return;
+      g.fillStyle="#fff";g.font="bold "+Math.round(o.r)+"px "+FF();g.textBaseline="middle";
+      g.fillText(o.lab,o.x,o.y);
+      if(o.sub){g.fillStyle="#e2e8f0";g.font="600 "+Math.max(11,Math.round(o.r*0.55))+"px "+FF();
+        g.textBaseline="top";g.fillText(o.sub,o.x,o.y+o.r+3);}}
+    else{g.fillStyle="#f1f5f9";g.font="600 13px "+FF();g.textBaseline="alphabetic";
+      lb(g,o.lab,o.x,o.y-o.r-6);}
+  });
+  g.restore();
+}
+function draw7(){
+  const d=fit(c7);if(d.w<30)return requeue("d7",draw7,"t7");
+  const g=d.g;g.clearRect(0,0,d.w,d.h);
+  const now=performance.now()/1000,dt=Math.min(.05,now-(t7p||now));t7p=now;
+  step(K7,dt);
+  if(S7.k<1)S7.k=Math.min(1,S7.k+dt*1.15);
+  const e=S7.k*S7.k*(3-2*S7.k);
+  if(S7.bOn){S7.b+=dt;const E7=document.getElementById("exp7");
+    if(S7.b>=0.8&&S7.ph<1){S7.ph=1;S7.wp=qpos(S7.bi,now);S7.q[S7.bi]="u";S7.nuc="p";upd7();
+      E7.innerHTML=nz("ควาร์ก<b>ดาวน์ 1 ตัวเปลี่ยนเป็นอัพ</b> โดยปล่อย <b>W⁻ โบซอน</b> ออกมา — W⁻ คืออนุภาคสื่อ<b>แรงอ่อน</b>");}
+    if(S7.b>=1.8&&S7.ph<2){S7.ph=2;
+      E7.innerHTML+=nz("<br>W⁻ สลายต่อทันทีเป็น <b>อิเล็กตรอน</b> (นี่แหละรังสีบีตา) กับ<b>แอนตินิวทริโน</b>");}
+    if(S7.b>3.6){S7.bOn=false;
+      E7.innerHTML="<b>udd → uud</b> นิวตรอนกลายเป็นโปรตอน ประจุ 0 → +1 แล้วปล่อยอิเล็กตรอนออกมา<br>"+
+        "ในแท็บรังสี 3 ชนิดเราเห็นแค่ว่า \"นิวตรอนกลายเป็นโปรตอนแล้วคายอิเล็กตรอน\" — ตรงนี้คือ<b>คำตอบว่าทำไมถึงเกิด</b>: "+
+        "<b>แรงอ่อน</b>เปลี่ยนควาร์กดาวน์เป็นอัพ · แอนตินิวทริโนเป็นปฏิอนุภาคของนิวทริโน "+
+        "(แบบเดียวกับที่โพซิตรอนเป็นปฏิอนุภาคของอิเล็กตรอน)";}
+  }
+  const cx=d.w/2,cy=d.h/2,base=Math.min(d.w,d.h)*0.30;
+  if(S7.k<1){
+    const inward=S7.lv>S7.from;
+    lvDraw(g,S7.from,cx,cy,base*(inward?1+e*5:1-0.82*e),1-e,now);
+    lvDraw(g,S7.lv,cx,cy,base*(inward?0.18+0.82*e:6-5*e),e,now);
+  }else lvDraw(g,S7.lv,cx,cy,base,1,now);
+  g.fillStyle="#94a3b8";g.font="600 13px "+FF();g.textAlign="left";g.textBaseline="alphabetic";
+  txt(g,LV7[S7.lv].n+" · "+LV7[S7.lv].sz,12,d.h-12);
+  requeue("d7",draw7,"t7");
+}
+(function(){
+  const SM=[
+   ["q","u","อัพ","+⅔ e","≈ 2.2 MeV/c²","โปรตอนมี 2 ตัว · นิวตรอนมี 1 ตัว"],
+   ["q","c","ชาร์ม","+⅔ e","≈ 1.28 GeV/c²",""],
+   ["q","t","ทอป","+⅔ e","≈ 173.1 GeV/c²","มวลมากที่สุดในตาราง"],
+   ["q","d","ดาวน์","−⅓ e","≈ 4.7 MeV/c²","โปรตอนมี 1 ตัว · นิวตรอนมี 2 ตัว"],
+   ["q","s","สเตรนจ์","−⅓ e","≈ 96 MeV/c²",""],
+   ["q","b","บอททอม","−⅓ e","≈ 4.18 GeV/c²",""],
+   ["l","e⁻","อิเล็กตรอน","−e","≈ 0.51 MeV/c²","ตัวเดียวกับรังสีบีตา · ไม่มีองค์ประกอบภายใน"],
+   ["l","μ⁻","มิวออน","−e","≈ 105.66 MeV/c²",""],
+   ["l","τ⁻","ทาว","−e","≈ 1.78 GeV/c²",""],
+   ["l","ν<sub>e</sub>","อิเล็กตรอนนิวทริโน","0","&lt; 2.2 eV/c²","นิวทริโนค้นพบด้วยถังน้ำขนาดใหญ่"],
+   ["l","ν<sub>μ</sub>","มิวออนนิวทริโน","0","&lt; 0.17 MeV/c²",""],
+   ["l","ν<sub>τ</sub>","ทาวนิวทริโน","0","&lt; 18.2 MeV/c²",""],
+   ["f","g","กลูออน","0","0","สื่อ<b>แรงเข้ม</b> ยึดควาร์กไว้ในโปรตอนและนิวตรอน · รัศมีทำการ ≈ 10⁻¹⁵ ม."],
+   ["f","γ","โฟตอน","0","0","สื่อแรงแม่เหล็กไฟฟ้า · รังสีแกมมาก็คือโฟตอนพลังงานสูง"],
+   ["f","Z⁰","ซีโบซอน","0","≈ 91.19 GeV/c²","สื่อ<b>แรงอ่อน</b>"],
+   ["f","W<sup>±</sup>","ดับเบิลยูโบซอน","±e","≈ 80.39 GeV/c²","สื่อ<b>แรงอ่อน</b> · ตัวการของการสลายให้บีตา (ลองกดดูในฉากซูมด้านบน)"],
+   ["h","H","ฮิกส์โบซอน","0","≈ 124.97 GeV/c²","กลุ่มที่ 3 ของแบบจำลองมาตรฐาน"]];
+  const GN={q:"อนุภาคสสาร · ควาร์ก 6 ชนิด",l:"อนุภาคสสาร · เลปตอน 6 ชนิด",f:"อนุภาคสื่อแรง 4 ชนิด",h:"ฮิกส์โบซอน"};
+  const box=document.getElementById("sm");
+  box.innerHTML=nz(["q","l","f","h"].map(k=>`<div class="sm-group">${GN[k]}</div><div class="sm-row">`+
+    SM.map((p,i)=>p[0]!==k?"":`<button class="pc ${k}" data-sm="${i}"><b>${p[1]}</b><span>${p[2]}</span><span>${p[3]}</span></button>`).join("")+
+    "</div>").join(""));
+  box.querySelectorAll("[data-sm]").forEach(b=>b.onclick=()=>{
+    box.querySelectorAll(".pc").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+    const p=SM[+b.dataset.sm];
+    document.getElementById("sm-info").innerHTML=nz(`<b>${p[2]} (${p[1]})</b> — ${GN[p[0]]}<br>`+
+      `ประจุ <b>${p[3]}</b> · มวล <b>${p[4]}</b>`+(p[5]?`<br>${p[5]}`:""));
+  });
+})();
+
+function kick(id){
+  const J={t1:[["d1",draw1]],t2:[["d2",draw2],["d2b",draw2b]],t3:[["d3",draw3]],
+           t4:[["d4",draw4]],t5:[["d5",draw5]],t6:[["d6",draw6],["d6b",draw6b]],t7:[["d7",draw7]]};
+  (J[id]||[]).forEach(function(e){ if(!live[e[0]]){live[e[0]]=true;e[1]();} });
+}
+let ready=false;
+function sizeAll(){ if(!ready)return;
+  [c1,c2,c2b,c3,c3g,c4,c5,c5g,c6,c6b,c7].forEach(c=>fit(c)); }
+window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(sizeAll,120);});
+upd1();reset2();reset3(512);reset4();upd5();upd6();log6();newPatient();setLv(0);
+ready=true;sizeAll();kick("t1");
+})();
+</script>
+<!--KIT-UI v5.1 | แหล่งจริง: _kit/ui-controls.js — อย่าแก้ตรงนี้ ให้แก้ไฟล์นั้นแล้วรัน _kit/apply-ui.ps1-->
+<script>
+/* =============================================================================
+   _kit/ui-controls.js  —  KIT UI  v1.0
+   แถบเครื่องมือกลางของ widget ทุกตัวในวอลต์
+     🌙/☀️  โหมดมืด / สว่าง   (จำค่าไว้ใน localStorage)
+     A- / A+ ปรับขนาดตัวหนังสือ 5 ระดับ (จำค่าไว้)
+     ✏️  ที่ทด — เขียนด้วยปากกา/สไตลัส แบบ GoodNotes (หลายหน้า, undo, เซฟอัตโนมัติ)
+     🧮  เครื่องคิดเลขวิทยาศาสตร์ (parser จริง ไม่ใช้ eval)
+
+   ── วิธีใช้ ────────────────────────────────────────────────────────────────
+   ห้ามแก้โค้ดนี้ในไฟล์ widget!  แก้ที่ไฟล์นี้ไฟล์เดียว แล้วสั่ง:
+       pwsh -File _kit/apply-ui.ps1
+   สคริปต์จะฝัง/อัปเดตบล็อก KIT-UI (คั่นด้วย HTML comment) ในทุก widget ให้เอง
+   (ฝังแบบ inline เพื่อให้ยังเป็น "ไฟล์เดียวจบ" ส่งเพื่อนทางไลน์/เปิดออฟไลน์ได้)
+
+   !! ห้ามพิมพ์ลำดับอักขระเปิด-HTML-comment หรือ ปิด-script-tag ลงในไฟล์นี้เด็ดขาด
+      เพราะจะทำให้ตัวแยกวิเคราะห์ HTML หลุดออกจากบล็อก script แล้วหน้าเว็บพัง
+
+   ── เปิด/ปิดเครื่องมือรายไฟล์ ─────────────────────────────────────────────
+   ใส่แอตทริบิวต์ที่ tag body:  data-tools="pen,calc"  = บังคับเปิด
+                              data-tools="none"      = ปิดทั้งคู่ (เหลือธีม+ขนาดอักษร)
+   ไม่ใส่เลย = เปิดอัตโนมัติเมื่อ data-subject เป็น math / physics / chem
+              หรือไฟล์อยู่ในโฟลเดอร์ Physics / Math / Chemist
+   ============================================================================= */
+(function(){
+if(window.__KITUI__) return; window.__KITUI__='5.1';   /* ⚠️ เลขนี้ถูกใช้เป็น ?v= ของ ask-panel/feedback/tour ด้วย
+   -> แก้ไฟล์ลูกเมื่อไร **ต้องขยับเลขนี้ทุกครั้ง** ไม่งั้นเบราว์เซอร์เสิร์ฟของเก่าจากแคช */   /* 3.8 = เลื่อนปุ่ม "ข้อต่อไป" ที่เพิ่งโผล่มาให้เห็น (เพื่อนกดตอบแล้วนึกว่าเว็บค้าง) */   /* 3.7 = ปุ่มถาม AI เปิดเป็น "แผงข้าง" ไม่เด้งออกจากหน้า (site/ask-panel.js) · 3.6 = แถบพื้นหลังใต้ปุ่มลอย (กันเนื้อหาไหลผ่านช่องเหนือแท็บ) · 3.5 = tour.js · 3.4 = feedback.js */   /* เดิม 3.3 = ส่ง ?from= ไปด้วย ปุ่มกลับในหน้าถามจะได้กลับหน้าเดิม ไม่ใช่หน้ารวม · 3.2 = ปุ่ม 🔎 ถาม AI · 3.1 = ขยายปุ่มกลับ */
+
+/* ---------- helper ---------- */
+const D=document, R=D.documentElement;
+const get=k=>{try{return localStorage.getItem('kitui-'+k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem('kitui-'+k,v)}catch(e){}};
+const el=(t,c,h)=>{const e=D.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+
+/* =============================================================================
+   1) สไตล์: โทเคนโหมดมืด + หน้าตาแถบเครื่องมือ/แผง
+   ============================================================================= */
+const CSS=`
+/* ===== DARK TOKENS (คู่กับ _kit/design-tokens.css) ===== */
+:root[data-theme="dark"]{
+  --bg:#0f172a;--ink:#e5e9f0;--muted:#94a3b8;--line:#334155;--card:#1b2536;--soft:#151e2e;
+  --shadow:0 1px 4px rgba(0,0,0,.45);--ok:#34d399;--bad:#f87171;
+  --warn-bg:#33230f;--warn-bd:#f97316;--tip-bg:#0f2b22;--tip-bd:#10b981;
+  --info-bg:#132840;--info-bd:#60a5fa;--steps-bg:#2a2410;--steps-bd:#a16207;--steps-dash:#4d4218;
+  --hot-bg:#45191c;--hot-ink:#fca5a5;--badge-bg:#3c3512;--badge-ink:#fde68a;
+}
+:root[data-theme="dark"] body{--accent:#818cf8;--accent-head:#c7d2fe;--accent-ink:#a5b4fc;--accent-soft:#1e1b4b;--accent-bd:#3f3a8f;--accent-chip:#2b2870;--accent-ghost:#4f46e5;--bg:#0f172a}
+:root[data-theme="dark"] body[data-subject="physics"]{--accent:#818cf8;--accent-head:#c7d2fe;--accent-ink:#a5b4fc;--accent-soft:#1e1b4b;--accent-bd:#3f3a8f;--accent-chip:#2b2870;--accent-ghost:#4f46e5;--bg:#0f1220}
+:root[data-theme="dark"] body[data-subject="bio"]{--accent:#4ade80;--accent-head:#bbf7d0;--accent-ink:#86efac;--accent-soft:#0f2a1a;--accent-bd:#256b41;--accent-chip:#14532d;--accent-ghost:#15803d;--bg:#0d1912}
+:root[data-theme="dark"] body[data-subject="chem"]{--accent:#fb923c;--accent-head:#fed7aa;--accent-ink:#fdba74;--accent-soft:#2b1a0c;--accent-bd:#8a3d12;--accent-chip:#6d2c10;--accent-ghost:#c2410c;--bg:#1a130c}
+:root[data-theme="dark"] body[data-subject="christ"]{--accent:#a78bfa;--accent-head:#ddd6fe;--accent-ink:#c4b5fd;--accent-soft:#241a3d;--accent-bd:#5b21b6;--accent-chip:#4c1d95;--accent-ghost:#6d28d9;--bg:#16121f}
+:root[data-theme="dark"] body[data-subject="islam"]{--accent:#2dd4bf;--accent-head:#99f6e4;--accent-ink:#5eead4;--accent-soft:#0d2b28;--accent-bd:#12615a;--accent-chip:#134e4a;--accent-ghost:#0f766e;--bg:#0c1917}
+:root[data-theme="dark"] body[data-subject="history"]{--accent:#fbbf24;--accent-head:#fde68a;--accent-ink:#fcd34d;--accent-soft:#2a1f0a;--accent-bd:#8a4b0c;--accent-chip:#6d3a0a;--accent-ghost:#b45309;--bg:#191509}
+:root[data-theme="dark"] body[data-subject="math"]{--accent:#38bdf8;--accent-head:#bae6fd;--accent-ink:#7dd3fc;--accent-soft:#0c2434;--accent-bd:#0b5a80;--accent-chip:#0c4a6e;--accent-ghost:#0369a1;--bg:#0b1620}
+:root[data-theme="dark"] body[data-subject="eng"]{--accent:#f472b6;--accent-head:#fbcfe8;--accent-ink:#f9a8d4;--accent-soft:#2e1122;--accent-bd:#8d1748;--accent-chip:#731839;--accent-ghost:#be185d;--bg:#1c0f16}
+:root[data-theme="dark"] body[data-subject="thai"]{--accent:#f87171;--accent-head:#fecaca;--accent-ink:#fca5a5;--accent-soft:#2d1414;--accent-bd:#8d2020;--accent-chip:#7f1d1d;--accent-ghost:#b91c1c;--bg:#1a0f0f}
+:root[data-theme="dark"] body[data-subject="hindu"]{--accent:#facc15;--accent-head:#fef08a;--accent-ink:#fde047;--accent-soft:#2a2408;--accent-bd:#7a6410;--accent-chip:#5c4b0c;--accent-ghost:#a16207;--bg:#191708}
+:root[data-theme="dark"] img,:root[data-theme="dark"] .svg-box{filter:brightness(.92)}
+/* ช่องกรอก/ดรอปดาวน์ที่ widget เก่ากำหนดพื้นขาวตายตัวไว้ */
+:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color])
+{background-color:var(--soft);color:var(--ink);border-color:var(--line)}
+
+/* ===== แถบเครื่องมือลอย ===== */
+#kitui-bar{position:fixed;right:10px;bottom:10px;z-index:99990;display:flex;gap:6px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 7px;
+  box-shadow:0 4px 16px rgba(0,0,0,.18);font-family:var(--font,system-ui);max-width:calc(100vw - 20px)}
+#kitui-bar button{border:0;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;
+  font-size:15px;line-height:1;padding:8px;border-radius:999px;min-width:38px;min-height:38px;display:flex;
+  align-items:center;justify-content:center;font-weight:700}
+#kitui-bar button:hover{background:var(--soft)}
+#kitui-bar button:active{transform:scale(.93)}
+#kitui-bar button.on{background:var(--accent);color:#fff}
+#kitui-bar .kitui-sep{width:1px;height:22px;background:var(--line);flex:0 0 1px}
+#kitui-bar .kitui-fs{font-size:11px;color:var(--muted);min-width:34px;text-align:center;font-weight:700}
+#kitui-bar.hidden > *:not(#kitui-grip):not(#kitui-home){display:none}
+#kitui-grip{font-size:17px}
+
+/* ===== แผงลอย (ที่ทด / เครื่องคิดเลข) ===== */
+.kitui-sheet{position:fixed;left:0;right:0;bottom:0;z-index:99991;background:var(--card);
+  border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 26px rgba(0,0,0,.22);
+  display:none;flex-direction:column;font-family:var(--font,system-ui);color:var(--ink);
+  height:52vh;max-height:92vh;min-height:180px}
+.kitui-sheet.open{display:flex}
+.kitui-sheet.full{height:100vh;border-radius:0}
+.kitui-head{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);
+  flex-wrap:wrap;touch-action:none;cursor:ns-resize}
+.kitui-head b{font-size:.9rem;color:var(--accent-ink);margin-right:2px;white-space:nowrap}
+.kitui-head button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;
+  padding:6px 9px;font-size:.82rem;cursor:pointer;font-family:inherit;min-height:34px;font-weight:600}
+.kitui-head button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kitui-head .kitui-spacer{flex:1}
+.kitui-sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;min-height:0}
+.kitui-sw.on{border-color:var(--ink);transform:scale(1.12)}
+.kitui-padwrap{flex:1;position:relative;overflow:hidden;background:var(--soft)}
+.kitui-padwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+:root[data-theme="dark"] .kitui-padwrap{background:#0c1220}
+
+/* ===== เครื่องคิดเลข ===== */
+#kitui-calc{height:auto;max-height:90vh}
+.kitui-disp{padding:8px 12px;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);
+  border-bottom:1px solid var(--line)}
+.kitui-disp .ex{font-size:.95rem;color:var(--muted);min-height:1.3em;word-break:break-all}
+.kitui-disp .rs{font-size:1.6rem;font-weight:700;color:var(--accent-ink);word-break:break-all}
+.kitui-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px}
+.kitui-keys button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;
+  font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;min-height:44px;padding:2px}
+.kitui-keys button:active{transform:scale(.95)}
+.kitui-keys button.fn{font-size:.8rem;color:var(--accent-ink)}
+.kitui-keys button.op{background:var(--accent-soft);color:var(--accent-ink)}
+.kitui-keys button.eq{background:var(--accent);color:#fff;grid-row:span 2}
+.kitui-keys button.del{background:var(--hot-bg);color:var(--hot-ink)}
+.kitui-keys button.w3{grid-column:span 3}
+@media(max-width:420px){.kitui-keys button{font-size:.88rem;min-height:40px}.kitui-keys button.fn{font-size:.72rem}}
+@media(min-width:760px){
+  .kitui-sheet{left:auto;right:12px;bottom:12px;width:430px;border-radius:16px;border:1px solid var(--line)}
+  .kitui-sheet.full{left:0;right:0;width:auto;height:100vh;border-radius:0}
+  #kitui-pad{width:560px}
+}
+#kitui-nav{position:fixed;top:8px;left:8px;z-index:99992;display:flex;gap:8px;align-items:center}
+#kitui-ask{border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;
+  padding:0 16px 0 13px;height:44px;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 14px rgba(15,23,42,.22);line-height:1;display:flex;align-items:center;gap:6px;
+  text-decoration:none;white-space:nowrap}
+#kitui-ask .ar{font-size:18px;line-height:1}
+#kitui-ask:active{transform:scale(.95)}
+#kitui-back{display:flex;align-items:center;gap:7px;
+  border:1.5px solid var(--accent-bd,var(--line));background:var(--card);color:var(--ink);
+  border-radius:999px;padding:0 18px 0 14px;height:44px;font-family:inherit;font-size:15.5px;
+  font-weight:700;cursor:pointer;box-shadow:0 3px 14px rgba(15,23,42,.22);line-height:1}
+#kitui-back .ar{font-size:20px;line-height:1;margin-top:-1px}
+#kitui-back{white-space:nowrap}
+#kitui-back:active{transform:scale(.95)}
+#kitui-back:hover{background:var(--soft)}
+/* แท็บเป็น sticky top:0 ถ้าไม่ดันลงมาปุ่มจะทับแท็บแรกจนกดไม่ได้
+   ตัวเลขนี้ผูกกับความสูงปุ่ม (8 บน + 44 ปุ่ม + ระยะห่าง) แก้ความสูงปุ่มต้องแก้ตรงนี้ด้วย */
+body.kitui-hasback .tabs{top:60px}
+body.kitui-hasback .wrap{padding-top:56px}
+/* พื้นหลังทึบใต้ปุ่มลอย — พอดันแท็บ sticky ลงมา 60px จะเกิดช่องว่างเหนือมัน
+   แล้วเนื้อหาที่เลื่อนผ่านช่องนั้นจะโผล่ให้เห็น ดูเหมือนมีแถบลอยซ้อนกันสองชั้น
+   ใช้ element จริงไม่ใช่ body::before เพราะหน้า Unit18 ใช้ ::before ของตัวเองอยู่แล้ว */
+#kitui-topbg{position:fixed;top:0;left:0;right:0;height:60px;background:var(--bg);
+  z-index:99988;pointer-events:none}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   โหมดเรียบง่าย (minimal) — เจ้าของเลือกจากแคนวาสออกแบบ 2026-09-09
+   ---------------------------------------------------------------------------
+   หลัก: ลด "ชั้นของภาพ" ไม่ใช่ลดข้อมูล
+     ① เงาใต้การ์ดออก -> ใช้เส้นขอบบาง ๆ แทน (ไม่งั้นการ์ดจะกลืนพื้นจนหาขอบไม่เจอ)
+     ② พื้นหลังเป็นสีกลางสีเดียวทุกวิชา -> เดิมย้อมคนละเฉด 11 แบบ
+        สีประจำวิชายังอยู่ครบที่ตัวเน้น (หัวข้อ ปุ่ม ป้าย) จึงยังแยกวิชาออก
+   ทำงานทั้งโหมดสว่างและโหมดมืด — ทดสอบวัดค่าความต่างสีแล้วทั้งสองโหมด
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{--shadow:none}
+:root[data-theme="dark"]{--shadow:none}
+
+/* การ์ดต้องมีเส้นขอบแทนเงา ไม่งั้นพื้น #f8fafc กับการ์ด #fff แทบแยกไม่ออก
+   (.card.sh ของหน้า EAP มี specificity สูงกว่า จึงยังคงกรอบหนา 2px ของตัวเองไว้) */
+.card{border:1px solid var(--line)}
+
+/* พื้นหลังสีกลาง — ตัวเลือกนี้ specificity เท่ากับของหน้าเป๊ะ แต่มาทีหลังจึงชนะ */
+body[data-subject]{--bg:#f8fafc}
+:root[data-theme="dark"] body[data-subject]{--bg:#0f172a}
+
+/* ③ สถานะ "ถูกเลือก" — เลิกใช้พื้นทึบสี --accent
+   เดิม: background:var(--accent) + color:#fff
+     โหมดมืดวัดได้ 2.98 (accent เป็นสีอ่อน ขาวทับแล้วจม)
+     โหมดสว่างของวิชาโทนอุ่น (เคมี ส้ม / ประวัติ น้ำตาล / ฮินดู เหลือง) ก็ได้แค่ ~3.0
+   ลองเปลี่ยนตัวหนังสือเป็น --accent-soft แล้ว หน้าเคมีกลับแย่ลงเป็น 1.59
+   -> ใช้คู่ที่ระบบสีออกแบบมาให้ตัดกันจริง: พื้น --accent-chip + ตัวหนังสือ --accent-head
+      พลิกด้านเองทั้งสองโหมด · วัดครบทุกวิชาแล้วต่ำสุด 8.4 · ดูเรียบกว่าพื้นทึบด้วย */
+.tab-btn.active,.seg button.on,.chip.on{
+  background:var(--accent-chip);color:var(--accent-head);border-color:var(--accent)}
+
+/* ④ หัวตาราง — --accent-ink บนพื้น --accent-soft ของวิชาโทนอุ่นได้ 4.27 ไม่ถึงเกณฑ์
+   --accent-head เข้มกว่าอีกขั้น ใช้แล้วผ่านทุกวิชา */
+table.ref th{color:var(--accent-head)}
+
+/* ⑧ วิชาโทนอุ่น (เคมี ส้ม · ประวัติ น้ำตาล · ฮินดู เหลือง · ดนตรี เขียวมะกอก)
+   --accent-ink / --accent บนพื้นอ่อน ยังตกเกณฑ์ในโหมดสว่าง วัดหน้าพอลิเมอร์ 2026-09-30 ได้:
+       .chip 3.96 · .formula 4.27 · .big-val 3.02   (เกณฑ์ 4.5)
+   --accent-head เข้มกว่าอีกขั้น ใช้แล้วผ่านทุกวิชาทั้งสองโหมด (ต่ำสุด 9.0)
+   ⚠️ ใช้ "header .chip" ไม่ใช่ ".chip" เฉย ๆ — ชิปตัวกรองของหน้าแรกไม่ได้อยู่ใน <header>
+      ถ้าเขียนกว้างจะไปเปลี่ยนหน้าแรกด้วยทั้งที่หน้าแรกไม่มีปัญหา */
+header .chip{color:var(--accent-head)}
+.formula{color:var(--accent-head)}
+.big-val{color:var(--accent-head)}
+
+/* ⑤ ปุ่ม — เลิกฝัง #fff บนพื้นสีทึบ (วัดได้ 1.92–3.02 ตกเกณฑ์ทั้งสองโหมด)
+   ปุ่มหลักใช้ head+soft ซึ่งพลิกด้านเอง · ปุ่มถูก/ผิดใช้พื้นอ่อน + ตัวหนังสือ --ink
+   + กรอบสีความหมาย (เครื่องหมาย ✔/✘ บนปุ่มบอกความหมายอยู่แล้ว) */
+.btn{background:var(--accent-head);color:var(--accent-soft)}
+.btn.ghost{background:var(--card);color:var(--accent-ink);border:1.5px solid var(--accent-ghost)}
+.btn.green{background:var(--tip-bg);color:var(--ink);border:1.5px solid var(--tip-bd)}
+.btn.red{background:var(--hot-bg);color:var(--ink);border:1.5px solid var(--bad)}
+
+/* ⑥ เคยลองขยับ --muted ให้เข้มขึ้น (#64748b -> #5f6e85) เพื่อไล่ค่า 4.48 ให้ถึงเกณฑ์
+   **ถอยกลับแล้ว 2026-09-09** — วัดหน้าคณิต (สื่อตัวแปรสุ่มต่อเนื่อง) แล้วแย่ลงเป็น 3.54
+   เพราะหน้ารุ่นเก่าบางหน้าเป็น "ธีมเข้มในตัวเอง" ไม่ได้ติด data-theme="dark"
+   ค่า --muted ฝั่งสว่างจึงไปตกบนพื้นเข้ม = ยิ่งจม
+   -> ยอมทิ้งส่วนต่าง 0.02 ดีกว่าทำหน้าอื่นพัง ถ้าจะแก้จริงต้องแก้ทีละหน้าที่พื้นอุ่น */
+
+/* ⑦ ป้ายที่ใช้ "สีเส้นขอบ" มาเป็นสีตัวหนังสือ — เช่นป้าย "ตรวจอีกที" ในหน้าประวัติศาสตร์
+   --warn-bd (#f97316 ส้มสด) บนพื้น --warn-bg วัดได้ 2.64 อ่านยากมาก
+   โทเคน *-bd ออกแบบมาเป็น "เส้นขอบ" ไม่ใช่ตัวหนังสือ -> ใช้ --ink แล้วคงสีไว้ที่กรอบแทน */
+.pill.unsure,[class*="pill"][class*="unsure"]{color:var(--ink);border:1px solid var(--warn-bd)}
+
+@media print{#kitui-bar,.kitui-sheet,#kitui-back{display:none!important}}
+`;
+const st=el('style'); st.id='kitui-style'; st.textContent=CSS; D.head.appendChild(st);
+
+/* -----------------------------------------------------------------------------
+   1.5) ซ่อมโหมดมืดให้ widget รุ่นเก่า
+   widget หลายไฟล์เขียนสีพื้นตายตัวไว้ (background:#fff, #ecfdf5, #fef2f2 ฯลฯ)
+   พอสลับเป็นโหมดมืด ตัวหนังสือจะกลายเป็นสีอ่อนบนพื้นอ่อน = อ่านไม่ออก
+   แก้แบบทั่วไป: ไล่อ่านทุกกฎ CSS ในหน้า หากพื้นหลัง "สว่างมาก" ให้สร้างกฎทับ
+   เฉพาะตอนโหมดมืด โดยคงเฉดสีเดิมไว้แต่ทำให้เข้ม (ไม่ต้องไปแก้ทีละไฟล์)
+----------------------------------------------------------------------------- */
+/* สีพาสเทลสว่าง -> สีเข้มที่ยังคง "เฉดเดิม" ไว้ (เขียว=ถูก / แดง=ผิด ต้องยังแยกออก)
+   ทำผ่าน HSL: คง H, ดัน S ขึ้นให้ยังเห็นสี, กด L ลงให้เข้ม */
+function darken(cr,cg,cb){
+  const r=cr/255,g=cg/255,b=cb/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  let h=0; if(d){ h = mx===r ? ((g-b)/d+(g<b?6:0)) : mx===g ? ((b-r)/d+2) : ((r-g)/d+4); h*=60; }
+  /* ⚠️ ห้ามใช้ saturation ของ HSL ตรง ๆ ตัดสิน: ที่ความสว่างเกือบ 1 ตัวหารจะเล็กมาก
+     ทำให้สีที่แทบเป็นสีขาว (เช่น #fdf8f4) ได้ค่าอิ่มสีสูงลิ่ว แล้วกลายเป็นสีน้ำตาลจัดตอนกดให้เข้ม
+     ให้ดูจาก "ช่วงห่างของแม่สี" (chroma) แทน แล้วแปลงเป็นความอิ่มสีแบบไล่ระดับ */
+  const s = Math.min(.45, Math.max(.08, d*4));
+  const l = d<.02 ? .13 : .17;                       /* เทา/ขาวล้วนให้เข้มกว่าสีนิดหน่อย */
+  const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m2=l-c/2;
+  let rr,gg,bb;
+  if(h<60){rr=c;gg=x;bb=0}else if(h<120){rr=x;gg=c;bb=0}else if(h<180){rr=0;gg=c;bb=x}
+  else if(h<240){rr=0;gg=x;bb=c}else if(h<300){rr=x;gg=0;bb=c}else{rr=c;gg=0;bb=x}
+  return 'rgb('+Math.round((rr+m2)*255)+','+Math.round((gg+m2)*255)+','+Math.round((bb+m2)*255)+')';
+}
+function darkFix(){
+  const out=[], seen=new Set();
+  const take=r=>{
+    if(!r.style || !r.selectorText) return;
+    if(r.selectorText.indexOf('kitui')>-1) return;               /* ของเราเองใช้ token อยู่แล้ว */
+    const bg=r.style.backgroundColor;
+    if(!bg || bg.indexOf('var(')>-1) return;
+    const m=bg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+    if(!m) return;
+    if(m[4]!==undefined && +m[4]<0.6) return;                    /* โปร่งใสอยู่แล้ว ปล่อยไว้ */
+    const cr=+m[1], cg=+m[2], cb=+m[3];
+    if((0.2126*cr+0.7152*cg+0.0722*cb)/255 < 0.82) return;       /* ไม่สว่างพอ ไม่ต้องยุ่ง */
+    const key=r.selectorText+'|'+bg; if(seen.has(key)) return; seen.add(key);
+    const repl = (cr>250&&cg>250&&cb>250) ? 'var(--card)' : darken(cr,cg,cb);
+    let css='background-color:'+repl;
+    /* ถ้ากฎนั้นกำหนดสีตัวอักษรเข้มไว้ด้วย ต้องพลิกเป็นสีอ่อน ไม่งั้นดำบนดำ */
+    const fg=r.style.color, fm=fg&&fg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if(fm && (0.2126*+fm[1]+0.7152*+fm[2]+0.0722*+fm[3])/255 < 0.5) css+=';color:var(--ink)';
+    out.push(':root[data-theme="dark"] '+r.selectorText+'{'+css+'}');
+  };
+  /* ⚠️ กฎธรรมดาก็มี .cssRules เป็น list "ว่าง" ได้ (รองรับ CSS nesting)
+        ห้ามใช้ if(r.cssRules) แล้ว continue ไม่งั้นข้ามทุกกฎ */
+  const visit=rules=>{
+    for(let i=0;i<rules.length;i++){
+      const r=rules[i];
+      if(r.selectorText) take(r);
+      if(r.cssRules && r.cssRules.length) visit(r.cssRules);     /* @media / @supports / nesting */
+    }
+  };
+  for(let i=0;i<D.styleSheets.length;i++){
+    let rr; try{ rr=D.styleSheets[i].cssRules; }catch(e){ continue; }   /* ข้ามชีตข้ามโดเมน */
+    if(rr) visit(rr);
+  }
+  if(out.length){ const s=el('style'); s.id='kitui-darkfix'; s.textContent=out.join('\n'); D.head.appendChild(s); }
+  return out.length;
+}
+try{ window.__KITUI_DARKFIX__ = (D.body.getAttribute('data-kit-theme')==='off') ? 'locked' : darkFix(); }
+catch(e){ window.__KITUI_DARKFIX__='err:'+e.message; }
+
+/* darkFix ข้างบนซ่อมได้เฉพาะสีที่เขียนตายตัวในไฟล์ CSS
+   แต่ยังมีอีกกรณี: widget ใช้ตัวแปรธีมเป็น "พื้นหลัง" เช่น background:var(--accent-head)
+   ซึ่งในโหมดมืดตัวแปรนั้นกลายเป็นสีอ่อน (เพราะปกติใช้เป็นสีหัวข้อ) -> อ่อนบนอ่อน
+   จับกรณีนี้ตอนรันจริง: ถ้าพื้นหลัง "สว่าง" และตัวหนังสือก็ "สว่าง" = อ่านไม่ออกแน่นอน ให้กดพื้นให้เข้ม */
+const rgbOf=c=>{const m=c&&c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null;};
+const lumOf=v=>v?(0.2126*v[0]+0.7152*v[1]+0.0722*v[2])/255:null;
+/* ตรงข้ามกับ darken(): ดึงสีตัวอักษรเข้ม ๆ ให้สว่างขึ้นแต่คงเฉดเดิม
+   (เช่น สูตรสีน้ำเงินเข้ม -> ฟ้าอ่อน ไม่ใช่กลายเป็นขาวหมดจนแยกไม่ออก) */
+function lighten(cr,cg,cb){
+  const r=cr/255,g=cg/255,b=cb/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  if(d<0.04) return 'var(--ink)';                    /* เทา/ดำล้วน -> ใช้สีตัวอักษรของธีม */
+  let h = mx===r ? ((g-b)/d+(g<b?6:0)) : mx===g ? ((b-r)/d+2) : ((r-g)/d+4); h*=60;
+  const l0=(mx+mn)/2, s0=d/(1-Math.abs(2*l0-1));
+  const s=Math.min(.92,Math.max(.55,s0)), l=.72;
+  const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m2=l-c/2;
+  let rr,gg,bb;
+  if(h<60){rr=c;gg=x;bb=0}else if(h<120){rr=x;gg=c;bb=0}else if(h<180){rr=0;gg=c;bb=x}
+  else if(h<240){rr=0;gg=x;bb=c}else if(h<300){rr=x;gg=0;bb=c}else{rr=c;gg=0;bb=x}
+  return 'rgb('+Math.round((rr+m2)*255)+','+Math.round((gg+m2)*255)+','+Math.round((bb+m2)*255)+')';
+}
+const SKIP={CANVAS:1,IMG:1,VIDEO:1,SVG:1,IFRAME:1,PICTURE:1,OBJECT:1};
+const OBS_OPT={childList:true,subtree:true,attributes:true,attributeFilter:['class','style']};
+let patched=[], obs=null;
+function elementFix(){
+  /* ⚠️ ตัวเราเองแก้ inline style => MutationObserver จะเด้งกลับมาเรียกซ้ำไม่รู้จบ (กินแบตมือถือ)
+        ต้องปลดการเฝ้าดูระหว่างทำงาน แล้วค่อยต่อกลับ */
+  if(obs) obs.disconnect();
+  try{ elementFixCore(); } finally { if(obs) obs.observe(D.body,OBS_OPT); }
+}
+function elementFixCore(){
+  if(D.body.getAttribute('data-kit-theme')==='off') return;   /* หน้าที่ล็อกธีมไว้ ห้ามไปยุ่งสี */
+  /* ⚠️ ห้ามลบสีเดิมทิ้งทุกครั้งที่สแกน! หน้าที่มี transition จะเริ่มไล่สีใหม่ทุกๆ รอบ = กะพริบไม่หยุด
+     ตอนอยู่โหมดมืดให้ "ทาเฉพาะตัวที่ยังสว่าง" เท่านั้น ตัวที่ทาไปแล้วจะคำนวณได้ค่าเข้ม -> ถูกข้ามเอง
+     จะลบสีที่เราทาไว้ ก็ต่อเมื่อสลับกลับเป็นโหมดสว่างเท่านั้น */
+  if(R.getAttribute('data-theme')!=='dark'){
+    patched.forEach(e=>{ e.style.removeProperty('background-color'); e.style.removeProperty('color'); });
+    patched=[];
+    return;
+  }
+  /* ไล่ทั้งหน้า: อะไรที่พื้นยัง "สว่าง" อยู่ในโหมดมืด ให้กดให้เข้ม (คงเฉดสีเดิม)
+     ครอบคลุมทั้งกรณีสีเขียนตายตัว, สีจากตัวแปรธีม, และไฟล์ CSS แยกที่อ่านกฎไม่ได้ */
+  /* ต้องรวม html/body ด้วย บาง widget ตั้งพื้นหลังหน้าไว้ที่สองตัวนี้ (querySelectorAll ไม่นับ) */
+  const all=[R, D.body].concat([].slice.call(D.body.querySelectorAll('*')));
+  for(let i=0;i<all.length;i++){
+    const e=all[i];
+    if(e.id&&e.id.indexOf('kitui')===0) continue;
+    if(e.closest&&(e.closest('#kitui-bar')||e.closest('.kitui-sheet'))) continue;
+    if(SKIP[e.tagName]) continue;                      /* พื้นที่วาดภาพ/สื่อ อย่าไปยุ่ง */
+    const s=getComputedStyle(e);
+    const bg=rgbOf(s.backgroundColor);
+    if(!bg || bg[3]<0.6) continue;                     /* โปร่งใส = เห็นพื้นข้างหลังอยู่แล้ว */
+    if(lumOf(bg)<0.72) continue;                       /* เข้มพออยู่แล้ว */
+    /* ต้องใส่ important เพราะบาง widget ประกาศ background ... !important ไว้ ซึ่งชนะ inline ธรรมดา */
+    e.style.setProperty('background-color', darken(bg[0],bg[1],bg[2]), 'important');
+    const fg=rgbOf(s.color);
+    if(fg && lumOf(fg)<0.5) e.style.setProperty('color','var(--ink)','important');  /* ตัวหนังสือเข้ม -> พลิกเป็นอ่อน */
+    patched.push(e);
+  }
+  /* รอบสอง: ตัวอักษรสีเข้มที่ "ตกอยู่บนพื้นเข้ม" (พื้นมาจาก element แม่ที่เพิ่งถูกกดให้มืด)
+     ถ้าไม่พลิกด้วย จะกลายเป็นเข้มบนเข้ม อ่านไม่ออก — คงเฉดสีเดิมไว้ให้ยังแยกความหมายได้ */
+  const bgCache=new Map();
+  const effBg=n=>{
+    for(let p=n;p;p=p.parentElement){
+      if(bgCache.has(p)) return bgCache.get(p);
+      const b=rgbOf(getComputedStyle(p).backgroundColor);
+      if(b && b[3]>0.5){ bgCache.set(n,b); return b; }
+    }
+    return null;
+  };
+  for(let i=2;i<all.length;i++){
+    const e=all[i];
+    if(SKIP[e.tagName] || (e.id&&e.id.indexOf('kitui')===0)) continue;
+    if(e.closest&&(e.closest('#kitui-bar')||e.closest('.kitui-sheet'))) continue;
+    if(e.style.color) continue;                         /* จัดการไปแล้วในรอบแรก */
+    if(!e.textContent || !e.textContent.trim()) continue;
+    const fg=rgbOf(getComputedStyle(e).color);
+    if(!fg || lumOf(fg)>=0.45) continue;                 /* ตัวอักษรสว่างอยู่แล้ว */
+    const bg=effBg(e);
+    if(!bg || lumOf(bg)>=0.5) continue;                  /* พื้นยังสว่าง อ่านออกอยู่ */
+    e.style.setProperty('color', lighten(fg[0],fg[1],fg[2]), 'important');
+    patched.push(e);
+  }
+}
+let efT=0;
+const scheduleFix=()=>{ clearTimeout(efT); efT=setTimeout(elementFix,220); };
+try{
+  obs=new MutationObserver(scheduleFix);
+  obs.observe(D.body,OBS_OPT);
+}catch(e){}
+
+/* =============================================================================
+   2) ธีม + ขนาดตัวอักษร
+   ============================================================================= */
+const FS=[.85,1,1.15,1.3,1.5], FSNAME=['เล็กสุด','เล็ก','ปกติ','ใหญ่','ใหญ่สุด'];
+let fsIdx=parseInt(get('fs')); if(isNaN(fsIdx)||fsIdx<0||fsIdx>4) fsIdx=1;
+let theme=get('theme') || (matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+
+/* หน้าที่ออกแบบธีมมาเองครบแล้ว (เช่น "หนังสือทบทวน" พื้นเข้มทั้งเล่ม) ให้ปิดระบบธีมของ KIT UI
+   ไม่งั้นโทเคน --bg/--ink ของเราจะไปทับสีที่หน้านั้นตั้งไว้ แล้วหน้าเพี้ยน
+   ใส่ที่ tag body:  data-kit-theme="off"   (ปุ่มปรับขนาดตัวอักษรยังใช้ได้ตามปกติ) */
+const themeLock = D.body.getAttribute('data-kit-theme')==='off';
+
+function applyTheme(){
+  if(themeLock) return;
+  R.setAttribute('data-theme',theme);
+  R.style.colorScheme = theme==='dark'?'dark':'light';   /* ให้ select/input เป็นสีเข้มด้วย */
+  const b=D.getElementById('kitui-theme'); if(b){b.textContent=theme==='dark'?'☀️':'🌙';b.title=theme==='dark'?'สลับเป็นโหมดสว่าง':'สลับเป็นโหมดมืด';}
+  set('theme',theme);
+  clearTimeout(efT);                                   /* ยกเลิกคิวเก่าที่ค้างจากธีมก่อนหน้า */
+  if(typeof elementFix==='function') elementFix();
+  /* ⚠️ ห้ามอ้างถึงตัวแปรของส่วน "ที่ทด" ตรงนี้!
+     applyTheme() ถูกเรียกก่อนที่ `let pad` ในส่วนที่ 4 จะทำงาน → ชน temporal dead zone
+     แล้ว ReferenceError จะทำให้สคริปต์ตายทั้งก้อน (ปุ่มขนาดอักษร/ที่ทด/เครื่องคิดเลขหายหมด)
+     ใช้วิธียิง event แทน ใครสนใจค่อยไปดักฟังเอง */
+  try{ D.dispatchEvent(new CustomEvent('kitui-theme')); }catch(e){}
+}
+function applyFS(){
+  R.style.fontSize=(16*FS[fsIdx])+'px';
+  const l=D.getElementById('kitui-fslabel'); if(l)l.textContent=FSNAME[fsIdx];
+  set('fs',fsIdx);
+}
+
+/* =============================================================================
+   3) แถบเครื่องมือ
+   ============================================================================= */
+const subj=(D.body.getAttribute('data-subject')||'').toLowerCase();
+/* หลาย widget ไม่ได้ใส่ data-subject ที่ <body> → เดาจากโฟลเดอร์ที่ไฟล์อยู่ด้วย */
+const inPath=/\/(physics|math|chemist)\//i.test(decodeURIComponent(location.pathname));
+const tAttr=D.body.getAttribute('data-tools');
+const wantTools = tAttr!=null ? tAttr.toLowerCase()
+                : ((['math','physics','chem'].includes(subj) || inPath) ? 'pen,calc' : '');
+const hasPen  = wantTools.includes('pen');
+const hasCalc = wantTools.includes('calc');
+
+/* ปุ่มกลับหน้าหลัก — โผล่เฉพาะตอนเปิดจากเว็บห้องติว (พาธมี /app/ อยู่)
+   เปิดไฟล์จากเครื่องตรง ๆ จะไม่มีปุ่มนี้ เพราะไม่มีหน้าหลักให้กลับ ลิงก์จะเสียเปล่า ๆ */
+const homeHref = (()=>{
+  const attr = D.body.getAttribute('data-home');     /* หน้าไหนไม่ได้อยู่ใต้ /app/ ให้ระบุเองได้ */
+  if(attr) return attr;
+  try{
+    const p = decodeURIComponent(location.pathname);
+    const i = p.indexOf('/app/');
+    return i < 0 ? null : p.slice(0, i+1) + 'index.html';
+  }catch(e){ return null; }
+})();
+
+const bar=el('div'); bar.id='kitui-bar';
+bar.innerHTML =
+  `<button id="kitui-grip" title="ย่อ/ขยายแถบเครื่องมือ">⚙️</button>`+
+  (homeHref ? `<button id="kitui-home" title="กลับหน้าหลัก">🏠</button><span class="kitui-sep"></span>` : '')+
+  (themeLock ? '' : `<button id="kitui-theme" title="สลับโหมดมืด/สว่าง">🌙</button><span class="kitui-sep"></span>`)+
+  `<button id="kitui-fsdown" title="ตัวหนังสือเล็กลง">A−</button>`+
+  `<span class="kitui-fs" id="kitui-fslabel">ปกติ</span>`+
+  `<button id="kitui-fsup" title="ตัวหนังสือใหญ่ขึ้น">A+</button>`+
+  (hasPen ? `<span class="kitui-sep"></span><button id="kitui-penbtn" title="ที่ทด (เขียนด้วยปากกา)">✏️</button>`:'')+
+  (hasCalc? `<button id="kitui-calcbtn" title="เครื่องคิดเลขวิทยาศาสตร์">🧮</button>`:'');
+D.body.appendChild(bar);
+
+if(!themeLock) D.getElementById('kitui-theme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();};
+D.getElementById('kitui-fsup').onclick=()=>{if(fsIdx<4){fsIdx++;applyFS();}};
+D.getElementById('kitui-fsdown').onclick=()=>{if(fsIdx>0){fsIdx--;applyFS();}};
+D.getElementById('kitui-grip').onclick=()=>bar.classList.toggle('hidden');
+if(homeHref) D.getElementById('kitui-home').onclick=()=>{ location.href=homeHref; };
+
+/* ปุ่มกลับแบบลอยมุมซ้ายบน — มีคำว่า "กลับ" เต็ม ๆ ไม่ใช่ไอคอนเปล่า
+   (ของเดิมเป็น 🏠 เล็ก ๆ ปนอยู่ในแถบมุมขวาล่าง เพื่อนหาไม่เจอเลยไม่กด) */
+if(homeHref){
+  const back=el('button'); back.id='kitui-back';
+  back.type='button'; back.title='กลับหน้ารวมวิชา';
+  back.innerHTML='<span class="ar">←</span><span>กลับ</span>';
+  back.onclick=()=>{ location.href=homeHref; };
+  const nav=el('div'); nav.id='kitui-nav';
+  nav.appendChild(back);
+
+  /* ปุ่มถาม AI — เจ้าของทักว่าไม่มีใครย้อนกลับไปหน้ารวมเพื่อกดถาม ต้องถามจากหน้าที่เรียนอยู่ได้เลย
+     ส่งวิชาของหน้านี้ไปด้วย (?s=) หน้าถามจะได้เลือกวิชาให้เอง ไม่ต้องมากดซ้ำ
+     v3.7: site/ask-panel.js จะมาดักปุ่มนี้ให้เปิดเป็น "แผงข้าง" แทนการเด้งออกจากหน้า
+     ถ้าไฟล์นั้นโหลดไม่ได้ ปุ่มก็ยังเป็นลิงก์ธรรมดาใช้ได้เหมือนเดิม (ไม่พังทั้งคู่) */
+  const onAsk = /(^|\/)ask\.html$/.test(location.pathname);
+  if(!onAsk){
+    const subj = D.body.getAttribute('data-subject') || '';
+    const a=el('a'); a.id='kitui-ask';
+    /* ส่งหน้าปัจจุบันไปด้วย หน้าถามจะได้ทำปุ่มกลับให้ย้อนมาที่หน้านี้ ไม่ใช่เด้งไปหน้ารวม */
+    const q=[];
+    if(subj) q.push('s='+encodeURIComponent(subj));
+    q.push('from='+encodeURIComponent(location.pathname));
+    a.href = homeHref.replace(/index\.html$/,'ask.html') + '?' + q.join('&');
+    a.title='ถาม AI เรื่องที่กำลังอ่านอยู่';
+    a.innerHTML='<span class="ar">🔎</span><span>ถาม AI</span>';
+    nav.appendChild(a);
+  }
+  const tb=el('div'); tb.id='kitui-topbg'; D.body.appendChild(tb);
+  D.body.appendChild(nav);
+  D.body.classList.add('kitui-hasback');
+
+  /* ปุ่ม 💬 ส่งความเห็น — เก็บโค้ดไว้ที่ site/feedback.js ไฟล์เดียว ไม่ฝังซ้ำใน 200 กว่าไฟล์
+     ⚠️ เดิมคิดจาก homeHref โดยสมมติว่าลงท้าย index.html เสมอ (ตัด 10 ตัว)
+        แต่หน้า ask.html ที่มากับ ?from= จะตั้ง data-home เป็น "พาธของหน้าที่มา" ซึ่งไม่ได้ลงท้ายแบบนั้น
+        ตัด 10 ตัวจึงได้พาธเพี้ยน กลายเป็น ".../ชื่อไฟล์.hfeedback.js" แล้วสคริปต์โหลดไม่ขึ้นเงียบ ๆ
+        (เจอ 2026-09-05 ตอนทำแผงถาม AI) → คิดรากเว็บจาก location เองแทน ไม่พึ่ง data-home */
+  const rootURL = (function(){
+    try{
+      const p = decodeURIComponent(location.pathname);
+      const i = p.indexOf('/app/');
+      if(i >= 0) return p.slice(0, i+1);            /* หน้าเรียนใต้ /app/ -> รากเว็บ */
+    }catch(e){}
+    return location.pathname.replace(/[^/]*$/, '');  /* หน้าอื่น (เช่น ask.html ที่ราก) */
+  })();
+  /* ask-panel.js ไว้หน้าสุด จะได้ผูกปุ่ม "ถาม AI" ให้เปิดแผงได้เร็วที่สุด
+     ถ้าผู้ใช้กดก่อนสคริปต์มาถึง ปุ่มก็ยังเป็นลิงก์ธรรมดา เด้งไปหน้าถามเต็มจอ ไม่พัง */
+  /* ต่อ ?v=<เวอร์ชัน KIT UI> ท้ายชื่อไฟล์ — ไม่งั้นเบราว์เซอร์เสิร์ฟไฟล์เก่าจากแคช
+     เจอ 2026-09-07: อัปเดต feedback.js เป็น 2.1 แล้ว แต่หน้าเว็บยังได้ 1.0 อยู่
+     เพราะสคริปต์ตัวที่ KIT UI โหลด (ไม่มี ?v=) ชิงทำงานก่อน แล้วตัวที่มี ?v= ก็ถูกกันด้วย
+     ยามกันโหลดซ้ำ (if(window.__FB__) return) -> ของใหม่ไม่มีวันได้ทำงานเลย */
+  ['ask-panel.js','feedback.js','tour.js'].forEach(function(n){
+    const s=el('script'); s.src=rootURL+n+'?v='+window.__KITUI__; s.defer=true; D.body.appendChild(s);
+  });
+}
+applyTheme(); applyFS();
+
+/* ปิดแผงด้วยปุ่ม Esc */
+D.addEventListener('keydown',e=>{ if(e.key==='Escape') D.querySelectorAll('.kitui-sheet.open').forEach(s=>s.classList.remove('open')); });
+
+/* ลากหัวแผงเพื่อปรับความสูง */
+function makeResizable(sheet){
+  const head=sheet.querySelector('.kitui-head'); let y0=0,h0=0,drag=false;
+  head.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    drag=true;y0=e.clientY;h0=sheet.getBoundingClientRect().height;head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const h=Math.min(innerHeight*.95,Math.max(180,h0+(y0-e.clientY)));
+    sheet.classList.remove('full'); sheet.style.height=h+'px';
+    if(sheet.id==='kitui-pad') fitPad();
+  });
+  head.addEventListener('pointerup',e=>{drag=false;try{head.releasePointerCapture(e.pointerId)}catch(x){}});
+}
+
+/* =============================================================================
+   4) ที่ทด — ปากกา / ปากกาเน้น / ยางลบ  หลายหน้า  เซฟอัตโนมัติ
+   ============================================================================= */
+let pad,padCv,padCx,pages=[[]],pg=0,undone=[],histo=[];
+let tool='pen',color='#111827',width=2.4,penSeen=0;
+const COLORS=['#111827','#2563eb','#dc2626','#16a34a','#f59e0b'];
+const PADKEY='pad-'+location.pathname.split('/').pop();
+
+function buildPad(){
+  pad=el('div','kitui-sheet'); pad.id='kitui-pad';
+  pad.innerHTML=
+   `<div class="kitui-head">
+      <b>✏️ ที่ทด</b>
+      <button data-t="pen" class="on">🖊️</button>
+      <button data-t="hl">🖍️</button>
+      <button data-t="er">🧽</button>
+      ${COLORS.map((c,i)=>`<button class="kitui-sw${i===0?' on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}
+      <button data-w="1.2">เส้นบาง</button><button data-w="2.4" class="on">กลาง</button><button data-w="4.5">หนา</button>
+      <span class="kitui-spacer"></span>
+      <button id="kitui-undo">↶</button><button id="kitui-redo">↷</button>
+      <button id="kitui-pgprev">‹</button><span id="kitui-pgnum" style="font-size:.82rem;font-weight:700">1/1</span><button id="kitui-pgnext">›</button>
+      <button id="kitui-pgadd">+ หน้า</button>
+      <button id="kitui-clear">ล้างหน้านี้</button>
+      <button id="kitui-full">⛶</button>
+      <button id="kitui-padclose">✕</button>
+    </div>
+    <div class="kitui-padwrap"><canvas></canvas></div>`;
+  D.body.appendChild(pad);
+  padCv=pad.querySelector('canvas'); padCx=padCv.getContext('2d');
+  makeResizable(pad);
+
+  pad.querySelector('.kitui-head').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    if(b.dataset.t){tool=b.dataset.t;pad.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));}
+    if(b.dataset.c){color=b.dataset.c;pad.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));}
+    if(b.dataset.w){width=+b.dataset.w;pad.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));}
+  });
+  D.getElementById('kitui-undo').onclick=()=>{ if(histo.length){ undone.push(pages[pg]); pages[pg]=histo.pop(); draw(); save(); } };
+  D.getElementById('kitui-redo').onclick=()=>{ if(undone.length){ histo.push(pages[pg]); pages[pg]=undone.pop(); draw(); save(); } };
+  D.getElementById('kitui-clear').onclick=()=>{ snap(); pages[pg]=[]; draw(); save(); };
+  D.getElementById('kitui-pgadd').onclick=()=>{ pages.splice(pg+1,0,[]); pg++; histo=[];undone=[]; draw(); save(); };
+  D.getElementById('kitui-pgprev').onclick=()=>{ if(pg>0){pg--;histo=[];undone=[];draw();} };
+  D.getElementById('kitui-pgnext').onclick=()=>{ if(pg<pages.length-1){pg++;histo=[];undone=[];draw();} };
+  D.getElementById('kitui-full').onclick=()=>{ pad.classList.toggle('full'); pad.style.height=''; fitPad(); };
+  D.getElementById('kitui-padclose').onclick=()=>pad.classList.remove('open');
+
+  /* ---- วาด ---- */
+  let cur=null;
+  padCv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='pen') penSeen=Date.now();
+    if(e.pointerType==='touch' && Date.now()-penSeen<1500) return;   /* กันฝ่ามือแตะตอนใช้สไตลัส */
+    const p=pt(e);
+    if(tool==='er'){ snap(); erase(p); return; }
+    snap();
+    cur={c:color,w:width,hl:tool==='hl',pts:[p]};
+    pages[pg].push(cur); draw();
+    try{ padCv.setPointerCapture(e.pointerId); }catch(x){}  /* บางเบราว์เซอร์/ปากกาโยน error ตรงนี้ ห้ามให้ล้มทั้งเส้น */
+  });
+  padCv.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch' && Date.now()-penSeen<1500) return;
+    if(tool==='er'&&e.buttons){ erase(pt(e)); return; }
+    if(!cur||!e.buttons)return;
+    /* getCoalescedEvents ให้ลายลื่นขึ้นตอนลากเร็ว แต่บางกรณีคืนอาร์เรย์ว่าง → ต้อง fallback ไม่งั้นเส้นหาย */
+    let evs=[e];
+    if(e.getCoalescedEvents){ const c=e.getCoalescedEvents(); if(c&&c.length) evs=c; }
+    evs.forEach(ev=>cur.pts.push(pt(ev)));
+    draw();
+  });
+  const end=()=>{ if(cur){cur=null;save();} };
+  padCv.addEventListener('pointerup',end); padCv.addEventListener('pointercancel',end);
+  padCv.addEventListener('pointerleave',end);
+
+  addEventListener('resize',()=>{ if(pad.classList.contains('open')) fitPad(); });
+  D.addEventListener('kitui-theme',()=>draw());   /* สลับธีมแล้ววาดลายใหม่ เส้นดำ<->ขาวตามพื้น */
+  load(); fitPad();
+}
+function pt(e){
+  const r=padCv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height,
+          p:(e.pointerType==='pen'&&e.pressure>0)?e.pressure:0.5};   /* เก็บเป็นสัดส่วน 0-1 → resize แล้วลายไม่เพี้ยน */
+}
+function snap(){ histo.push(pages[pg].slice()); if(histo.length>60)histo.shift(); undone=[]; }
+function erase(p){
+  const r=padCv.getBoundingClientRect(), rad=18/r.width;
+  const keep=pages[pg].filter(s=>!s.pts.some(q=>Math.hypot(q.x-p.x,(q.y-p.y)*(r.height/r.width))<rad));
+  if(keep.length!==pages[pg].length){ pages[pg]=keep; draw(); save(); }
+}
+function fitPad(){
+  const w=pad.querySelector('.kitui-padwrap').clientWidth, h=pad.querySelector('.kitui-padwrap').clientHeight;
+  const dpr=Math.min(devicePixelRatio||1,2.5);
+  padCv.width=Math.max(1,w*dpr); padCv.height=Math.max(1,h*dpr);
+  draw();
+}
+function draw(){
+  const W=padCv.width,H=padCv.height,dpr=Math.min(devicePixelRatio||1,2.5);
+  padCx.clearRect(0,0,W,H);
+  /* เส้นตารางจาง ๆ ให้เขียนตรง */
+  const dark=R.getAttribute('data-theme')==='dark';
+  padCx.strokeStyle=dark?'rgba(148,163,184,.14)':'rgba(100,116,139,.13)'; padCx.lineWidth=1;
+  for(let y=28*dpr;y<H;y+=28*dpr){padCx.beginPath();padCx.moveTo(0,y);padCx.lineTo(W,y);padCx.stroke();}
+  padCx.lineCap='round'; padCx.lineJoin='round';
+  pages[pg].forEach(s=>{
+    padCx.globalAlpha=s.hl?0.32:1;
+    padCx.strokeStyle=(dark&&s.c==='#111827')?'#e5e9f0':s.c;
+    for(let i=1;i<s.pts.length;i++){
+      const a=s.pts[i-1],b=s.pts[i];
+      padCx.lineWidth=(s.hl?s.w*4:s.w*(0.55+b.p))*dpr;
+      padCx.beginPath(); padCx.moveTo(a.x*W,a.y*H); padCx.lineTo(b.x*W,b.y*H); padCx.stroke();
+    }
+    if(s.pts.length===1){ /* จุดเดียว */
+      padCx.fillStyle=padCx.strokeStyle; padCx.beginPath();
+      padCx.arc(s.pts[0].x*W,s.pts[0].y*H,(s.hl?s.w*2:s.w)*dpr,0,7); padCx.fill();
+    }
+  });
+  padCx.globalAlpha=1;
+  const n=D.getElementById('kitui-pgnum'); if(n)n.textContent=(pg+1)+'/'+pages.length;
+}
+function save(){ try{ localStorage.setItem('kitui-'+PADKEY, JSON.stringify(pages)); }catch(e){} }
+function load(){
+  try{ const j=JSON.parse(localStorage.getItem('kitui-'+PADKEY)); if(Array.isArray(j)&&j.length){pages=j;pg=0;} }catch(e){}
+}
+
+if(hasPen){
+  buildPad();
+  D.getElementById('kitui-penbtn').onclick=()=>{
+    const o=pad.classList.toggle('open');
+    D.getElementById('kitui-penbtn').classList.toggle('on',o);
+    if(o) fitPad();
+  };
+}
+
+/* =============================================================================
+   5) เครื่องคิดเลขวิทยาศาสตร์  (tokenizer → shunting-yard → RPN  ไม่ใช้ eval)
+   ============================================================================= */
+const FN={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,ln:1,log:1,sqrt:1,abs:1,exp:1};
+const PREC={'+':1,'-':1,'*':2,'/':2,'^':4,'u-':3};
+function tokenize(s){
+  s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/√/g,'sqrt').replace(/π/g,'PI');
+  const out=[]; const re=/(\d+\.?\d*|\.\d+|[A-Za-z]+|\*\*|[+\-*/^%!()])/g; let m;
+  while((m=re.exec(s))) out.push(m[1]);
+  return out;
+}
+function toRPN(tk){
+  const out=[],op=[]; let prev=null;
+  for(let t of tk){
+    if(t==='**')t='^';
+    if(/^[\d.]+$/.test(t)){ out.push(parseFloat(t)); }
+    else if(t==='PI'){ out.push(Math.PI); }
+    else if(t==='e'||t==='E'){ out.push(Math.E); }
+    else if(t==='ANS'){ out.push(ANS); }
+    else if(FN[t]){ op.push(t); }
+    else if(t==='('){ op.push(t); }
+    else if(t===')'){
+      while(op.length&&op[op.length-1]!=='(') out.push(op.pop());
+      if(!op.length) throw 0; op.pop();
+      if(op.length&&FN[op[op.length-1]]) out.push(op.pop());
+    }
+    else if(t==='!'||t==='%'){ out.push(t==='!'?'fact':'pct'); }
+    else if('+-*/^'.includes(t)){
+      let o=t;
+      const unary = (prev===null||prev==='('||'+-*/^'.includes(prev));
+      if(t==='-'&&unary) o='u-';
+      else if(t==='+'&&unary){ prev=t; continue; }
+      while(op.length){
+        const top=op[op.length-1];
+        if(top==='('||FN[top])break;
+        const rightAssoc=(o==='^'||o==='u-');
+        if(PREC[top]>PREC[o] || (PREC[top]===PREC[o]&&!rightAssoc)) out.push(op.pop()); else break;
+      }
+      op.push(o);
+    }
+    else throw 0;
+    prev=t;
+  }
+  while(op.length){ const o=op.pop(); if(o==='(')throw 0; out.push(o); }
+  return out;
+}
+function evalRPN(rpn,deg){
+  const st=[], D2R=deg?Math.PI/180:1, R2D=deg?180/Math.PI:1;
+  const pop=()=>{ if(!st.length)throw 0; return st.pop(); };
+  for(const t of rpn){
+    if(typeof t==='number'){ st.push(t); continue; }
+    if(t==='fact'){ const n=pop(); if(n<0||n>170||n!==Math.floor(n))throw 0; let r=1; for(let i=2;i<=n;i++)r*=i; st.push(r); continue; }
+    if(t==='pct'){ st.push(pop()/100); continue; }
+    if(t==='u-'){ st.push(-pop()); continue; }
+    if(FN[t]){
+      const a=pop();
+      st.push( t==='sin'?Math.sin(a*D2R) : t==='cos'?Math.cos(a*D2R) : t==='tan'?Math.tan(a*D2R)
+             : t==='asin'?Math.asin(a)*R2D : t==='acos'?Math.acos(a)*R2D : t==='atan'?Math.atan(a)*R2D
+             : t==='ln'?Math.log(a) : t==='log'?Math.log10(a) : t==='sqrt'?Math.sqrt(a)
+             : t==='abs'?Math.abs(a) : Math.exp(a) );
+      continue;
+    }
+    const b=pop(),a=pop();
+    st.push( t==='+'?a+b : t==='-'?a-b : t==='*'?a*b : t==='/'?a/b : Math.pow(a,b) );
+  }
+  if(st.length!==1) throw 0;
+  return st[0];
+}
+function calc(src,deg){ return evalRPN(toRPN(tokenize(src)),deg); }
+
+let ANS=0, expr='', calcSheet, isDeg=true;
+const KEYS=[
+ ['DEG','deg','fn'],['(','(',''],[')',')',''],['⌫','del','del'],['AC','ac','del'],
+ ['sin','sin(','fn'],['cos','cos(','fn'],['tan','tan(','fn'],['π','π','fn'],['÷','÷','op'],
+ ['sin⁻¹','asin(','fn'],['cos⁻¹','acos(','fn'],['tan⁻¹','atan(','fn'],['e','e','fn'],['×','×','op'],
+ ['ln','ln(','fn'],['log','log(','fn'],['√','√(','fn'],['xʸ','^','fn'],['−','−','op'],
+ ['7','7',''],['8','8',''],['9','9',''],['x!','!','fn'],['+','+','op'],
+ ['4','4',''],['5','5',''],['6','6',''],['%','%','fn'],['ANS','ANS','fn'],
+ ['1','1',''],['2','2',''],['3','3',''],['.','.',''],['=','eq','eq'],
+ ['0','0','w3'],['x²','^2','fn']
+];
+function buildCalc(){
+  calcSheet=el('div','kitui-sheet'); calcSheet.id='kitui-calc';
+  calcSheet.innerHTML=
+   `<div class="kitui-head"><b>🧮 เครื่องคิดเลขวิทยาศาสตร์</b><span class="kitui-spacer"></span>
+      <button id="kitui-calcclose">✕</button></div>
+    <div class="kitui-disp"><div class="ex" id="kitui-ex">&nbsp;</div><div class="rs" id="kitui-rs">0</div></div>
+    <div class="kitui-keys" id="kitui-keys">
+      ${KEYS.map(k=>`<button class="${k[2]}" data-k="${k[1].replace(/"/g,'&quot;')}">${k[0]}</button>`).join('')}
+    </div>`;
+  D.body.appendChild(calcSheet);
+  D.getElementById('kitui-calcclose').onclick=()=>calcSheet.classList.remove('open');
+  const ex=D.getElementById('kitui-ex'), rs=D.getElementById('kitui-rs');
+  const show=()=>{ ex.textContent=expr||' ';
+    try{ rs.textContent = expr? fmt(calc(expr,isDeg)) : '0'; rs.style.opacity=.62; }
+    catch(e){ rs.style.opacity=.35; }
+  };
+  D.getElementById('kitui-keys').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return; const k=b.dataset.k;
+    if(k==='ac'){ expr=''; rs.textContent='0'; ex.textContent=' '; return; }
+    if(k==='del'){ expr=expr.slice(0,-1); show(); return; }
+    if(k==='deg'){ isDeg=!isDeg; b.textContent=isDeg?'DEG':'RAD'; b.classList.toggle('on',!isDeg); show(); return; }
+    if(k==='eq'){
+      rs.style.opacity=1;
+      try{
+        const v=calc(expr,isDeg);
+        if(Number.isNaN(v)){ rs.textContent='ไม่นิยาม (โดเมนไม่ถูก)'; return; }
+        if(!isFinite(v)){ rs.textContent='หารด้วย 0 ไม่ได้'; return; }
+        ANS=v; ex.textContent=expr+' ='; rs.textContent=fmt(v); expr=String(v);
+      }catch(err){ rs.textContent='รูปแบบไม่ถูกต้อง'; }
+      return;
+    }
+    expr+=k; show();
+  });
+}
+function fmt(v){
+  if(!isFinite(v)) return v>0?'∞':(v<0?'-∞':'ไม่นิยาม');
+  if(Math.abs(v)>=1e12||(Math.abs(v)<1e-9&&v!==0)) return v.toExponential(8).replace(/e/,'×10^');
+  return String(Math.round(v*1e10)/1e10);
+}
+if(hasCalc){
+  buildCalc();
+  D.getElementById('kitui-calcbtn').onclick=()=>{
+    const o=calcSheet.classList.toggle('open');
+    D.getElementById('kitui-calcbtn').classList.toggle('on',o);
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ปุ่ม "ข้อต่อไป" ที่เพิ่งโผล่ ต้องเลื่อนมาให้เห็นเอง
+   ---------------------------------------------------------------------------
+   เจอ 2026-09-07: เจ้าของแจ้งว่า **เพื่อนหลายคนทำข้อสอบไทยในเว็บไม่ได้ทั้งชุด**
+   อาการ "กดตอบแล้วไม่ไป"
+
+   ต้นเหตุ (วัดจริงบนจอ 360x640 ซึ่งเป็นขนาดมือถือที่พบบ่อย):
+     พอกดตัวเลือก คำอธิบายเฉลยยาว ~200px ถูกแทรกเข้ามา ดันปุ่ม "ข้อถัดไป →"
+     ลงไปอยู่ที่ y=711 ขณะที่จอสูงแค่ 640  ->  **ปุ่มอยู่นอกจอสนิท**
+     ผู้ใช้เห็นแค่เฉลยโผล่มา ไม่มีอะไรบอกว่ายังมีปุ่มอยู่ข้างล่าง เลยนึกว่าเว็บค้าง
+     (ยิ่งเมื่อวานเปลี่ยนจาก "เด้งเอง" เป็น "กดเอง" อาการนี้ยิ่งชัด)
+
+   แก้ที่นี่ที่เดียวเพราะหน้าข้อสอบแต่ละหน้าเขียนคนละแบบ ตามแก้ทีละไฟล์แล้วหลุดแน่
+   ทำงานกับปุ่ม/ลิงก์ที่ข้อความมีคำว่า "ข้อต่อไป" หรือ "ข้อถัดไป" เท่านั้น
+   และจะเลื่อน **หลังผู้ใช้แตะหน้าจอแล้วเท่านั้น** จะได้ไม่มีการเลื่อนเองตอนเปิดหน้า
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  /* 2026-09-09 หน้า EAP เปลี่ยนเป็นภาษาอังกฤษล้วน ปุ่มเลยเขียนว่า "Next question"
+     ถ้าจับแต่คำไทย ปุ่มบนหน้าอังกฤษจะหลุดนอกจอแล้วไม่มีอะไรเลื่อนให้ = อาการ "เว็บค้าง" เดิมกลับมา */
+  const NEXT_RE = /ข้อ\s*(ต่อ|ถัด)ไป|\bnext\s+(question|item)\b/i;
+  let interacted = false;
+  const seen = new WeakSet();
+
+  function isVisible(el){
+    return el.offsetParent !== null && el.getBoundingClientRect().height > 0;
+  }
+  function bringIntoView(el){
+    const r = el.getBoundingClientRect();
+    const bar = D.getElementById('kitui-bar');
+    /* กันไม่ให้ปุ่มไปหลบอยู่ใต้แถบเครื่องมือลอยด้านล่าง */
+    const barH = bar ? bar.getBoundingClientRect().height + 14 : 14;
+    if (r.top >= 0 && r.bottom <= innerHeight - barH) return;   /* เห็นอยู่แล้ว ไม่ต้องขยับ */
+    try { el.scrollIntoView({block:'center', behavior:'smooth'}); }
+    catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+  }
+  function scan(){
+    D.querySelectorAll('button,a').forEach(function(el){
+      if(!NEXT_RE.test(el.textContent || '')) return;
+      if(!isVisible(el)){ seen.delete(el); return; }   /* ซ่อนแล้ว -> รอบหน้าถือว่า "เพิ่งโผล่" */
+      if(seen.has(el)) return;
+      seen.add(el);
+      if(interacted) bringIntoView(el);
+    });
+  }
+  let t = 0;
+  const mo = new MutationObserver(function(){ clearTimeout(t); t = setTimeout(scan, 90); });
+  try{
+    mo.observe(D.body, {childList:true, subtree:true, attributes:true,
+                        attributeFilter:['style','class','hidden']});
+  }catch(e){}
+  D.addEventListener('click', function(){ interacted = true; setTimeout(scan, 140); }, true);
+  setTimeout(scan, 600);      /* จับสถานะตั้งต้น แต่ยังไม่เลื่อน เพราะ interacted ยัง false */
+})();
+
+})();
+
+</script>
+<!--/KIT-UI-->
+</body>
+</html>
