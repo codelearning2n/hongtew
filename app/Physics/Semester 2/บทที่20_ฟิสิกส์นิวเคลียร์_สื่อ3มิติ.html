@@ -867,8 +867,10 @@ function draw3(){
     if(slot!==S3._slot){S3._slot=slot;S3.hist.push({t:S3.t,n:alive3()});}
     upd3();
   }
-  const cx=d.w/2,cy=d.h/2;
-  const sc=Math.min(d.w,d.h)*0.38/((S3.side-1)/2+1);
+  /* จอแคบ: แถบบน 42 px เป็นที่ของข้อความกับป้าย "ลากเพื่อหมุน" · ย่อก้อนให้มุมที่ยื่นสุดหมุนอยู่ในวงรัศมี Rm พอดี */
+  const nar=d.w<720,Rm=Math.min((d.h-46)/2,d.w/2-4),hs=(S3.side-1)/2;
+  const cx=d.w/2,cy=nar?(d.h+38)/2:d.h/2;
+  let sc=Math.min(d.w,d.h)*0.38/(hs+1);if(nar)sc=Math.min(sc,Rm/(hs*1.8+0.38));
   const rad=Math.max(3,sc*0.30);
   const items=S3.nuc.map(q=>{const P=prj(K3,q.x,q.y,q.z,cx,cy,sc);
     return {x:P.x,y:P.y,z:P.z,s:P.s,a:q.a,f:q.f};});
@@ -882,7 +884,7 @@ function draw3(){
     }
   });
   g.fillStyle="#94a3b8";g.font="600 12px "+FF();g.textAlign="left";g.textBaseline="alphabetic";
-  g.fillText("ก้อน "+S3.side+"×"+S3.side+"×"+S3.side+" = "+S3.N0+" นิวเคลียส",12,d.h-12);
+  g.fillText((d.w<280?"":"ก้อน ")+S3.side+"×"+S3.side+"×"+S3.side+" = "+S3.N0+" นิวเคลียส",12,nar?27:d.h-12);
   const dg=fit(c3g),gg=dg.g;gg.clearRect(0,0,dg.w,dg.h);
   const PAD=34,W=dg.w-PAD-12,H=dg.h-28,tmax=Math.max(S3.T*4,S3.t,1);
   gg.strokeStyle="#334155";gg.lineWidth=1;gg.beginPath();
