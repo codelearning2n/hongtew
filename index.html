@@ -95,6 +95,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1
 .chip.fin{border-color:var(--hot-ink);color:var(--hot-ink);background:var(--hot-bg)}
 .chip.fin.on{background:var(--hot-ink);color:var(--hot-bg);border-color:var(--hot-ink)}  /* ตัวหนังสือใช้สีพื้นอ่อน จะได้ตัดกับพื้นทั้งโหมดสว่างและมืด (โหมดมืด --hot-ink เป็นชมพูอ่อน ใส่ #fff แล้วอ่านไม่ออก) */
 a.card .fin-pill{background:var(--hot-bg);color:var(--hot-ink);border-radius:6px;padding:1px 8px;font-weight:700}
+a.card .fin-pill.old{background:var(--soft);color:var(--muted);font-weight:600}
 h2.sec .when{font-size:.76rem;font-weight:700;color:var(--muted);background:var(--soft);
   border:1px solid var(--line);border-radius:999px;padding:1px 10px;white-space:nowrap}
 .scope{font-size:.84rem;color:var(--muted);margin:-2px 0 8px 2px;line-height:1.5}
@@ -173,7 +174,7 @@ a.card .k{background:transparent;color:var(--muted);border-radius:0;padding:0;fo
 .xnow.done{background:transparent;border-left-color:var(--info-bd)}
 @media(max-width:480px){.xnow{padding:12px 13px}.xnow .xcount{font-size:1.25rem}
   .xnow .xsub{font-size:1.05rem}.xnow .xgo{width:100%;text-align:center}}
-/* ป้ายบอกสถานะบนหัวข้อแต่ละช่วงสอบในมุมมองปลายภาค */
+/* ป้ายบอกสถานะบนหัวข้อแต่ละช่วงสอบ */
 h2.sec .xtag{font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:8px;
              background:var(--hot-bg);color:var(--hot-ink)}
 h2.sec.past{opacity:.5}
@@ -256,24 +257,32 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:26px;lin
   </footer>
 </div>
 
-<script src="catalog.js?v=202612230036"></script>
+<script src="catalog.js?v=202612230042"></script>
 <script>
 const LIST = window.CATALOG || [];
 const $ = s=>document.querySelector(s);
 let fKind='all', fSubj='all', fQ='';
 
-/* ---- ช่วงสอบ: ปลายภาค 7-10 ก.ย. 2569 ----
-   ป้ายมาจาก build.ps1 (ลิสต์ $EXAM) ไม่ได้เดาจากชื่อไฟล์ ดูเหตุผลในไฟล์นั้น */
+/* ---- ช่วงสอบ ----
+   ป้ายมาจาก build.ps1 ไม่ได้เดาจากชื่อไฟล์ ดูเหตุผลในไฟล์นั้น
+     $EXAM = รอบที่กำลังจะสอบ · $EXAM_ROUND = ชื่อรอบ/ช่วงวัน/เทอม · $EXAM_PAST = รอบที่ผ่านไปแล้ว
+   2026-12-23 เปลี่ยนจากปลายภาคเทอม 1 เป็นกลางภาคเทอม 2 และเลิกเขียนชื่อรอบตายตัวในหน้านี้
+   -> รอบหน้าแก้ที่ build.ps1 ที่เดียว ชิป/ป้าย/หัวข้อ/วันหมดอายุตามให้เอง */
 const EXAM  = window.EXAM || [];
+const ROUND = window.EXAM_ROUND || {id:'round', name:'รอบนี้', range:'', term:2};
+const PASTR = window.EXAM_PAST || [];
 const EXMAP = {}; EXAM.forEach(e=>{ EXMAP[e.id]=e; });
 /* x.ex เก็บเป็น "id,id" ได้ เพราะหน้าเดียวอาจออกหลายวิชา (หน้า EAP ใช้สอบวิชาภาษาอังกฤษด้วย) */
 const exList  = x => (x.ex||'').split(',').filter(Boolean);
 const exFirst = x => { const l=exList(x); for(const e of EXAM) if(l.indexOf(e.id)>=0) return e; return null; };
-const nFin  = LIST.filter(x=>x.ex).length;
+/* ออกในรอบสอบก่อน ๆ (เช่นปลายภาคเทอม 1) -> คืนชื่อรอบ */
+const exPast  = x => { const l=exList(x), r=PASTR.find(r=>r.ids.some(i=>l.indexOf(i)>=0)); return r ? r.name : ''; };
+const nFin  = LIST.filter(exFirst).length;
 /* ช่วงใกล้สอบ = เปิดมาเจอเฉพาะของที่ออกก่อน (เจ้าของสั่ง 2026-09-04: เพื่อนเปิดจากมือถือ
    อยากรู้ว่า "ตอนนี้ต้องอ่านอะไร" ไม่ใช่ "วิชานี้มีอะไรบ้าง")
-   พ้น 10 ก.ย. ไปแล้วกลับไปโชว์ทั้งเว็บเองอัตโนมัติ ไม่ต้องมาแก้โค้ด */
-const NEAR  = nFin>0 && Date.now() < Date.parse('2026-09-11T00:00:00+07:00');
+   พ้นวันสอบวันสุดท้ายไปแล้วกลับไปโชว์ทั้งเว็บเองอัตโนมัติ ไม่ต้องมาแก้โค้ด */
+const LASTDAY = EXAM.map(e=>(e.start||'').slice(0,10)).sort().pop() || '2000-01-01';
+const NEAR  = nFin>0 && Date.now() < Date.parse(LASTDAY+'T23:59:59+07:00');
 let fExam = NEAR ? 'final' : 'all';
 
 /* ---- เทอม ----
@@ -294,11 +303,13 @@ function drawTermRow(){
   if(note) note.textContent = nT2 ? '' : 'เทอม 2 ยังไม่มีเนื้อหา — จะทยอยเพิ่มระหว่างเทอม';
 }
 drawTermRow();
-if(nFin){
+function drawExamRow(){
+  if(!nFin) return;
   $('#examRow').innerHTML =
-    `<button class="chip fin${fExam==='final'?' on':''}" data-exam="final">🔥 ออกปลายภาค 7–10 ก.ย.<span class="n">${nFin}</span></button>`+
+    `<button class="chip fin${fExam==='final'?' on':''}" data-exam="final">🔥 ออก${ROUND.name} ${ROUND.range}<span class="n">${nFin}</span></button>`+
     `<button class="chip${fExam==='all'?' on':''}" data-exam="all">ทุกหน้าในเว็บ<span class="n">${LIST.length}</span></button>`;
 }
+drawExamRow();
 
 /* ---- ชิปวิชา ---- */
 const subjects=[...new Set(LIST.map(x=>x.subj))];
@@ -312,7 +323,7 @@ $('#stTotal').textContent = LIST.length+' หน้า';
 $('#stSubj').textContent  = subjects.length+' วิชา';
 
 function pass(x){
-  if(fExam==='final' && !x.ex) return false;
+  if(fExam==='final' && !exFirst(x)) return false;
   if(fKind!=='all' && x.kind!==fKind) return false;
   if(fSubj!=='all' && x.subj!==fSubj) return false;
   if(fQ && !(x.title+' '+x.subj+' '+x.path).toLowerCase().includes(fQ)) return false;
@@ -322,16 +333,19 @@ function pass(x){
 }
 const KIND={exam:'ข้อสอบ',sim:'สื่อจำลอง',note:'สรุป'};
 
-/* การ์ด 1 ใบ — ในมุมมองปลายภาคไม่ต้องแปะป้ายซ้ำ เพราะหัวข้อบอกวันสอบอยู่แล้ว */
+/* การ์ด 1 ใบ — ในมุมมองช่วงสอบไม่ต้องแปะป้ายซ้ำ เพราะหัวข้อบอกวันสอบอยู่แล้ว
+   หน้าที่เคยออกในรอบก่อนได้ป้ายสีจาง จะได้ไม่ปนกับของที่กำลังจะสอบ */
+const exPill = x => {
+  if(fExam==='final') return '';
+  const e = exFirst(x); if(e) return `<span class="fin-pill">🔥 ออก${ROUND.name} ${e.day}</span>`;
+  const p = exPast(x);  return p ? `<span class="fin-pill old">เคยออก${p}</span>` : '';
+};
 const cards = g => g.map(x=>`<a class="card s-${x.key}" href="${x.path}">
                   <div class="t">${x.title}</div>
-                  <div class="m"><span class="k">${KIND[x.kind]}</span>${
-                    (x.ex && fExam!=='final' && exFirst(x))
-                      ? `<span class="fin-pill">🔥 ออกปลายภาค ${exFirst(x).day}</span>` : ''
-                  }</div>
+                  <div class="m"><span class="k">${KIND[x.kind]}</span>${exPill(x)}</div>
                 </a>`).join('');
 
-/* มุมมอง "ปลายภาค" — เรียงตามเวลาสอบจริง ไม่ใช่เรียงตามวิชา
+/* มุมมอง "ช่วงสอบ" — เรียงตามเวลาสอบจริง ไม่ใช่เรียงตามวิชา
    2026-09-09 เจ้าของขอให้ "รวบวิชาที่สอบแล้วเป็นหมวดเดียว จะได้ไม่รกเว็บ"
    -> ที่ยังไม่สอบอยู่ข้างบนกางไว้ · ที่สอบแล้วยุบลงกล่องเดียวปิดอยู่ กดเปิดย้อนดูได้ */
 
@@ -352,7 +366,7 @@ function examBlock(e, rows){
 
 function byExam(rows){
   const filtering = !!(fQ || fKind!=='all' || fSubj!=='all');
-  let html = `<div class="fin-hint">🔥 กำลังโชว์เฉพาะหน้าที่<b>ออกปลายภาค</b> เรียงตามเวลาสอบจริง —
+  let html = `<div class="fin-hint">🔥 กำลังโชว์เฉพาะหน้าที่<b>ออก${ROUND.name}</b> เรียงตามเวลาสอบจริง —
     อยากดูหน้าที่เหลือทั้งเว็บ กด “ทุกหน้าในเว็บ” ข้างบน</div>`;
 
   let live = '', past = '', nPast = 0, nLeft = 0;
@@ -371,10 +385,10 @@ function byExam(rows){
   if(nPast){
     /* ค้นหาอยู่ = กางให้เห็นผลลัพธ์ · ปกติ = จำสถานะที่ผู้ใช้เปิดไว้ (ค่าตั้งต้น = ปิด) */
     let open;
-    try{ open = filtering ? true : (localStorage.getItem('grp:past-final')==='1'); }
+    try{ open = filtering ? true : (localStorage.getItem('grp:past-'+ROUND.id)==='1'); }
     catch(err){ open = filtering; }
-    html += `<details class="chap done"${open?' open':''} data-k="grp:past-final">
-      <summary>📦 ปลายภาค เทอม 1 · สอบไปแล้ว<span class="n">${nPast} วิชา</span></summary>
+    html += `<details class="chap done"${open?' open':''} data-k="grp:past-${ROUND.id}">
+      <summary>📦 ${ROUND.name} เทอม ${ROUND.term} · สอบไปแล้ว<span class="n">${nPast} วิชา</span></summary>
       <div class="pastwrap">${past}</div></details>`;
   }
   return html;
@@ -394,9 +408,9 @@ function render(){
         'ระหว่างนี้กด <b>เทอม 1</b> ข้างบนเพื่อดูของเดิมทั้ง '+nT1+' หน้าได้</div>';
       return;
     }
-    /* กรองปลายภาคอยู่แล้วไม่เจอ ต้องบอกด้วยว่ายังกรองอยู่ ไม่งั้นนึกว่าเว็บไม่มีของ */
+    /* กรองช่วงสอบอยู่แล้วไม่เจอ ต้องบอกด้วยว่ายังกรองอยู่ ไม่งั้นนึกว่าเว็บไม่มีของ */
     $('#list').innerHTML = (fExam==='final')
-      ? '<div class="empty">ไม่เจอในหน้าที่ออกปลายภาค — กด “ทุกหน้าในเว็บ” ข้างบนเพื่อค้นทั้งเว็บ</div>'
+      ? '<div class="empty">ไม่เจอในหน้าที่ออก'+ROUND.name+' — กด “ทุกหน้าในเว็บ” ข้างบนเพื่อค้นทั้งเว็บ</div>'
       : '<div class="empty">ไม่เจอที่ค้นหา ลองพิมพ์สั้นลง</div>';
     return;
   }
@@ -435,9 +449,13 @@ function bindChapMemory(){
 }
 $('#termRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
   const v=b.dataset.term; fTerm = (v==='all') ? 'all' : +v;
+  /* รอบสอบนี้เป็นของเทอมเดียว กดดูเทอมอื่น = เลิกกรองช่วงสอบ ไม่งั้นได้หน้าโล่ง */
+  if(fExam==='final' && fTerm!==ROUND.term){ fExam='all'; drawExamRow(); }
   drawTermRow(); render();});
 $('#examRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
-  fExam=b.dataset.exam; $('#examRow').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b)); render();});
+  fExam=b.dataset.exam;
+  fTerm = (fExam==='final') ? ROUND.term : 'all';   /* "ทุกหน้าในเว็บ" ต้องได้ทุกหน้าจริง ๆ ไม่ใช่แค่เทอมที่เลือกค้างไว้ */
+  drawExamRow(); drawTermRow(); render();});
 $('#kindRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
   fKind=b.dataset.kind; $('#kindRow').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b)); render();});
 $('#subjRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
@@ -520,6 +538,8 @@ function drawExamNow(){
     if(hrs <= 2)       { cls+=' soon';  lab='🔥 ใกล้สอบมากแล้ว'; }
     else if(hrs <= 14) { cls+=' today'; lab='⏰ สอบเร็ว ๆ นี้'; }
   }
+  /* วิชาที่ยังไม่มีหน้าติว ปุ่มต้องไม่สัญญาว่าจะเปิดหน้าติว */
+  if(!LIST.some(x=>exList(x).indexOf(e.id)>=0)) go='ดูตารางสอบทั้งหมด';
   box.hidden = false;
   box.className = cls;
   box.innerHTML =
@@ -533,7 +553,7 @@ function drawExamNow(){
     '<button class="xgo" type="button">'+go+'</button>';
 
   box.querySelector('.xgo').onclick = function(){
-    /* สลับไปมุมมองปลายภาคก่อน แล้วค่อยเลื่อนไปหาหัวข้อของวิชานั้น */
+    /* สลับไปมุมมองช่วงสอบก่อน แล้วค่อยเลื่อนไปหาหัวข้อของวิชานั้น */
     const chip = document.querySelector('#examRow .chip[data-exam="final"]');
     if(chip && !chip.classList.contains('on')) chip.click();
     setTimeout(function(){
@@ -646,7 +666,7 @@ function downloadICS(){
   const blob = new Blob([buildICS()], {type:'text/calendar;charset=utf-8'});
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
-  a.href = url; a.download = 'ตารางสอบปลายภาค.ics';
+  a.href = url; a.download = 'ตารางสอบ'+ROUND.name+'.ics';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
 }
