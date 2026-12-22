@@ -432,10 +432,13 @@ function prj(S,x,y,z,cx,cy,sc){
   return {x:cx+X*sc*f, y:cy-Y*sc*f, s:f, z:Z};
 }
 function fit(c){
-  const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;
-  const H=parseInt(c.getAttribute("height"));
-  c.width=Math.max(60,Math.round(r.width*d));c.height=Math.round(H*d);
-  const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);
+  /* ความสูงที่ตั้งใจ จำไว้ครั้งเดียว: คำสั่ง c.height= เขียนทับแอตทริบิวต์ height ห้ามอ่านกลับมาคูณซ้ำ */
+  const H=+(c.dataset.h||(c.dataset.h=c.getAttribute("height"))),r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
+  const w=Math.max(60,Math.round(r.width*d)),h=Math.round(H*d),g=c.getContext("2d");
+  /* จองภาพใหม่เฉพาะตอนขนาดเปลี่ยน เฟรมปกติแค่คืนค่าปากกาแล้วล้าง */
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h;c.style.height=H+"px";c._sv=false;}
+  if(c._sv)g.restore();g.save();c._sv=true;
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w/d,H);
   return {w:r.width,h:H,g:g};
 }
 /* เส้นหลายจุดใน 3 มิติ · side = 1 วาดเฉพาะท่อนที่อยู่หลังจุดศูนย์กลาง, -1 เฉพาะท่อนหน้า (ให้นิวเคลียสบังเส้นได้ถูก) */
