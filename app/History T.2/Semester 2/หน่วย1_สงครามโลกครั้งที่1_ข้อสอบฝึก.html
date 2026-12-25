@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สงครามโลกครั้งที่ 1 กับสยาม — ข้อสอบฝึก</title>
+<style>
+/* ============================================================================
+   สร้างอัตโนมัติจาก exam-maker/build_exam.py — แก้ที่ไฟล์ topic .md แล้ว build ใหม่ (อย่าแก้ไฟล์นี้ตรง ๆ)
+   กติกาที่ต้องไม่พลาดซ้ำ (ดู Logs/2026-08-04.md):
+   ① ชื่อตัวแปรห้ามทับ token ของ _kit (--card --ink --line --ok --bg --muted --soft)
+   ② @media print ทับแค่ "ค่าตัวแปร" ห้ามเขียนสีสว่างตรง ๆ
+   ③ rem ทั้งหมด  ④ ลูก grid ใส่ min-width:0
+   ⑤ สีเน้นสว่างที่ใช้เป็นพื้น ใช้ background-image:linear-gradient(สี,สี)
+   ========================================================================== */
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-text-size-adjust:100%; }
+:root{
+  --pg:#f2f5f3; --cd:#ffffff; --cd2:#f7faf8;
+  --tx:#1f2a25; --strong:#0d1512; --mut:#5d6b64; --bd:#dbe4df;
+  --ac:#0d7a5f; --acbg:#e9f7f1; --acbd:#b6e0d0; --achd:#0a5c47;
+  --gd:#b8860b; --hl:#fdf0a8; --hlink:#5e4708;
+  --good:#15803d; --goodbg:#e9f9ef; --wrong:#b91c1c; --wrongbg:#fdeceb;
+  --sh:0 1px 3px rgba(15,35,28,.08);
+}
+:root[data-theme="dark"]{
+  --pg:#080d0b; --cd:#121a16; --cd2:#18221d;
+  --tx:#e4ede8; --strong:#f4faf7; --mut:#93a49b; --bd:#26332c;
+  --ac:#4bd6a8; --acbg:#08281e; --acbd:#175946; --achd:#7fe8c4;
+  --gd:#e8c25a; --hl:#453a06; --hlink:#fde68a;
+  --good:#86efac; --goodbg:#0d2a1a; --wrong:#fca5a5; --wrongbg:#2c1414;
+  --sh:0 1px 3px rgba(0,0,0,.55);
+}
+html{ background:var(--pg); }
+body{ font-family:'Leelawadee UI','Sarabun','Noto Sans Thai','Tahoma',sans-serif;
+  background:var(--pg); color:var(--tx); line-height:1.75; font-size:1rem; padding-bottom:4rem; }
+.wrap{ max-width:58rem; margin:0 auto; padding:0 .7rem; }
+
+.cover{ text-align:center; padding:1rem 0 .7rem; border-bottom:3px solid var(--ac); margin-bottom:.5rem; }
+.cover h1{ font-size:1.3rem; color:var(--strong); }
+.cover .sub{ color:var(--mut); font-size:.84rem; margin-top:.2rem; }
+.cover .tag{ display:inline-block; font-size:.74rem; background:var(--acbg); color:var(--achd);
+  border:1px solid var(--acbd); border-radius:1.2rem; padding:.12rem .75rem; margin-top:.4rem; }
+
+.tabs{ position:sticky; top:0; z-index:30; background:var(--pg); margin:0 -.7rem;
+  padding:.5rem .7rem; border-bottom:1px solid var(--bd);
+  display:flex; gap:.32rem; overflow-x:auto; scrollbar-width:none; }
+.tabs::-webkit-scrollbar{ display:none; }
+.tab{ flex:0 0 auto; font:inherit; font-size:.8rem; cursor:pointer; white-space:nowrap;
+  background:var(--cd); color:var(--tx); border:1px solid var(--bd);
+  border-radius:1.2rem; padding:.3rem .68rem; box-shadow:var(--sh); }
+/* ⚠️ ปุ่มที่ "มีตัวหนังสือ" ห้ามใช้พื้นสีสว่างในโหมดมืด
+   เหตุผล: ถ้าทำพื้นด้วย background-image (gradient) เพื่อเลี่ยงไม่ให้ elementFix กดสีพื้น
+   elementFix จะอ่านพื้นไม่เห็น -> เข้าใจว่าตัวหนังสือเข้มวางบนพื้นมืด -> ไป "ทำให้ตัวหนังสือสว่าง" ให้
+   ผลคือเขียวอ่อนบนเขียวสด คอนทราสต์ 1.26 มองไม่เห็นเลย (เจอจากการวัดจริง)
+   ทางออก: โหมดมืดใช้ "พื้นเข้ม + ตัวหนังสือสว่าง" ไปเลย elementFix จะไม่แตะทั้งสองรอบ
+   (ส่วนแถบตกแต่งที่ไม่มีตัวหนังสือ เช่น .bar2 i ยังใช้ gradient ได้ตามเดิม) */
+.tab[aria-selected="true"]{ background:var(--ac); border-color:var(--ac); color:#fff; font-weight:700; }
+:root[data-theme="dark"] .tab[aria-selected="true"]{ background:var(--acbg); color:var(--achd); }
+
+.tools{ display:flex; gap:.4rem; align-items:center; margin:.55rem 0 .2rem; }
+.tools input{ flex:1; min-width:0; font:inherit; font-size:.85rem; color:var(--tx);
+  background:var(--cd); border:1px solid var(--bd); border-radius:.5rem; padding:.4rem .6rem; }
+.tools input::placeholder{ color:var(--mut); }
+.cnt{ font-size:.75rem; color:var(--mut); white-space:nowrap; }
+
+section[hidden]{ display:none; }
+section > h2:first-child{ margin-top:.6rem; }
+h2{ font-size:1.15rem; color:var(--achd); margin:1.5rem 0 .5rem; padding-bottom:.3rem;
+  border-bottom:2px solid var(--acbd); }
+h3{ font-size:1.02rem; color:var(--strong); margin:1.15rem 0 .4rem; }
+h4{ font-size:.94rem; color:var(--ac); margin:.9rem 0 .3rem; }
+p{ margin:.45rem 0; }
+ul,ol{ margin:.45rem 0 .7rem 1.35rem; } li{ margin:.28rem 0; }
+b,strong{ color:var(--strong); }
+code{ background:var(--cd2); border:1px solid var(--bd); border-radius:.25rem; padding:0 .25rem; font-size:.92em; }
+.pg{ color:var(--mut); font-size:.8em; white-space:nowrap; }
+blockquote{ border-left:4px solid var(--gd); background:var(--cd2); border-radius:0 .5rem .5rem 0;
+  padding:.5rem .8rem; margin:.6rem 0; }
+blockquote p{ margin:.2rem 0; }
+
+.tw{ overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--bd);
+  border-radius:.5rem; background:var(--cd); box-shadow:var(--sh); margin:.6rem 0; }
+.tw::-webkit-scrollbar{ height:.45rem; }
+.tw::-webkit-scrollbar-thumb{ background:var(--bd); border-radius:.5rem; }
+table{ width:100%; border-collapse:separate; border-spacing:0; font-size:.85rem; }
+th,td{ border-bottom:1px solid var(--bd); border-right:1px solid var(--bd);
+  padding:.38rem .55rem; text-align:left; vertical-align:top; }
+th:last-child,td:last-child{ border-right:0; }
+tr:last-child td{ border-bottom:0; }
+th{ background:var(--acbg); color:var(--achd); }
+tr:nth-child(even) td{ background:var(--cd2); }
+@media (max-width:52rem){ table{ min-width:26rem; } }
+
+/* ---------------- ควิซ ---------------- */
+.modebar{ display:flex; gap:.35rem; flex-wrap:wrap; margin:.6rem 0; }
+.mode{ font:inherit; font-size:.82rem; cursor:pointer; background:var(--cd); color:var(--tx);
+  border:1px solid var(--bd); border-radius:.45rem; padding:.35rem .7rem; }
+.mode[aria-pressed="true"]{ background:var(--ac); border-color:var(--ac); color:#fff; font-weight:700; }
+:root[data-theme="dark"] .mode[aria-pressed="true"]{ background:var(--acbg); color:var(--achd); }
+select{ font:inherit; font-size:.82rem; color:var(--tx); background:var(--cd);
+  border:1px solid var(--bd); border-radius:.45rem; padding:.35rem .5rem; }
+.stats{ display:flex; gap:.4rem; flex-wrap:wrap; margin:.5rem 0; }
+.st{ flex:1 1 5rem; background:var(--cd); border:1px solid var(--bd); border-radius:.5rem;
+  padding:.3rem .5rem; text-align:center; box-shadow:var(--sh); }
+.st .n{ font-size:1.05rem; font-weight:700; color:var(--strong); display:block; }
+.st .l{ font-size:.7rem; color:var(--mut); }
+.q{ background:var(--cd); border:1px solid var(--bd); border-radius:.6rem; padding:.75rem .8rem;
+  box-shadow:var(--sh); margin-bottom:.6rem; }
+.qhead{ display:flex; justify-content:space-between; gap:.5rem; font-size:.75rem;
+  color:var(--mut); margin-bottom:.35rem; flex-wrap:wrap; }
+.qtopic{ background:var(--acbg); color:var(--achd); border:1px solid var(--acbd);
+  border-radius:1rem; padding:.02rem .5rem; }
+.qtext{ font-size:1rem; color:var(--strong); margin:.25rem 0 .55rem; line-height:1.6; }
+.opts{ display:grid; gap:.3rem; }
+.opt{ font:inherit; font-size:.9rem; text-align:left; cursor:pointer; color:var(--tx);
+  background:var(--cd2); border:1px solid var(--bd); border-radius:.42rem; padding:.45rem .6rem; }
+.opt:hover{ border-color:var(--ac); }
+.opt.sel{ border-color:var(--ac); background:var(--acbg); }
+.opt.right{ border-color:var(--good); background:var(--goodbg); color:var(--good); font-weight:700; }
+.opt.wrong{ border-color:var(--wrong); background:var(--wrongbg); color:var(--wrong); }
+.opt[disabled]{ cursor:default; }
+.btn{ font:inherit; font-size:.88rem; cursor:pointer; border-radius:.45rem; padding:.42rem .85rem;
+  border:1px solid var(--ac); background:var(--ac); color:#fff; font-weight:700; }
+:root[data-theme="dark"] .btn{ background:var(--acbg); color:var(--achd); }
+.btn.ghost{ background:transparent; color:var(--ac); }
+.btn[disabled]{ opacity:.45; cursor:not-allowed; }
+.btnrow{ display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.6rem; }
+.hintline{ font-size:.78rem; color:var(--mut); margin-top:.3rem; }
+.fb{ margin-top:.55rem; padding:.5rem .65rem; border-radius:.42rem; font-size:.88rem; display:none; }
+.fb.ok{ display:block; background:var(--goodbg); border:1px solid var(--good); color:var(--good); }
+.fb.bad{ display:block; background:var(--wrongbg); border:1px solid var(--wrong); color:var(--wrong); }
+.fb .why{ color:var(--tx); margin-top:.2rem; font-size:.85rem; }
+.bar2{ height:.5rem; background:var(--cd2); border:1px solid var(--bd); border-radius:1rem; overflow:hidden; }
+.bar2 i{ display:block; height:100%; background-image:linear-gradient(var(--ac),var(--ac)); }
+.rrow{ margin:.45rem 0; }
+.rrow .t{ display:flex; justify-content:space-between; font-size:.85rem; margin-bottom:.12rem; }
+.verdict{ border:1px solid var(--acbd); background:var(--acbg); border-radius:.55rem;
+  padding:.65rem .8rem; margin-top:.6rem; }
+.card{ background:var(--cd); border:1px solid var(--bd); border-radius:.6rem;
+  padding:.7rem .85rem; box-shadow:var(--sh); margin-bottom:.6rem; }
+.foot{ text-align:center; color:var(--mut); font-size:.75rem; margin-top:1.4rem;
+  padding-top:.6rem; border-top:1px solid var(--bd); }
+
+@media print{
+  :root,:root[data-theme="dark"]{
+    --pg:#fff; --cd:#fff; --cd2:#fafafa; --tx:#1f2a25; --strong:#0d1512; --mut:#5d6b64; --bd:#dbe4df;
+    --ac:#0d7a5f; --acbg:#e9f7f1; --acbd:#b6e0d0; --achd:#0a5c47; --gd:#b8860b;
+    --hl:#fdf0a8; --hlink:#5e4708; --good:#15803d; --goodbg:#e9f9ef;
+    --wrong:#b91c1c; --wrongbg:#fdeceb; --sh:none;
+  }
+  .tabs,.tools,.modebar,.btnrow,#kitui-bar{ display:none !important; }
+  section[hidden]{ display:block !important; }
+  .tw{ overflow:visible; } table{ min-width:0 !important; }
+}
+
+/* ---- เพิ่มโดย exam-maker/build_exam.py ---- */
+.wq details{ margin-top:.5rem; }
+.wq summary{ cursor:pointer; font-weight:600; color:var(--ac); padding:.35rem 0; min-height:2.75rem; display:flex; align-items:center; }
+.wq .wans{ background:var(--acbg); border:1px solid var(--acbd); border-radius:.6rem; padding:.55rem .75rem; margin:.3rem 0; }
+.wold{ font-size:.75rem; color:var(--mut); font-weight:400; }
+:root{--ac:#92400e;--acbg:#fbf1e6;--acbd:#ecd0ae;--achd:#723109}
+:root[data-theme="dark"]{--ac:#e0a464;--acbg:#2a1a0b;--acbd:#78350f;--achd:#f6d6ae}
+</style>
+</head>
+<body data-subject="history">
+<div class="wrap">
+
+  <div class="cover">
+    <h1>🎖️ สงครามโลกครั้งที่ 1 กับสยาม — ข้อสอบฝึก</h1>
+    <div class="sub">ประวัติศาสตร์ ม.6 เทอม 2 · หน่วยที่ 1 · กลางภาค 28 ธ.ค. 2569</div>
+    <div class="tag">สาเหตุ · ลักษณะสงคราม · แวร์ซาย · สยามเข้าร่วม · สนธิสัญญา 4 ฉบับ</div>
+  </div>
+
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-t="p0" aria-selected="true">📌 เริ่มที่นี่</button><button class="tab" role="tab" data-t="p1" aria-selected="false">① ก่อนสงคราม</button><button class="tab" role="tab" data-t="p2" aria-selected="false">② ระหว่างสงคราม</button><button class="tab" role="tab" data-t="p3" aria-selected="false">③ หลังสงคราม</button><button class="tab" role="tab" data-t="p4" aria-selected="false">④ สยามกับสงคราม</button><button class="tab" role="tab" data-t="p5" aria-selected="false">⑤ สนธิสัญญา 4 ฉบับ</button><button class="tab" role="tab" data-t="write" aria-selected="false">✍️ ข้อเขียน (9)</button><button class="tab" role="tab" data-t="quiz" aria-selected="false">🎯 ฝึกข้อสอบ (112)</button></div>
+
+  <div class="tools" id="findbar">
+    <input id="q" type="search" placeholder="🔍 ค้นในหัวข้อนี้ เช่น ชลีฟเฟิน, นิวดีล, เบาว์ริง" autocomplete="off">
+    <span class="cnt" id="cnt"></span>
+  </div>
+
+  <section data-t="p0"><h3>ข้อสอบเป็นแบบไหน</h3>
+<ul><li><b>40 ข้อ 45 นาที</b> ตกข้อละประมาณ 1 นาที</li><li>สงครามโลกครั้งที่ 1 ออก <b>20 ข้อ</b> · สงครามโลกครั้งที่ 2 ออก <b>20 ข้อ</b></li><li>เป็น<b>ข้อสอบแบบฝน</b> ใบแนวเขียนว่าใช้ได้แค่ "ดินสอ หมึกดำ" ใครใช้อย่างอื่นปรับเป็น 0 คะแนน</li></ul>
+<blockquote><p>หน้านี้คือครึ่งแรก สงครามโลกครั้งที่ 1 อีกครึ่งอยู่ในหน้า "สงครามโลกครั้งที่ 2 กับประเทศไทย"</p></blockquote>
+<h3>แนวข้อสอบ 11 หัวข้อ อยู่ในแท็บไหน</h3>
+<div class="tw"><table><tr><th>แนว</th><th>แท็บ</th><th>ต้องตอบได้ว่า</th></tr><tr><td>1</td><td>①</td><td>ไตรพันธมิตร และไตรภาคี มีประเทศอะไรบ้าง</td></tr><tr><td>2</td><td>①</td><td>แผนการชลีฟเฟินคืออะไร</td></tr><tr><td>3</td><td>①</td><td>สาเหตุของสงครามมีอะไรบ้าง</td></tr><tr><td>4</td><td>②</td><td>เป็นสงครามลักษณะใด</td></tr><tr><td>5</td><td>③</td><td>สนธิสัญญาแวร์ซายกล่าวถึงอะไร</td></tr><tr><td>6</td><td>③</td><td>สันนิบาตชาติคืออะไร</td></tr><tr><td>7</td><td>③</td><td>เศรษฐกิจตกต่ำหลังสงครามเป็นอย่างไร แก้อย่างไร</td></tr><tr><td>8</td><td>④</td><td>สงครามตรงกับรัชกาลใดของไทย</td></tr><tr><td>9</td><td>④</td><td>ไทยเข้าร่วมสงครามเพราะอะไร</td></tr><tr><td>10</td><td>⑤</td><td>สนธิสัญญา 4 ฉบับ แต่ละฉบับกล่าวถึงอะไร</td></tr><tr><td>11</td><td>④</td><td>ทำไมเปลี่ยนเป็นธงไตรรงค์</td></tr></table></div>
+<h3>อ่านตามลำดับนี้</h3>
+<ol><li>อ่านแท็บ ① ถึง ④ ให้เห็นเรื่องต่อกันก่อน</li><li>แท็บ ⑤ มี 4 ฉบับที่คล้ายกัน ให้จำจากตารางเทียบ แล้วค่อยอ่านรายฉบับ</li><li>ทำแท็บ 🎯 ฝึกทีละข้อ ผิดหัวข้อไหนกลับไปอ่านหัวข้อนั้น</li><li>ก่อนสอบ เปิดโหมดชุดข้อสอบ ทำหน้านี้ 20 ข้อ แล้วทำหน้าสงครามโลกครั้งที่ 2 อีก 20 ข้อ จับเวลารวม 45 นาที</li></ol>
+<h3>คู่ที่คนสลับกันบ่อยที่สุด</h3>
+<ul><li><b>ไตร</b>พันธมิตร คือฝั่ง<b>เยอรมนี</b> · ฝ่ายพันธมิตร คือฝั่ง<b>อังกฤษ ฝรั่งเศส รัสเซีย</b></li><li><b>อิตาลี</b>อยู่ในไตรพันธมิตรก่อนสงคราม · <b>ออตโตมันเติร์ก</b>อยู่ในฝ่ายมหาอำนาจกลางตอนรบ</li><li><b>เบอร์นีย์</b>ใช้กฎหมายสยาม · <b>เบาว์ริง</b>เริ่มสิทธิสภาพนอกอาณาเขต</li><li><b>วิลสัน</b>เสนอหลักการ 14 ข้อ · <b>โรสเวลต์</b>ใช้นิวดีล</li><li><b>สนธิสัญญามงติญี</b>อยู่สมัยรัชกาลที่ 4 · <b>สนธิสัญญา ร.ศ. 125</b> อยู่สมัยรัชกาลที่ 5 ทั้งคู่ทำกับฝรั่งเศส</li></ul>
+<h3>ไทม์ไลน์</h3>
+<div class="tw"><table><tr><th>ปี</th><th>เหตุการณ์</th></tr><tr><td>พ.ศ. 2369</td><td>สนธิสัญญาเบอร์นีย์ รัชกาลที่ 3 <span class="pg">[p.29]</span></td></tr><tr><td>พ.ศ. 2398</td><td>สนธิสัญญาเบาว์ริง รัชกาลที่ 4 <span class="pg">[p.33]</span></td></tr><tr><td>หลังเบาว์ริงไม่นาน</td><td>สนธิสัญญามงติญี รัชกาลที่ 4 <span class="pg">[p.37]</span></td></tr><tr><td>ร.ศ. 125</td><td>สนธิสัญญาสยาม-ฝรั่งเศส รัชกาลที่ 5 <span class="pg">[p.43]</span></td></tr><tr><td>ค.ศ. 1914</td><td>สงครามเริ่ม <span class="pg">[p.3]</span></td></tr><tr><td>ค.ศ. 1917</td><td>ปฏิวัติรัสเซีย รัสเซียถอนตัว <span class="pg">[p.7]</span></td></tr><tr><td>22 ก.ค. พ.ศ. 2460</td><td>สยามประกาศเข้าร่วมสงคราม <span class="pg">[p.24]</span></td></tr><tr><td>ค.ศ. 1918</td><td>เยอรมนียอมแพ้ สงครามจบ <span class="pg">[p.8]</span></td></tr><tr><td>28 มิ.ย. ค.ศ. 1919</td><td>สนธิสัญญาแวร์ซาย <span class="pg">[p.13]</span></td></tr><tr><td>ค.ศ. 1929–1939</td><td>เศรษฐกิจตกต่ำครั้งยิ่งใหญ่ <span class="pg">[p.15]</span></td></tr></table></div></section><section data-t="p1" hidden><h3>สองกลุ่มก่อนสงคราม (แนวข้อ 1)</h3>
+<div class="tw"><table><tr><th>กลุ่ม</th><th>ประเทศ <span class="pg">[p.3]</span></th><th>จำว่า</th></tr><tr><td><b>ไตรพันธมิตร</b> Triple Alliance</td><td>เยอรมนี ออสเตรีย-ฮังการี อิตาลี</td><td>อิตาลีถอนตัวภายหลัง</td></tr><tr><td><b>ไตรภาคี</b> Triple Entente</td><td>อังกฤษ ฝรั่งเศส รัสเซีย</td><td>ต่อมาคือฝ่ายพันธมิตร</td></tr></table></div>
+<p>พอรบจริง ฝั่งเยอรมนีเรียกว่า<b>ฝ่ายมหาอำนาจกลาง</b> มีเยอรมนี ออสเตรีย-ฮังการี และ<b>ออตโตมันเติร์ก</b> ไม่มีอิตาลีแล้ว <span class="pg">[p.6]</span></p>
+<blockquote><p>"ไตรพันธมิตร" กับ "ฝ่ายพันธมิตร" เป็นคนละฝั่งกัน เห็นคำว่า<b>ไตร</b>นำหน้าพันธมิตร ให้นึกถึงเยอรมนี</p></blockquote>
+<h3>แผนการชลีฟเฟิน (แนวข้อ 2)</h3>
+<ul><li>เป็นแผนรบของ<b>เยอรมนี</b> ร่างไว้เพราะคาดว่าจะเกิดสงครามครั้งใหญ่ และต้องรบ<b>สองด้าน</b> <span class="pg">[p.5]</span></li><li>สาระคือ <b>รีบตีฝรั่งเศสก่อน แล้วค่อยหันไปรบกับรัสเซีย</b> <span class="pg">[p.5]</span></li><li>ผลคือ<b>ล้มเหลว</b> เพราะฝรั่งเศสต้านไว้ได้ <span class="pg">[p.7]</span></li></ul>
+<h3>สาเหตุของสงคราม (แนวข้อ 3)</h3>
+<ol><li><b>แบ่งเป็นสองฝ่าย</b> ทำสนธิสัญญาร่วมมือกันและสะสมอาวุธ <span class="pg">[p.3]</span></li><li><b>จักรวรรดินิยม</b> แย่งกันล่าอาณานิคม <span class="pg">[p.4]</span></li><li><b>ชาตินิยม</b> รักและภูมิใจในชาติของตนอย่างรุนแรง <span class="pg">[p.4]</span></li><li><b>ทหารนิยม</b> สะสมอาวุธและกำลังทหารไว้ข่มขู่ และแสดงความยิ่งใหญ่ <span class="pg">[p.4]</span></li></ol>
+<p><b>ชนวน</b> คืออาร์ชดยุกฟรานซ์ เฟอร์ดินานด์ มกุฎราชกุมารออสเตรีย-ฮังการี ถูกชาวเซอร์เบียลอบสังหาร <span class="pg">[p.5]</span></p>
+<h3>จากชนวนเป็นสงครามโลก</h3>
+<ol><li>ออสเตรีย-ฮังการีประกาศสงครามกับเซอร์เบีย</li><li>รัสเซียประกาศสงครามกับออสเตรีย-ฮังการี เพื่อช่วยเซอร์เบีย</li><li>เยอรมนีประกาศสงครามเพื่อช่วยออสเตรีย-ฮังการี แล้วรีบทำตามแผนชลีฟเฟิน <span class="pg">[p.5]</span></li></ol>
+<blockquote><p>สาเหตุคือเรื่องที่สะสมมานาน ชนวนคือเหตุการณ์เดียวที่จุดให้ระเบิด โจทย์ชอบถามแยกสองคำนี้</p></blockquote></section><section data-t="p2" hidden><h3>เป็นสงครามแบบใด (แนวข้อ 4)</h3>
+<ul><li>เรียกว่า <b>"มหาสงคราม" (The Great War)</b> <span class="pg">[p.7]</span></li><li>รบกันด้วยการ<b>ขุดสนามเพลาะ</b>ตั้งประจันหน้ากัน <span class="pg">[p.7]</span></li><li>ใช้<b>อาวุธใหม่</b> คือ ก๊าซพิษ เครื่องบิน เรือดำน้ำ <span class="pg">[p.7]</span></li></ul>
+<blockquote><p>สนามเพลาะคือคูที่ขุดให้ทหารหลบกระสุน สองฝ่ายอยู่คนละฝั่งแล้วยิงใส่กัน บุกก็ยาก สงครามจึงยืดเยื้อ</p></blockquote>
+<p><b>แยกจากครั้งที่ 2 ให้ออก</b> ครั้งที่ 2 เรียกว่า "สงครามแบบเบ็ดเสร็จ" และมีระเบิดปรมาณู ครั้งที่ 1 ยังไม่มี</p>
+<h3>สองเหตุการณ์ระหว่างรบ</h3>
+<div class="tw"><table><tr><th>เหตุการณ์</th><th>ผล <span class="pg">[p.7]</span></th></tr><tr><td>เรือดำน้ำเยอรมันจมเรือโดยสารของสหรัฐฯ</td><td>สหรัฐฯ เข้าร่วม<b>ฝ่ายพันธมิตร</b></td></tr><tr><td>ค.ศ. 1917 ปฏิวัติรัสเซีย พรรคบอลเชวิกขึ้นมา</td><td>รัสเซีย<b>ถอนตัว</b>จากสงคราม</td></tr></table></div>
+<h3>สงครามจบ</h3>
+<ul><li><b>ค.ศ. 1918 เยอรมนียอมแพ้</b> <span class="pg">[p.8]</span></li><li><b>วูดโรว์ วิลสัน</b> ประธานาธิบดีสหรัฐฯ เสนอ<b>หลักการ 14 ข้อ</b>เพื่อสร้างสันติภาพโลก <span class="pg">[p.8]</span></li><li>ข้อ 14 คือจัดตั้งความร่วมมือระหว่างประเทศเพื่อไกล่เกลี่ยข้อพิพาท <span class="pg">[p.12]</span> ต่อมามีการตั้งสันนิบาตชาติตามแนวคิดของวิลสัน <span class="pg">[p.14]</span></li></ul>
+<blockquote><p>หลักการ 14 ข้อไม่อยู่ในใบแนวโดยตรง ไม่ต้องท่องทั้ง 14 ข้อ จำแค่ชื่อวิลสันกับข้อ 14 ก็พอ</p></blockquote></section><section data-t="p3" hidden><h3>สนธิสัญญาแวร์ซาย (แนวข้อ 5)</h3>
+<p>ประเทศผู้ชนะทำกับ<b>เยอรมนี</b> วันที่ <b>28 มิถุนายน ค.ศ. 1919</b> ที่พระราชวังแวร์ซาย ประเทศฝรั่งเศส <span class="pg">[p.13]</span> เยอรมนีต้องทำ 3 อย่าง</p>
+<ol><li><b>จ่ายค่าปฏิกรรมสงคราม</b> คือเงินชดใช้ความเสียหายจากสงคราม ค.ศ. 1921 ประเมินไว้ราว 32,000 ล้านดอลลาร์สหรัฐ</li><li><b>ลดอาณาเขต</b></li><li><b>ลดจำนวนทหาร</b></li></ol>
+<blockquote><p>จำสั้น ๆ ว่า จ่ายเงิน เสียดินแดน ลดทหาร</p></blockquote>
+<h3>สันนิบาตชาติ (แนวข้อ 6)</h3>
+<ul><li>องค์กรระหว่างประเทศที่ตั้งขึ้นหลังสงคราม ตามแนวคิดของ<b>วูดโรว์ วิลสัน</b> <span class="pg">[p.14]</span></li><li>เป้าหมายคือสร้างสันติภาพโลกด้วย<b>การเจรจาและทำข้อตกลง</b> <span class="pg">[p.14]</span></li><li>ไทยเป็น<b>สมาชิกริเริ่ม</b> <span class="pg">[p.47]</span></li></ul>
+<p><b>ทำไมถึงล้มเหลว</b> <span class="pg">[p.15]</span></p>
+<ol><li>ไม่มีกองกำลังทหารเป็นของตนเอง</li><li>สหรัฐอเมริกาไม่ได้เข้าร่วมเป็นสมาชิก</li><li>ไม่มีมาตรการลงโทษอย่างเด็ดขาด</li></ol>
+<blockquote><p>แปลกตรงที่คนต้นคิดคือประธานาธิบดีสหรัฐฯ แต่สหรัฐฯ กลับไม่ได้เป็นสมาชิก ข้อสอบชอบเล่นตรงนี้</p></blockquote>
+<h3>เศรษฐกิจตกต่ำ (แนวข้อ 7)</h3>
+<div class="tw"><table><tr><th>เรื่อง</th><th>คำตอบ</th></tr><tr><td>ชื่อ</td><td>ภาวะเศรษฐกิจตกต่ำครั้งยิ่งใหญ่ (Great Depression) ค.ศ. 1929–1939 <span class="pg">[p.15]</span></td></tr><tr><td>เริ่มจาก</td><td>ตลาดหุ้น<b>วอลสตรีท</b>ล้มละลาย เรียกว่า <b>Black Tuesday</b> <span class="pg">[p.15]</span></td></tr><tr><td>กระทบ</td><td>ทั่วโลก โดยเฉพาะ<b>เยอรมนี</b>ที่ต้องจ่ายค่าปฏิกรรมสงคราม <span class="pg">[p.15]</span></td></tr><tr><td>แก้อย่างไร</td><td>ประธานาธิบดี<b>โรสเวลต์</b>ใช้โครงการ<b>นิวดีล (New Deal)</b> จ้างงานจำนวนมาก จนแก้ได้สำเร็จ <span class="pg">[p.16]</span></td></tr></table></div>
+<h3>ผลอย่างอื่นหลังสงคราม</h3>
+<ul><li>สถาบันกษัตริย์ล่มสลายใน<b>เยอรมนี ออสเตรีย-ฮังการี ออตโตมันเติร์ก</b> <span class="pg">[p.14]</span></li><li>เยอรมนีเปลี่ยนเป็น<b>สาธารณรัฐไวมาร์</b> <span class="pg">[p.14]</span></li><li>ไข้หวัดใหญ่สเปนระบาด ค.ศ. 1918–1920 <span class="pg">[p.14]</span></li><li><b>มุสโสลินี</b>ใช้ลัทธิฟาสซิสต์ในอิตาลี <b>ฮิตเลอร์</b>กับพรรคนาซียึดเยอรมนีได้ ไวมาร์จึงสิ้นสุด <span class="pg">[p.16]</span></li></ul></section><section data-t="p4" hidden><h3>ตรงกับรัชกาลใด (แนวข้อ 8)</h3>
+<p>สมัย<b>พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว รัชกาลที่ 6</b> <span class="pg">[p.23]</span></p>
+<h3>ทำไมไทยเข้าร่วม (แนวข้อ 9)</h3>
+<p><b>ตอนแรกวางตัวเป็นกลาง</b> <span class="pg">[p.23]</span></p>
+<ul><li>คนสยามมองเยอรมันเป็นเพื่อนที่ดี</li><li>มองอังกฤษกับฝรั่งเศสเหมือนศัตรู เพราะเคยพิพาทเรื่องชายแดนกัน</li></ul>
+<p><b>แล้วเปลี่ยนใจ</b> เพราะรัชกาลที่ 6 ทรงเห็นว่า ถ้าฝ่ายสัมพันธมิตรชนะแล้วสยามยังเป็นกลาง <span class="pg">[p.24]</span></p>
+<ol><li>สยามจะถูกตัดออกจาก<b>ระเบียบโลกใหม่</b>หลังสงคราม</li><li>จะเสียโอกาส<b>แก้ไขสนธิสัญญาไม่เป็นธรรม</b>ที่ผูกพันกับนานาชาติ</li></ol>
+<p><b>22 กรกฎาคม 2460</b> ประกาศเข้าร่วมกับฝ่ายสัมพันธมิตร ประกาศสงครามต่อ<b>เยอรมนีและออสเตรีย-ฮังการี</b> <span class="pg">[p.24]</span></p>
+<h3>ทหารอาสา</h3>
+<ul><li>ส่งไปกว่า <b>1,284 คน</b> ออกจากกรุงเทพฯ มิ.ย. 2461 ถึงฝรั่งเศส ก.ค. 2461 ก่อนสงครามจบเพียง 4 เดือน <span class="pg">[p.25]</span></li><li><b>อนุสาวรีย์ทหารอาสา</b> บรรจุอัฐิทหารที่เสียชีวิต <b>19 นาย</b> <span class="pg">[p.26]</span></li></ul>
+<h3>สิ่งที่ไทยได้</h3>
+<ol><li><b>ธงไตรรงค์</b> <span class="pg">[p.46]</span></li><li>ได้เข้าประชุมสันติภาพที่แวร์ซาย และได้<b>เจรจาแก้สนธิสัญญาสิทธิสภาพนอกอาณาเขต</b> ซึ่งเป็นผลที่สำคัญที่สุด <span class="pg">[p.47]</span></li><li>เป็น<b>สมาชิกริเริ่มของสันนิบาตชาติ</b> <span class="pg">[p.47]</span></li></ol>
+<h3>ทำไมเปลี่ยนเป็นธงไตรรงค์ (แนวข้อ 11)</h3>
+<div class="tw"><table><tr><th></th><th>ก่อนสงคราม</th><th>ธงไตรรงค์</th></tr><tr><td>หน้าตา <span class="pg">[p.46]</span></td><td>ธงชาติเป็น<b>ช้างเผือกบนพื้นแดง</b> ธงค้าขายเป็นแถบขาวสลับแดง</td><td>เพิ่ม<b>แถบสีน้ำเงิน</b></td></tr></table></div>
+<ul><li><b>สาเหตุ</b> แสดงความเป็นหนึ่งเดียวกับ<b>ฝ่ายสัมพันธมิตร</b> เพราะธงชาติอังกฤษ ฝรั่งเศส และสหรัฐอเมริกามีสีแดง ขาว น้ำเงินทั้งหมด <span class="pg">[p.46]</span></li><li><b>ใช้ครั้งแรก</b> เป็นธงชัยเฉลิมพลของกองทหารที่ไปรบ <span class="pg">[p.46]</span></li><li>รัชกาลที่ 6 พระราชทานนามว่า "ธงไตรรงค์" <span class="pg">[p.46]</span></li></ul>
+<blockquote><p>ไตรรงค์แปลว่าสามสี ธงช้างเผือกเป็นธงชาติ ส่วนแถบขาวสลับแดงเป็นธงค้าขาย อย่าสลับกัน</p></blockquote></section><section data-t="p5" hidden><h3>ตารางเทียบ 4 ฉบับ (แนวข้อ 10)</h3>
+<div class="tw"><table><tr><th>สนธิสัญญา</th><th>รัชกาล</th><th>ทำกับ</th><th>จำคำเดียว</th></tr><tr><td><b>เบอร์นีย์</b> พ.ศ. 2369 <span class="pg">[p.29]</span></td><td>3</td><td>อังกฤษ</td><td>ฉบับแรก ยังใช้<b>กฎหมายสยาม</b></td></tr><tr><td><b>เบาว์ริง</b> พ.ศ. 2398 <span class="pg">[p.33]</span></td><td>4</td><td>อังกฤษ</td><td>ภาษีไม่เกิน <b>3%</b> เริ่ม<b>สิทธิสภาพนอกอาณาเขต</b></td></tr><tr><td><b>มงติญี</b> <span class="pg">[p.37]</span></td><td>4</td><td>ฝรั่งเศส</td><td><b>อังกฤษได้อะไร ฝรั่งเศสต้องได้ด้วย</b></td></tr><tr><td><b>สยาม-ฝรั่งเศส ร.ศ. 125</b> <span class="pg">[p.43]</span></td><td>5</td><td>ฝรั่งเศส</td><td><b>แลกดินแดน</b></td></tr></table></div>
+<blockquote><p>สิทธิสภาพนอกอาณาเขต คือคนต่างชาติทำผิดในสยาม แต่ใช้กฎหมายของชาติตัวเอง ไม่ต้องขึ้นศาลสยาม นี่คือสนธิสัญญาไม่เป็นธรรมที่สยามอยากแก้</p></blockquote>
+<h3>เบอร์นีย์</h3>
+<ul><li>ผู้แทนคือ<b>ร้อยเอกเฮนรี เบอร์นีย์</b> จากบริษัทอินเดียตะวันออก <span class="pg">[p.29]</span></li><li>เป็นสัญญาทางไมตรีและการค้า<b>ฉบับแรก</b>ที่สยามทำกับตะวันตกในสมัยต้นรัตนโกสินทร์ <span class="pg">[p.30]</span></li><li>ทำผิดในสยามต้องตัดสินตาม<b>กฎหมายสยาม</b> <span class="pg">[p.30]</span></li><li><b>ห้ามนำข้าวออกนอกประเทศ</b> · อาวุธขายให้รัฐบาลไทยได้เท่านั้น <span class="pg">[p.31]</span></li><li>เก็บภาษีตาม<b>ความกว้างของปากเรือ</b> <span class="pg">[p.32]</span></li></ul>
+<p>ปลายรัชกาลที่ 3 สยามกลับมาผูกขาดการค้า อังกฤษไม่พอใจ จึงนำไปสู่เบาว์ริง <span class="pg">[p.32]</span></p>
+<h3>เบาว์ริง</h3>
+<ul><li>ผู้แทนคือ<b>เซอร์จอห์น เบาว์ริง</b> ตัวแทนของพระราชินีนาถวิกตอเรีย ลงนาม 18 เมษายน 2398 <span class="pg">[p.33]</span></li><li>เปิด<b>การค้าเสรี</b> ห้ามเก็บภาษีซ้ำซ้อน เก็บได้<b>ไม่เกินร้อยละ 3</b> <span class="pg">[p.33]</span></li><li>ยอมให้ใช้กฎหมายอังกฤษกับคนในบังคับอังกฤษ เรียกว่า<b>สิทธิสภาพนอกอาณาเขต</b> <span class="pg">[p.33]</span></li><li>ผลคือ<b>การผูกขาดของรัฐสิ้นสุด</b> <span class="pg">[p.35]</span> กรุงเทพฯ กลายเป็นศูนย์กลางการค้า <span class="pg">[p.34]</span></li></ul>
+<h3>มงติญี</h3>
+<ul><li>ผู้แทนคือ<b>ชาร์ล เดอ มงติญี</b> สมัยจักรพรรดินโปเลียนที่ 3 <span class="pg">[p.37]</span></li><li>ใช้อำนาจกฎหมายของ<b>สถานกงสุลฝรั่งเศส</b> ไม่พึ่งศาลสยาม <span class="pg">[p.39]</span></li><li>บาทหลวงสอนศาสนา สร้างโบสถ์และโรงเรียนได้ <span class="pg">[p.39]</span></li><li>ซื้อที่ดินได้ในรัศมี <b>6 กิโลเมตร</b>รอบกรุงเทพฯ <span class="pg">[p.40]</span> · ภาษีตายตัว<b>ร้อยละ 3</b> <span class="pg">[p.41]</span></li></ul>
+<h3>สยาม-ฝรั่งเศส ร.ศ. 125</h3>
+<div class="tw"><table><tr><th>สยามยกให้ฝรั่งเศส</th><th>ฝรั่งเศสยกให้สยาม</th></tr><tr><td><b>มณฑลบูรพา</b> คือ พระตะบอง เสียมราฐ ศรีโสภณ <span class="pg">[p.43]</span></td><td><b>ด่านซ้าย ตราด</b> และเกาะใต้แหลมสิงห์ลงไปถึง<b>เกาะกูด</b> <span class="pg">[p.43, 45]</span></td></tr></table></div>
+<p>ฝ่ายสยามลงนามโดยกรมพระยาเทวะวงศ์วโรปการ <span class="pg">[p.44]</span> สัญญานี้ใช้ยืนยันว่า<b>เกาะกูดเป็นของสยาม</b> <span class="pg">[p.43]</span></p></section><section data-t="write" hidden><div class="card"><p>✍️ เขียนคำตอบลงกระดาษหรือที่ทด (ปุ่ม ✏️) ก่อน แล้วค่อยกด "ดูเฉลย" เทียบ</p></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 1</span></div><div class="qtext">สาเหตุของสงครามโลกครั้งที่ 1 มีอะไรบ้าง ตอบให้ครบ 4 ข้อ แล้วบอกชนวนของสงคราม</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> 1) ยุโรปแบ่งเป็นสองฝ่าย ทำสนธิสัญญาและสะสมอาวุธ 2) จักรวรรดินิยม แย่งกันล่าอาณานิคม 3) ชาตินิยม รักชาติอย่างรุนแรง 4) ทหารนิยม สะสมกำลังทหารไว้ข่มขู่<br>ชนวนคือการลอบสังหารอาร์ชดยุกฟรานซ์ เฟอร์ดินานด์ มกุฎราชกุมารออสเตรีย-ฮังการี</div><div class="why">ให้คะแนนสาเหตุข้อละ 1 และชนวนอีก 1 [p.3–5] ถ้าเอาการลอบสังหารไปนับเป็นสาเหตุ แปลว่ายังแยกสาเหตุกับชนวนไม่ออก</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 2</span></div><div class="qtext">อธิบายแผนการชลีฟเฟินว่าเป็นของใคร วางไว้ว่าอย่างไร และผลเป็นอย่างไร</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เป็นแผนของเยอรมนีที่เตรียมทำศึกสองด้าน โดยรีบโจมตีฝรั่งเศสก่อน แล้วค่อยหันไปรบกับรัสเซีย ผลคือล้มเหลว เพราะฝรั่งเศสต้านการบุกไว้ได้</div><div class="why">ต้องมีครบสามส่วน เจ้าของแผน ลำดับการโจมตี และผล [p.5, 7]</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 3</span></div><div class="qtext">สงครามโลกครั้งที่ 1 มีลักษณะเป็นสงครามแบบใด ตอบให้ครบทั้งชื่อเรียก วิธีรบ และอาวุธ</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เรียกว่ามหาสงคราม (The Great War) รบด้วยการขุดสนามเพลาะตั้งประจันหน้ากัน และใช้อาวุธใหม่ เช่น ก๊าซพิษ เครื่องบิน เรือดำน้ำ</div><div class="why">ให้คะแนนชื่อเรียก วิธีรบ และอาวุธอย่างละส่วน [p.7]</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 4</span></div><div class="qtext">สันนิบาตชาติคืออะไร และทำไมจึงรักษาสันติภาพไว้ไม่ได้</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เป็นองค์กรระหว่างประเทศที่ตั้งขึ้นหลังสงครามโลกครั้งที่ 1 ตามแนวคิดของวูดโรว์ วิลสัน เพื่อสร้างสันติภาพด้วยการเจรจา<br>ล้มเหลวเพราะ 1) ไม่มีกองทหารของตนเอง 2) สหรัฐอเมริกาไม่ได้เข้าร่วม 3) ไม่มีมาตรการลงโทษเด็ดขาด</div><div class="why">ให้คะแนนส่วนที่บอกว่าคืออะไร 2 คะแนน และเหตุผลข้อละ 1 คะแนน [p.14–15]</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 5</span></div><div class="qtext">เศรษฐกิจตกต่ำหลังสงครามโลกครั้งที่ 1 เกิดจากอะไร กระทบใคร และแก้อย่างไร</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เริ่มจากตลาดหุ้นวอลสตรีทล้มละลาย ค.ศ. 1929 เรียกว่า Black Tuesday กระทบทั่วโลก โดยเฉพาะเยอรมนีที่ต้องจ่ายค่าปฏิกรรมสงคราม ประธานาธิบดีโรสเวลต์แก้ด้วยโครงการนิวดีล จ้างงานจำนวนมากจนสำเร็จ</div><div class="why">ต้องมีครบสามส่วน เริ่มจากอะไร กระทบใคร แก้อย่างไร [p.15–16]</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 6</span></div><div class="qtext">ประเทศไทยเข้าร่วมสงครามโลกครั้งที่ 1 เพราะสาเหตุใด และได้อะไรจากการเข้าร่วม</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เข้าร่วมเพราะถ้าเป็นกลางต่อไป สยามจะถูกตัดออกจากระเบียบโลกใหม่ และเสียโอกาสแก้ไขสนธิสัญญาไม่เป็นธรรม<br>สิ่งที่ได้คือ ธงไตรรงค์ ได้เข้าประชุมที่แวร์ซายและเจรจาแก้สิทธิสภาพนอกอาณาเขต และเป็นสมาชิกริเริ่มของสันนิบาตชาติ</div><div class="why">ให้คะแนนเหตุผล 2 ข้อ [p.24] และสิ่งที่ได้ 3 ข้อ [p.46–47]</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 7</span></div><div class="qtext">อธิบายว่าธงสยามเปลี่ยนจากแบบใดเป็นแบบใด และเปลี่ยนเพราะอะไร</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เดิมเป็นธงช้างเผือกบนพื้นแดง รัชกาลที่ 6 ทรงเพิ่มแถบสีน้ำเงินเป็นธงไตรรงค์ เพื่อแสดงความเป็นหนึ่งเดียวกับฝ่ายสัมพันธมิตร เพราะธงชาติอังกฤษ ฝรั่งเศส และสหรัฐอเมริกามีสีแดง ขาว น้ำเงิน</div><div class="why">ต้องมีธงเดิม สีที่เพิ่ม และเหตุผล [p.46]</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 8</span></div><div class="qtext">เปรียบเทียบสนธิสัญญาเบอร์นีย์กับเบาว์ริง เรื่องกฎหมายและภาษี</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เบอร์นีย์ ใช้กฎหมายสยามตัดสินคนอังกฤษ และเก็บภาษีตามความกว้างปากเรือ<br>เบาว์ริง ใช้กฎหมายอังกฤษกับคนในบังคับอังกฤษ (สิทธิสภาพนอกอาณาเขต) และเก็บภาษีไม่เกินร้อยละ 3</div><div class="why">ต้องเทียบให้ครบทั้งสองเรื่อง [p.30, 32, 33]</div></details></div>
+<div class="q wq"><div class="qhead"><span>ข้อเขียน 9</span></div><div class="qtext">สนธิสัญญา 4 ฉบับ คือ เบอร์นีย์ เบาว์ริง มงติญี และ ร.ศ. 125 แต่ละฉบับกล่าวถึงอะไร ตอบฉบับละ 1 ประโยค</div><details><summary>ดูเฉลย</summary><div class="wans"><b>คำตอบ:</b> เบอร์นีย์ สัญญาไมตรีและการค้าฉบับแรกกับอังกฤษ ยังใช้กฎหมายสยาม<br>เบาว์ริง เปิดการค้าเสรีกับอังกฤษ ภาษีไม่เกินร้อยละ 3 และให้สิทธิสภาพนอกอาณาเขต<br>มงติญี ให้ฝรั่งเศสได้สิทธิเท่ากับหรือมากกว่าอังกฤษ<br>ร.ศ. 125 แลกมณฑลบูรพากับด่านซ้าย ตราด และเกาะกูด</div><div class="why">ฉบับละ 1 คะแนน ถ้าประเทศคู่สัญญาผิดให้หักครึ่งหนึ่ง [p.30, 33, 38, 43]</div></details></div></section>
+
+  <section data-t="quiz" hidden>
+    <div class="modebar">
+      <button class="mode" id="m-drill" aria-pressed="true">⚡ ฝึกทีละข้อ</button>
+      <button class="mode" id="m-exam" aria-pressed="false">📝 ชุดข้อสอบ</button>
+      <select id="topicsel"><option value="all">ทุกหัวข้อ</option></select>
+    </div>
+
+    <div id="drillwrap">
+      <div class="stats">
+        <div class="st"><span class="n" id="s-no">0</span><span class="l">ทำแล้ว</span></div>
+        <div class="st"><span class="n" id="s-streak">0</span><span class="l">ถูกติดกัน</span></div>
+        <div class="st"><span class="n" id="s-best">0</span><span class="l">สถิติสูงสุด</span></div>
+        <div class="st"><span class="n" id="s-acc">–</span><span class="l">ความแม่น</span></div>
+      </div>
+      <div id="quizbox"></div>
+      <div class="btnrow">
+        <button class="btn" id="b-next" disabled>ข้อต่อไป →</button>
+        <button class="btn ghost" id="b-end">🏁 ดูผลรวม</button>
+        <button class="btn ghost" id="b-reset">ล้างสถิติ</button>
+      </div>
+      <div class="hintline" id="b-hint">↑ ตอบข้อนี้ก่อน แล้วปุ่ม “ข้อต่อไป” จะกดได้</div>
+      <div id="result"></div>
+    </div>
+
+    <div id="examwrap" hidden>
+      <div id="examsetup" class="card">
+        <p>ทำเหมือนสอบจริง — ไม่เฉลยระหว่างทาง ส่งทีเดียวได้คะแนน + เฉลยรายข้อ</p>
+        <div class="btnrow">
+          <button class="btn" data-len="20">20 ข้อ</button>
+          <button class="btn" data-len="40">40 ข้อ</button>
+          <button class="btn" data-len="0">ทุกข้อ</button>
+        </div>
+      </div>
+      <div id="exambar" hidden>
+        <div class="stats">
+          <div class="st"><span class="n" id="e-done">0</span><span class="l">ทำแล้ว</span></div>
+          <div class="st"><span class="n" id="e-total">0</span><span class="l">ทั้งชุด</span></div>
+          <div class="st"><span class="n" id="e-left">0</span><span class="l">ยังไม่ตอบ</span></div>
+        </div>
+        <div class="bar2"><i id="e-prog" style="width:0%"></i></div>
+      </div>
+      <div id="examresult"></div>
+      <div id="exambox"></div>
+      <div class="btnrow" id="exambtns" hidden>
+        <button class="btn" id="e-submit">✅ ส่งคำตอบ</button>
+        <button class="btn ghost" id="e-new">🔄 ชุดใหม่</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">สรุปจากสไลด์หน่วยที่ 1 · [p.x] คือเลขหน้าของสไลด์ 48 หน้า · ข้อที่มีป้าย Quiz ในชั้น ยกมาคำต่อคำ คำตอบไม่ใช่เฉลยทางการ</div>
+</div>
+
+<script>
+var QUESTIONS = [
+{type:"choice",old:1,q:"ข้อใดไม่ใช่สาเหตุของการเกิดสงครามโลกครั้งที่ 1",choices:["การแข่งขันแสวงหาอาณานิคม", "ความคิดเรื่องชาตินิยมที่กระจายไปยังชนกลุ่มต่างๆ", "ราชวงศ์โรมานอฟของรัสเซียถูกโค่นล้มโดยพวกบอลเชวิก", "ความหวาดระแวงกันระหว่างประเทศมหาอำนาจอย่างฝรั่งเศสและเยอรมนี"],ans:2,why:"พรรคบอลเชวิกปฏิวัติรัสเซียใน ค.ศ. 1917 [p.7] ตอนนั้นสงครามเริ่มไปแล้ว 3 ปี จึงเป็นสาเหตุไม่ได้ ข้ออื่นคือจักรวรรดินิยม ชาตินิยม และการแบ่งฝ่ายสะสมอาวุธ [p.3–4]",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"ก่อนสงครามโลกครั้งที่ 1 กลุ่มไตรพันธมิตรประกอบด้วยประเทศใด",choices:["เยอรมนี ออสเตรีย-ฮังการี ออตโตมันเติร์ก", "อังกฤษ ฝรั่งเศส รัสเซีย", "เยอรมนี ออสเตรีย-ฮังการี อิตาลี", "อังกฤษ ฝรั่งเศส สหรัฐอเมริกา"],ans:2,why:"ไตรพันธมิตร (Triple Alliance) คือเยอรมนี ออสเตรีย-ฮังการี อิตาลี [p.3] ชุดที่มีออตโตมันเติร์กคือฝ่ายมหาอำนาจกลางตอนรบจริง [p.6] ส่วนอังกฤษ ฝรั่งเศส รัสเซียคือไตรภาคี",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"กลุ่มไตรภาคีประกอบด้วยประเทศใด",choices:["รัสเซีย เซอร์เบีย เยอรมนี", "อังกฤษ ฝรั่งเศส อิตาลี", "เยอรมนี อิตาลี ออสเตรีย-ฮังการี", "อังกฤษ ฝรั่งเศส รัสเซีย"],ans:3,why:"ไตรภาคี (Triple Entente) คืออังกฤษ ฝรั่งเศส รัสเซีย [p.3] อิตาลีเริ่มต้นอยู่กับเยอรมนี ส่วนเซอร์เบียเกี่ยวข้องในเหตุลอบสังหาร แต่ไม่ได้อยู่ในกลุ่มนี้",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"ประเทศใดเคยอยู่กลุ่มเดียวกับเยอรมนีก่อนสงคราม แต่ถอนตัวในภายหลัง",choices:["ออสเตรีย-ฮังการี", "รัสเซีย", "ออตโตมันเติร์ก", "อิตาลี"],ans:3,why:"อิตาลีเป็นสมาชิกไตรพันธมิตรแต่ถอนตัวภายหลัง [p.3] ระวังรัสเซีย รัสเซียถอนตัวจากสงครามจริง แต่อยู่ฝั่งไตรภาคี [p.7]",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"เมื่อสงครามเกิดขึ้น ฝ่ายมหาอำนาจกลางประกอบด้วยประเทศใด",choices:["อังกฤษ ฝรั่งเศส รัสเซีย", "เยอรมนี ออสเตรีย-ฮังการี ออตโตมันเติร์ก", "เยอรมนี ออสเตรีย-ฮังการี รัสเซีย", "เยอรมนี อิตาลี ญี่ปุ่น"],ans:1,why:"ฝ่ายมหาอำนาจกลางคือเยอรมนี ออสเตรีย-ฮังการี ออตโตมันเติร์ก [p.6] ชุดเยอรมนี อิตาลี ญี่ปุ่นคือฝ่ายอักษะในสงครามโลกครั้งที่ 2",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"ก่อนเกิดสงคราม ทั้งสองกลุ่มในยุโรปเตรียมตัวอย่างไร",choices:["ลดกำลังทหารลงและเปิดการค้าเสรี", "ทำสนธิสัญญาร่วมมือกันและสะสมอาวุธ", "คืนอาณานิคมและวางตัวเป็นกลาง", "ตั้งองค์กรกลางเพื่อไกล่เกลี่ยข้อพิพาท"],ans:1,why:"แต่ละฝ่ายทำสนธิสัญญาร่วมมือระหว่างกันพร้อมกับสะสมกำลังอาวุธ [p.3] พอมีเรื่องหนึ่งคู่ ประเทศอื่นจึงถูกดึงเข้ามาด้วย ส่วนองค์กรกลางอย่างสันนิบาตชาติตั้งขึ้นหลังสงคราม",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"แผนการชลีฟเฟินเป็นแผนการรบของประเทศใด",choices:["ฝรั่งเศส", "รัสเซีย", "เยอรมนี", "อังกฤษ"],ans:2,why:"ฝ่ายเยอรมนีคาดว่าจะเกิดสงครามครั้งใหญ่จึงร่างแผนนี้ไว้ [p.5] ฝรั่งเศสกับรัสเซียคือเป้าหมายของแผน ไม่ใช่เจ้าของแผน",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"สาระสำคัญของแผนการชลีฟเฟินคือข้อใด",choices:["รีบโจมตีรัสเซียก่อน แล้วค่อยรบกับฝรั่งเศส", "โจมตีอังกฤษทางทะเลก่อน แล้วค่อยขึ้นบก", "รีบโจมตีฝรั่งเศสก่อน แล้วค่อยรบกับรัสเซีย", "ตั้งรับทั้งสองด้าน แล้วรอให้อีกฝ่ายอ่อนแรง"],ans:2,why:"แผนกำหนดให้รีบโจมตีด้านฝรั่งเศสก่อน แล้วค่อยทำสงครามด้านรัสเซีย [p.5] ข้อลวงที่เจอบ่อยคือสลับลำดับสองประเทศนี้",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"เหตุใดเยอรมนีจึงต้องมีแผนการชลีฟเฟิน",choices:["ต้องป้องกันการรุกรานจากอิตาลี", "ต้องทำศึกพร้อมกันสองด้าน", "ต้องยึดอาณานิคมในเอเชีย", "ต้องคุ้มครองสยามจากฝรั่งเศส"],ans:1,why:"เยอรมนีอยู่ตรงกลางระหว่างฝรั่งเศสกับรัสเซีย จึงต้องทำศึกทั้งสองด้าน [p.5] แผนนี้คือการจัดลำดับว่าจะตีด้านไหนก่อน",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"แผนการชลีฟเฟินล้มเหลวเพราะเหตุใด",choices:["สหรัฐอเมริกาปิดล้อมทางทะเล", "รัสเซียยึดกรุงเบอร์ลินได้ก่อน", "ฝรั่งเศสต้านการบุกครั้งใหญ่ไว้ได้", "อิตาลีหันมาโจมตีเยอรมนี"],ans:2,why:"ฝรั่งเศสต้านทานการบุกครั้งใหญ่ของเยอรมนีได้ แผนที่หวังชนะเร็วจึงล้มเหลว [p.7] สงครามเลยกลายเป็นการรบยืดเยื้อในสนามเพลาะ",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"อาร์ชดยุกฟรานซ์ เฟอร์ดินานด์ เป็นมกุฎราชกุมารของจักรวรรดิใด",choices:["รัสเซีย", "เยอรมนี", "ออสเตรีย-ฮังการี", "ออตโตมันเติร์ก"],ans:2,why:"ฟรานซ์ เฟอร์ดินานด์ เป็นมกุฎราชกุมารออสเตรีย-ฮังการี [p.5] ออสเตรีย-ฮังการีจึงเป็นประเทศแรกที่ประกาศสงคราม",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"หลังมกุฎราชกุมารถูกลอบสังหาร ออสเตรีย-ฮังการีประกาศสงครามกับประเทศใด",choices:["อังกฤษ", "ฝรั่งเศส", "เซอร์เบีย", "รัสเซีย"],ans:2,why:"ผู้ลงมือเป็นชาวเซอร์เบีย ออสเตรีย-ฮังการีจึงประกาศสงครามกับเซอร์เบีย [p.5] รัสเซียเข้ามาทีหลังเพื่อช่วยเซอร์เบีย",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"รัสเซียประกาศสงครามกับออสเตรีย-ฮังการีเพื่อช่วยเหลือประเทศใด",choices:["อิตาลี", "ฝรั่งเศส", "เซอร์เบีย", "เบลเยียม"],ans:2,why:"รัสเซียประกาศสงครามเพื่อช่วยเหลือเซอร์เบีย [p.5] ส่วนเยอรมนีประกาศสงครามเพื่อช่วยออสเตรีย-ฮังการี",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"ข้อใดเป็นชนวนที่ทำให้สงครามโลกครั้งที่ 1 ปะทุขึ้น",choices:["การแย่งชิงอาณานิคม", "การแบ่งกลุ่มพันธมิตร", "การลอบสังหารมกุฎราชกุมาร", "การแข่งขันสะสมอาวุธ"],ans:2,why:"ชนวนคือเหตุการณ์เดียวที่จุดสงคราม คือการลอบสังหารอาร์ชดยุกฟรานซ์ เฟอร์ดินานด์ [p.5] อีกสามข้อเป็นสาเหตุที่สะสมมานาน [p.3–4]",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"ลัทธิจักรวรรดินิยมเกี่ยวข้องกับเรื่องใดมากที่สุด",choices:["การรักชาติอย่างรุนแรง", "การสะสมกำลังทหาร", "การล่าอาณานิคม", "การปกครองโดยรัฐสภา"],ans:2,why:"จักรวรรดินิยม (Imperialism) คือแนวคิดเกี่ยวกับการล่าอาณานิคม [p.4] รักชาติรุนแรงคือชาตินิยม สะสมกำลังทหารคือทหารนิยม",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"มหาอำนาจแห่งหนึ่งเร่งเพิ่มกองทัพและอาวุธไว้ข่มขู่ชาติอื่น การกระทำนี้ตรงกับแนวคิดใด",choices:["จักรวรรดินิยม", "ชาตินิยม", "ทหารนิยม", "คอมมิวนิสต์"],ans:2,why:"ทหารนิยม (Militarism) คือการสะสมอาวุธและกำลังทหารไว้ข่มขู่และแสดงความยิ่งใหญ่ [p.4] ชาตินิยมเป็นเรื่องความรู้สึก ส่วนจักรวรรดินิยมเป็นเรื่องดินแดน",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"ประชาชนรู้สึกรักและภูมิใจในชาติของตนอย่างรุนแรงจนพร้อมต่อสู้กับชาติอื่น ตรงกับแนวคิดใด",choices:["เสรีนิยม", "จักรวรรดินิยม", "ชาตินิยม", "ทหารนิยม"],ans:2,why:"ชาตินิยม (Nationalism) คือความรู้สึกรักและภูมิใจในชาติของตนอย่างรุนแรง [p.4]",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",q:"ข้อใดเรียงลำดับเหตุการณ์ตอนเริ่มสงครามได้ถูกต้อง",choices:["รัสเซียเข้าช่วยเซอร์เบีย → ลอบสังหาร → ออสเตรีย-ฮังการีประกาศสงคราม", "ออสเตรีย-ฮังการีประกาศสงคราม → ลอบสังหาร → รัสเซียเข้าช่วยเซอร์เบีย", "ลอบสังหาร → รัสเซียเข้าช่วยเซอร์เบีย → ออสเตรีย-ฮังการีประกาศสงคราม", "ลอบสังหาร → ออสเตรีย-ฮังการีประกาศสงคราม → รัสเซียเข้าช่วยเซอร์เบีย"],ans:3,why:"เริ่มที่การลอบสังหาร ออสเตรีย-ฮังการีจึงประกาศสงครามกับเซอร์เบีย รัสเซียเข้าช่วยเซอร์เบีย แล้วเยอรมนีเข้าช่วยออสเตรีย-ฮังการี [p.5]",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"tf",q:"กลุ่มไตรพันธมิตรกับฝ่ายพันธมิตรหมายถึงประเทศกลุ่มเดียวกัน",ans:false,why:"ไตรพันธมิตรคือฝั่งเยอรมนี [p.3] ส่วนฝ่ายพันธมิตรคืออังกฤษ ฝรั่งเศส รัสเซีย [p.6] ชื่อคล้ายกันแต่อยู่คนละฝั่ง",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"tf",q:"แผนการชลีฟเฟินกำหนดให้เยอรมนีโจมตีรัสเซียก่อนฝรั่งเศส",ans:false,why:"สลับลำดับ แผนให้รีบตีฝรั่งเศสก่อน แล้วค่อยรบกับรัสเซีย [p.5]",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"tf",q:"ผู้ลอบสังหารอาร์ชดยุกฟรานซ์ เฟอร์ดินานด์ เป็นชาวเซอร์เบีย",ans:true,why:"ตรงตามเนื้อหา [p.5] จึงเป็นเหตุให้ออสเตรีย-ฮังการีประกาศสงครามกับเซอร์เบีย",topic:"p1",topicName:"① ก่อนสงคราม"},
+{type:"choice",old:1,q:"สงครามในข้อใดต่อไปนี้ได้ชื่อว่าเป็นมหาสงคราม",choices:["สงครามเวียดนาม", "สงครามโลกครั้งที่ 1", "สงครามโลกครั้งที่ 2", "สงครามญี่ปุ่น-รัสเซีย"],ans:1,why:"สงครามโลกครั้งที่ 1 มีชื่อเรียกว่ามหาสงคราม (The Great War) [p.7] ตอนนั้นยังไม่มีใครรู้ว่าจะมีครั้งที่ 2 ส่วนครั้งที่ 2 มีอีกชื่อว่าสงครามแบบเบ็ดเสร็จ",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"ลักษณะการรบที่เด่นของสงครามโลกครั้งที่ 1 คือข้อใด",choices:["ซุ่มโจมตีแบบกองโจรในป่า", "ทิ้งระเบิดปรมาณูใส่เมืองใหญ่", "ขุดสนามเพลาะตั้งประจันหน้ากัน", "ใช้ขีปนาวุธยิงข้ามทวีป"],ans:2,why:"ทั้งสองฝ่ายขุดสนามเพลาะตั้งประจันหน้ากัน [p.7] ระเบิดปรมาณูใช้ตอนท้ายสงครามโลกครั้งที่ 2",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"อาวุธใหม่ชุดใดถูกนำมาใช้ในสงครามโลกครั้งที่ 1",choices:["หน้าไม้ เครื่องยิงหิน เรือใบ", "ขีปนาวุธ ดาวเทียม โดรน", "ระเบิดปรมาณู เรดาร์ จรวด", "ก๊าซพิษ เครื่องบิน เรือดำน้ำ"],ans:3,why:"อาวุธใหม่ของสงครามนี้คือก๊าซพิษ เครื่องบิน และเรือดำน้ำ [p.7]",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"อาวุธใดยังไม่มีใช้ในสงครามโลกครั้งที่ 1",choices:["ก๊าซพิษ", "เครื่องบิน", "ระเบิดปรมาณู", "เรือดำน้ำ"],ans:2,why:"ระเบิดปรมาณูใช้ครั้งแรกกับฮิโรชิมาในสงครามโลกครั้งที่ 2 อีกสามอย่างเป็นอาวุธใหม่ของครั้งที่ 1 [p.7]",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"เหตุการณ์ใดทำให้สหรัฐอเมริกาเข้าร่วมสงครามโลกครั้งที่ 1",choices:["ญี่ปุ่นโจมตีฐานทัพเรือฮาวาย", "เรือดำน้ำเยอรมันจมเรือโดยสาร", "ฝรั่งเศสพ่ายแพ้ต่อเยอรมนี", "ตลาดหุ้นวอลสตรีทล้มละลาย"],ans:1,why:"เรือดำน้ำเยอรมันจมเรือโดยสารของสหรัฐฯ [p.7] ส่วนญี่ปุ่นโจมตีเพิร์ลฮาร์เบอร์ที่ฮาวายเป็นเหตุของสงครามโลกครั้งที่ 2 ข้อนี้ออกสลับกันบ่อย",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"สหรัฐอเมริกาเข้าร่วมสงครามโลกครั้งที่ 1 กับฝ่ายใด",choices:["กลุ่มไตรพันธมิตร", "ฝ่ายอักษะ", "ฝ่ายมหาอำนาจกลาง", "ฝ่ายพันธมิตร"],ans:3,why:"สหรัฐฯ อยู่ฝ่ายพันธมิตร ฝั่งเดียวกับอังกฤษและฝรั่งเศส [p.7] ระวังไตรพันธมิตรเป็นฝั่งเยอรมนี และฝ่ายอักษะเป็นของสงครามครั้งที่ 2",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"เกิดอะไรขึ้นกับรัสเซียใน ค.ศ. 1917",choices:["ยึดกรุงเบอร์ลินแล้วยุติสงคราม", "เกิดการปฏิวัติแล้วถอนตัวจากสงคราม", "ประกาศสงครามกับเซอร์เบีย", "ย้ายไปร่วมรบกับฝ่ายเยอรมนี"],ans:1,why:"เกิดการปฏิวัติรัสเซีย พรรคบอลเชวิกนำรัสเซียถอนตัวจากสงคราม [p.7] สงครามยังดำเนินต่ออีกหนึ่งปีจนเยอรมนียอมแพ้",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"พรรคใดนำรัสเซียถอนตัวออกจากสงครามโลกครั้งที่ 1",choices:["รีพับลิกัน", "ฟาสซิสต์", "นาซี", "บอลเชวิก"],ans:3,why:"พรรคบอลเชวิก [p.7] พรรคนาซีอยู่ในเยอรมนี ฟาสซิสต์อยู่ในอิตาลี ทั้งคู่ขึ้นมามีอำนาจหลังสงคราม [p.16]",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"สงครามโลกครั้งที่ 1 สิ้นสุดลงเมื่อเกิดเหตุการณ์ใด",choices:["ฝรั่งเศสถูกยึดครอง", "เยอรมนียอมแพ้", "ญี่ปุ่นยอมแพ้", "รัสเซียถอนตัว"],ans:1,why:"สงครามจบเมื่อเยอรมนียอมแพ้ ค.ศ. 1918 [p.8] รัสเซียถอนตัวไปก่อนแล้วแต่สงครามยังไม่จบ ส่วนญี่ปุ่นยอมแพ้คือจุดจบของครั้งที่ 2",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"สงครามโลกครั้งที่ 1 เกิดขึ้นในช่วงปีใด",choices:["ค.ศ. 1939–1945", "ค.ศ. 1914–1918", "ค.ศ. 1929–1939", "ค.ศ. 1917–1921"],ans:1,why:"ค.ศ. 1914–1918 [p.3] ส่วน 1929–1939 คือช่วงเศรษฐกิจตกต่ำ [p.15] และ 1939–1945 คือสงครามโลกครั้งที่ 2",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"ผู้นำคนใดเสนอหลักการ 14 ข้อเพื่อสร้างสันติภาพของโลก",choices:["แฟรงกลิน ดี โรสเวลต์", "วูดโรว์ วิลสัน", "วินสตัน เชอร์ชิลล์", "เบนิโต มุสโสลินี"],ans:1,why:"ประธานาธิบดีวูดโรว์ วิลสันแห่งสหรัฐฯ [p.8] โรสเวลต์เป็นประธานาธิบดีสหรัฐฯ เหมือนกัน แต่เจ้าของโครงการนิวดีล [p.16]",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"หลักการ 14 ข้อมีข้อใดที่สอดคล้องกับการตั้งสันนิบาตชาติ",choices:["คืนอาลซัส-ลอแรนให้ฝรั่งเศส", "จัดตั้งความร่วมมือระหว่างประเทศ", "ให้โปแลนด์เป็นเอกราช", "แบ่งเขตชายแดนอิตาลีให้ชัดเจน"],ans:1,why:"ข้อ 14 คือจัดตั้งความร่วมมือระหว่างประเทศเพื่อไกล่เกลี่ยข้อพิพาท [p.12] ตรงกับหน้าที่ของสันนิบาตชาติ [p.14]",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"ข้อใดเรียงลำดับเหตุการณ์ได้ถูกต้อง",choices:["รัสเซียถอนตัว → แผนชลีฟเฟินล้มเหลว → เยอรมนียอมแพ้", "แผนชลีฟเฟินล้มเหลว → รัสเซียถอนตัว → เยอรมนียอมแพ้", "แผนชลีฟเฟินล้มเหลว → เยอรมนียอมแพ้ → รัสเซียถอนตัว", "เยอรมนียอมแพ้ → รัสเซียถอนตัว → แผนชลีฟเฟินล้มเหลว"],ans:1,why:"แผนชลีฟเฟินใช้ตอนต้นสงคราม รัสเซียถอนตัว ค.ศ. 1917 [p.7] เยอรมนียอมแพ้ ค.ศ. 1918 [p.8]",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",q:"ข้อใดเป็นลักษณะของสงครามโลกครั้งที่ 1 ไม่ใช่ครั้งที่ 2",choices:["ฝ่ายหลักคือพันธมิตรกับมหาอำนาจกลาง", "จบหลังญี่ปุ่นถูกระเบิดปรมาณู", "เริ่มจากเยอรมนีบุกโปแลนด์", "ฝ่ายหลักคือสัมพันธมิตรกับอักษะ"],ans:0,why:"ครั้งที่ 1 รบกันระหว่างฝ่ายพันธมิตรกับฝ่ายมหาอำนาจกลาง [p.6] อีกสามข้อเป็นเรื่องของครั้งที่ 2 ทั้งหมด",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"tf",q:"รัสเซียถอนตัวจากสงครามก่อนที่เยอรมนีจะยอมแพ้",ans:true,why:"รัสเซียถอนตัวหลังปฏิวัติ ค.ศ. 1917 [p.7] เยอรมนียอมแพ้ ค.ศ. 1918 [p.8]",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"tf",q:"สหรัฐอเมริกาเข้าร่วมสงครามโลกครั้งที่ 1 เพราะถูกญี่ปุ่นโจมตี",ans:false,why:"ครั้งที่ 1 เป็นเพราะเรือดำน้ำเยอรมันจมเรือโดยสารของสหรัฐฯ [p.7] ถูกญี่ปุ่นโจมตีคือครั้งที่ 2",topic:"p2",topicName:"② ระหว่างสงคราม"},
+{type:"choice",old:1,q:"ข้อใดเป็นผลจากสงครามโลกครั้งที่ 1",choices:["อาณานิคมได้รับเอกราชทั่วโลก", "เกิดการใช้ระเบิดปรมาณูและการสะสมอาวุธนิวเคลียร์", "เยอรมนีถูกแบ่งแยกออกเป็น 2 ประเทศ", "เกิดการก่อตั้งองค์กรระหว่างประเทศขึ้นมาเพื่อทำหน้าที่เจรจาแก้ไขความขัดแย้ง"],ans:3,why:"องค์กรนั้นคือสันนิบาตชาติ [p.14] อีกสามข้อเป็นเรื่องของสงครามโลกครั้งที่ 2 และหลังจากนั้น",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",old:1,q:"ข้อใดไม่ใช่เหตุการณ์ที่เกิดขึ้นภายหลังสงครามโลกครั้งที่ 1 สิ้นสุดลง",choices:["วิกฤตเศรษฐกิจครั้งใหญ่", "การก่อตั้งสันนิบาตชาติ", "การปฏิวัติรัสเซีย", "การก่อตั้งสาธารณรัฐไวมาร์ของเยอรมนี"],ans:2,why:"ปฏิวัติรัสเซียเกิด ค.ศ. 1917 [p.7] ก่อนสงครามจบ ค.ศ. 1918 [p.8] ข้ออื่นเกิดหลังสงครามทั้งหมด [p.14–15]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",old:1,q:"วัตถุประสงค์ที่สำคัญที่สุดของการก่อตั้งองค์การสันนิบาตชาติคือข้อใด",choices:["การลงโทษประเทศผู้แพ้สงคราม", "การจำกัดการใช้อาวุธนิวเคลียร์และอาวุธพิสัยไกล", "การแสวงหาแนวทางการรักษาสันติภาพของโลกด้วยการประชุมไกล่เกลี่ยข้อพิพาททางการเมือง", "การมีกองกำลังทหารเป็นของตนเองเพื่อป้องกันภัยคุกคาม"],ans:2,why:"สันนิบาตชาติตั้งขึ้นเพื่อสร้างสันติภาพด้วยการเจรจาและทำข้อตกลง [p.14] ข้อที่ว่ามีกองกำลังผิดแน่นอน เพราะสันนิบาตชาติไม่มีกองทหารของตนเอง [p.15]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"สนธิสัญญาแวร์ซายเป็นข้อตกลงที่ประเทศผู้ชนะทำกับประเทศใด",choices:["รัสเซีย", "เซอร์เบีย", "อิตาลี", "เยอรมนี"],ans:3,why:"ผู้ชนะสงครามทำกับเยอรมนี [p.13]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"สนธิสัญญาแวร์ซายลงนามเมื่อใด",choices:["1 กันยายน ค.ศ. 1939", "28 มิถุนายน ค.ศ. 1919", "28 มิถุนายน ค.ศ. 1914", "22 กรกฎาคม ค.ศ. 1917"],ans:1,why:"28 มิถุนายน ค.ศ. 1919 หลังสงครามจบราว 7 เดือน [p.13] 22 กรกฎาคมคือวันที่สยามประกาศสงคราม ส่วน 1 กันยายน 1939 คือวันที่เยอรมนีบุกโปแลนด์",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"ข้อใดไม่ใช่สิ่งที่สนธิสัญญาแวร์ซายกำหนดให้เยอรมนีทำ",choices:["ลดจำนวนทหารในกองทัพ", "ลดอาณาเขตของประเทศ", "ส่งทหารไปป้องกันฝรั่งเศส", "จ่ายค่าปฏิกรรมสงคราม"],ans:2,why:"สนธิสัญญาให้เยอรมนีจ่ายเงิน เสียดินแดน และลดทหาร [p.13] ไม่มีเรื่องส่งทหารไปป้องกันฝรั่งเศส",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"ค่าปฏิกรรมสงครามหมายถึงข้อใด",choices:["เงินตอบแทนทหารที่ร่วมสงคราม", "ภาษีพิเศษที่เก็บในช่วงสงคราม", "เงินกู้สำหรับซื้ออาวุธทำสงคราม", "เงินชดใช้ความเสียหายจากสงคราม"],ans:3,why:"ค่าปฏิกรรมสงครามคือเงินชดใช้ค่าเสียหายจากสงคราม ผู้แพ้เป็นฝ่ายจ่าย [p.13]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"ใน ค.ศ. 1921 ค่าปฏิกรรมสงครามที่เยอรมนีต้องจ่ายถูกประเมินไว้ราวเท่าใด",choices:["16,200 ล้านดอลลาร์สหรัฐ", "1,284 ล้านดอลลาร์สหรัฐ", "32,000 ล้านดอลลาร์สหรัฐ", "3,200 ล้านดอลลาร์สหรัฐ"],ans:2,why:"ประเมินไว้ราว 32,000 ล้านดอลลาร์สหรัฐ หรือ 16.2 ล้านล้านบาท [p.13] ระวังเอาเลข 16.2 ของเงินบาทไปใส่หน่วยดอลลาร์",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"เหตุใดเยอรมนีจึงไม่พอใจสนธิสัญญาแวร์ซาย",choices:["ต้องจ่ายเงินมหาศาลและเสียดินแดน", "ต้องยกเลิกการค้ากับสหรัฐอเมริกา", "ต้องรับผู้อพยพจากออสเตรีย", "ต้องเข้าร่วมสงครามกับรัสเซีย"],ans:0,why:"เยอรมนีต้องจ่ายค่าปฏิกรรมสงครามมหาศาล ถูกลดอาณาเขตและลดทหาร [p.13] ความไม่พอใจนี้กลายเป็นสาเหตุหนึ่งของสงครามโลกครั้งที่ 2",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"สันนิบาตชาติก่อตั้งขึ้นตามแนวคิดของใคร",choices:["เบนิโต มุสโสลินี", "วูดโรว์ วิลสัน", "แฟรงกลิน ดี โรสเวลต์", "จอห์น เบาว์ริง"],ans:1,why:"ตั้งตามแนวคิดของประธานาธิบดีวูดโรว์ วิลสัน [p.14]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"มหาอำนาจใดไม่ได้เข้าเป็นสมาชิกสันนิบาตชาติ ทำให้องค์กรอ่อนแอ",choices:["อังกฤษ", "สหรัฐอเมริกา", "อิตาลี", "ฝรั่งเศส"],ans:1,why:"สหรัฐอเมริกาไม่ได้เข้าร่วมเป็นสมาชิก [p.15] ทั้งที่แนวคิดมาจากประธานาธิบดีของสหรัฐฯ เอง",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"ข้อใดไม่ใช่เหตุผลที่สันนิบาตชาติรักษาสันติภาพไว้ไม่ได้",choices:["ไม่มีมาตรการลงโทษอย่างเด็ดขาด", "ไม่มีสหรัฐอเมริกาเข้าร่วมเป็นสมาชิก", "มีสมาชิกมากเกินไปจนตกลงกันไม่ได้", "ไม่มีกองกำลังทหารเป็นของตนเอง"],ans:2,why:"เหตุผลที่เรียนมามี 3 ข้อ ไม่มีกองทหาร สหรัฐฯ ไม่ได้เข้าร่วม และไม่มีบทลงโทษเด็ดขาด [p.15] ไม่มีเรื่องสมาชิกมากเกินไป",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"ถ้าประเทศหนึ่งบุกยึดเพื่อนบ้าน สันนิบาตชาติทำสิ่งใดไม่ได้",choices:["ส่งกองทัพของตนเองไปหยุด", "เรียกประชุมหาทางออก", "เสนอให้ทั้งสองฝ่ายเจรจา", "ช่วยร่างข้อตกลงยุติข้อพิพาท"],ans:0,why:"สันนิบาตชาติไม่มีกองกำลังทหารเป็นของตนเอง [p.15] ทำได้แค่ใช้การเจรจาและทำข้อตกลง [p.14]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"ภาวะเศรษฐกิจตกต่ำครั้งยิ่งใหญ่เกิดขึ้นในช่วงใด",choices:["ค.ศ. 1929–1939", "ค.ศ. 1918–1920", "ค.ศ. 1914–1918", "ค.ศ. 1939–1945"],ans:0,why:"ค.ศ. 1929–1939 [p.15] ส่วน 1918–1920 คือช่วงไข้หวัดใหญ่สเปนระบาด [p.14]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"ภาวะเศรษฐกิจตกต่ำครั้งยิ่งใหญ่เริ่มต้นจากเหตุการณ์ใด",choices:["เยอรมนีเปลี่ยนเป็นสาธารณรัฐ", "ตลาดหุ้นวอลสตรีทล้มละลาย", "ไข้หวัดใหญ่สเปนระบาดทั่วโลก", "พรรคบอลเชวิกยึดอำนาจในรัสเซีย"],ans:1,why:"เริ่มจากการล้มละลายของตลาดหุ้นวอลสตรีท [p.15] แล้วกระทบไปทั่วโลก",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"เหตุการณ์ตลาดหุ้นวอลสตรีทล้มละลายมีชื่อเรียกว่าอะไร",choices:["New Deal", "Great War", "Black Tuesday", "Triple Entente"],ans:2,why:"เรียกว่า Black Tuesday [p.15] New Deal คือวิธีแก้ Great War คือสงครามโลกครั้งที่ 1 และ Triple Entente คือไตรภาคี",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"เหตุใดเยอรมนีจึงได้รับผลกระทบหนักจากภาวะเศรษฐกิจตกต่ำ",choices:["ต้องเลี้ยงดูกองทัพขนาดใหญ่", "ต้องแบกภาระค่าปฏิกรรมสงคราม", "ต้องส่งข้าวให้อังกฤษฟรี", "ต้องซื้อหุ้นคืนจากวอลสตรีท"],ans:1,why:"เยอรมนีต้องจ่ายค่าปฏิกรรมสงครามอยู่แล้ว พอเศรษฐกิจโลกพังจึงหนักกว่าประเทศอื่น [p.15] ส่วนเรื่องส่งข้าวให้อังกฤษเป็นของไทยหลังสงครามโลกครั้งที่ 2",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"สหรัฐอเมริกาแก้ปัญหาเศรษฐกิจตกต่ำด้วยโครงการใด",choices:["แผนชลีฟเฟิน", "นิวดีล", "กฎบัตรแอตแลนติก", "หลักการ 14 ข้อ"],ans:1,why:"โครงการนิวดีล (New Deal) [p.16] หลักการ 14 ข้อเป็นเรื่องสันติภาพ แผนชลีฟเฟินเป็นแผนรบของเยอรมนี กฎบัตรแอตแลนติกอยู่ในสงครามโลกครั้งที่ 2",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"วิธีการหลักของโครงการนิวดีลคือข้อใด",choices:["ยึดกิจการเอกชน", "ขยายอาณานิคม", "ขึ้นภาษีสินค้านำเข้า", "จ้างงานจำนวนมาก"],ans:3,why:"นิวดีลใช้วิธีจ้างงานจำนวนมาก จนแก้ปัญหาเศรษฐกิจตกต่ำได้สำเร็จ [p.16] คนมีงานก็มีเงินใช้ เศรษฐกิจจึงหมุนต่อ",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"ประธานาธิบดีคนใดเป็นผู้ประกาศใช้โครงการนิวดีล",choices:["วูดโรว์ วิลสัน", "จอห์น เอฟ เคนเนดี", "แฟรงกลิน ดี โรสเวลต์", "แฮร์รี ทรูแมน"],ans:2,why:"แฟรงกลิน ดี โรสเวลต์ [p.16] วิลสันเป็นคนเสนอหลักการ 14 ข้อ",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"หลังสงคราม ประเทศใดยังคงมีสถาบันกษัตริย์อยู่",choices:["เยอรมนี", "อังกฤษ", "ออตโตมันเติร์ก", "ออสเตรีย-ฮังการี"],ans:1,why:"สถาบันกษัตริย์ล่มสลายในเยอรมนี ออสเตรีย-ฮังการี และออตโตมันเติร์ก [p.14] ทั้งสามคือฝ่ายมหาอำนาจกลางที่แพ้สงคราม",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"สาธารณรัฐไวมาร์เป็นชื่อระบอบใหม่ของประเทศใดหลังสงคราม",choices:["อิตาลี", "รัสเซีย", "ออสเตรีย", "เยอรมนี"],ans:3,why:"เยอรมนียกเลิกสถาบันกษัตริย์ เปลี่ยนเป็นสาธารณรัฐแบบรัฐสภาชื่อสาธารณรัฐไวมาร์ [p.14]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"เหตุการณ์ใดทำให้สาธารณรัฐไวมาร์สิ้นสุดลง",choices:["สันนิบาตชาติสั่งยุบ", "สหรัฐอเมริกาเข้ายึดครอง", "พรรคนาซียึดครองอำนาจ", "พรรคบอลเชวิกก่อปฏิวัติ"],ans:2,why:"พรรคนาซีภายใต้ฮิตเลอร์ยึดครองเยอรมนีได้ ไวมาร์จึงสิ้นสุด [p.16]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"ข้อใดเรียงลำดับเหตุการณ์หลังสงครามได้ถูกต้อง",choices:["สนธิสัญญาแวร์ซาย → Black Tuesday → นิวดีล", "Black Tuesday → สนธิสัญญาแวร์ซาย → นิวดีล", "สนธิสัญญาแวร์ซาย → นิวดีล → Black Tuesday", "นิวดีล → Black Tuesday → สนธิสัญญาแวร์ซาย"],ans:0,why:"แวร์ซาย ค.ศ. 1919 [p.13] วอลสตรีทล้มละลาย ค.ศ. 1929 [p.15] แล้วจึงมีนิวดีลมาแก้ [p.16]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"tf",q:"สันนิบาตชาติมีกองทัพของตนเองไว้ลงโทษประเทศที่รุกรานผู้อื่น",ans:false,why:"ไม่มีกองกำลังทหารเป็นของตนเอง และไม่มีมาตรการลงโทษเด็ดขาด [p.15]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"tf",q:"สนธิสัญญาแวร์ซายทำให้เยอรมนีต้องลดจำนวนทหารลง",ans:true,why:"เป็นหนึ่งในสามข้อ จ่ายเงิน ลดอาณาเขต ลดทหาร [p.13]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"tf",q:"ภาวะเศรษฐกิจตกต่ำหลังสงครามกระทบเฉพาะประเทศสหรัฐอเมริกา",ans:false,why:"เริ่มที่สหรัฐฯ แต่กระทบประเทศต่าง ๆ ทั่วโลก โดยเฉพาะเยอรมนี [p.15]",topic:"p3",topicName:"③ หลังสงคราม"},
+{type:"choice",q:"สงครามโลกครั้งที่ 1 ตรงกับสมัยรัชกาลใดของไทย",choices:["รัชกาลที่ 5", "รัชกาลที่ 7", "รัชกาลที่ 8", "รัชกาลที่ 6"],ans:3,why:"รัชกาลที่ 6 พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว [p.23] ส่วนรัชกาลที่ 8 ตรงกับสงครามโลกครั้งที่ 2",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"ในช่วงแรกของสงครามโลกครั้งที่ 1 สยามมีท่าทีอย่างไร",choices:["สนับสนุนอังกฤษ", "สนับสนุนเยอรมนี", "วางตัวเป็นกลาง", "ส่งทหารไปรัสเซีย"],ans:2,why:"ช่วงแรกสยามวางตัวเป็นกลาง [p.23] ถึงคนจะรู้สึกดีกับเยอรมัน แต่รัฐบาลไม่ได้เข้าข้างฝ่ายใด",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"เหตุใดคนสยามในช่วงต้นสงครามจึงมองอังกฤษและฝรั่งเศสเหมือนศัตรู",choices:["เคยปล้นเรือสินค้าสยาม", "เคยพิพาทเรื่องชายแดนกัน", "เคยขัดขวางการส่งนักเรียนนอก", "เคยร่วมมือกับพม่าโจมตีกรุงเทพฯ"],ans:1,why:"สองประเทศนี้เคยมีข้อพิพาทเรื่องชายแดนกับสยามมาก่อน [p.23] ส่วนเยอรมันถูกมองเป็นเพื่อนที่ดี",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"เหตุผลสำคัญที่รัชกาลที่ 6 ทรงนำสยามเข้าร่วมสงครามโลกครั้งที่ 1 คือข้อใด",choices:["หวังยืมกองทัพอังกฤษไปรบกับพม่า", "หวังโอกาสแก้ไขสนธิสัญญาไม่เป็นธรรม", "หวังได้เงินค่าปฏิกรรมสงครามก้อนใหญ่", "หวังได้อาณานิคมของเยอรมนีในเอเชีย"],ans:1,why:"ถ้าเป็นกลางต่อไปจะเสียโอกาสแก้สนธิสัญญาไม่เป็นธรรม และถูกตัดออกจากระเบียบโลกใหม่ [p.24]",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"รัชกาลที่ 6 ทรงเห็นว่าถ้าสยามยังเป็นกลางเมื่อฝ่ายสัมพันธมิตรชนะ จะเกิดผลอย่างไร",choices:["ถูกยุบรวมกับอินโดจีนของฝรั่งเศส", "ถูกเยอรมนีส่งกองทัพมายึด", "ถูกบังคับให้จ่ายค่าปฏิกรรมสงคราม", "ถูกตัดออกจากระเบียบโลกใหม่"],ans:3,why:"สยามจะถูกตัดออกจากระเบียบโลกใหม่หลังสงคราม และเสียโอกาสแก้ไขสนธิสัญญา [p.24]",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"สยามประกาศเข้าร่วมสงครามโลกครั้งที่ 1 เมื่อวันที่เท่าใด",choices:["20 มิถุนายน 2369", "25 มกราคม 2485", "18 เมษายน 2398", "22 กรกฎาคม 2460"],ans:3,why:"22 กรกฎาคม 2460 [p.24] 18 เมษายน 2398 คือเบาว์ริง 20 มิถุนายน 2369 คือเบอร์นีย์ และ 25 มกราคม 2485 คือวันที่ไทยประกาศสงครามในสงครามโลกครั้งที่ 2",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"ในสงครามโลกครั้งที่ 1 สยามประกาศสงครามต่อประเทศใด",choices:["เยอรมนีและญี่ปุ่น", "ฝรั่งเศสและรัสเซีย", "อังกฤษและสหรัฐอเมริกา", "เยอรมนีและออสเตรีย-ฮังการี"],ans:3,why:"ประกาศสงครามต่อเยอรมนีและออสเตรีย-ฮังการี [p.24] ส่วนอังกฤษและสหรัฐอเมริกาคือคู่สงครามของไทยในครั้งที่ 2",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"สยามเข้าร่วมสงครามโลกครั้งที่ 1 กับฝ่ายใด",choices:["ฝ่ายสัมพันธมิตร", "ฝ่ายมหาอำนาจกลาง", "กลุ่มไตรพันธมิตร", "ฝ่ายอักษะ"],ans:0,why:"เข้าร่วมกับฝ่ายสัมพันธมิตร ฝั่งอังกฤษและฝรั่งเศส [p.24] ครั้งที่ 2 ไทยอยู่กับญี่ปุ่นซึ่งเป็นฝ่ายอักษะ",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"สยามส่งกองทหารอาสาไปยุโรปจำนวนประมาณเท่าใด",choices:["1,284 คน", "19 คน", "2,460 คน", "12,840 คน"],ans:0,why:"กว่า 1,284 คน มีทั้งกองทหารบกและกองบินทหารบก [p.25] ส่วน 19 คือจำนวนทหารที่เสียชีวิต [p.26]",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"อนุสาวรีย์ทหารอาสาสร้างขึ้นเพื่อสิ่งใด",choices:["ระลึกถึงการเสียมณฑลบูรพา", "บรรจุอัฐิทหารที่เสียชีวิตในสงคราม", "ฉลองการแก้สนธิสัญญาเบาว์ริง", "เก็บรักษาธงช้างเผือกผืนสุดท้าย"],ans:1,why:"บรรจุอัฐิทหารอาสา 19 นายที่เสียชีวิตระหว่างร่วมรบ [p.26]",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"หลังสงคราม การที่สยามได้เข้าประชุมสันติภาพที่แวร์ซายมีประโยชน์สำคัญที่สุดอย่างไร",choices:["ได้สิทธิเก็บภาษีจากเยอรมนี", "ได้เจรจาแก้สิทธิสภาพนอกอาณาเขต", "ได้กู้เงินจากธนาคารอังกฤษ", "ได้มณฑลบูรพากลับคืนมาทั้งหมด"],ans:1,why:"สยามได้เจรจาแก้ไขสนธิสัญญาสิทธิสภาพนอกอาณาเขตที่ผูกพันมาตั้งแต่รัชกาลที่ 4 และ 5 [p.47]",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"หลังสงครามโลกครั้งที่ 1 สยามได้เป็นสมาชิกริเริ่มขององค์กรใด",choices:["กลุ่มไตรภาคี", "สันนิบาตชาติ", "สหประชาชาติ", "อาเซียน"],ans:1,why:"สันนิบาตชาติ [p.47] สหประชาชาติตั้งหลังสงครามโลกครั้งที่ 2 และไทยเข้าเป็นลำดับที่ 55 ไม่ใช่สมาชิกริเริ่ม",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"ก่อนสงครามโลกครั้งที่ 1 ธงชาติสยามมีลักษณะอย่างไร",choices:["จักรสีขาวบนพื้นแดง", "แถบขาวสลับแดง", "ช้างเผือกบนพื้นแดง", "แถบแดง ขาว น้ำเงิน"],ans:2,why:"ธงชาติเป็นรูปช้างเผือกบนพื้นแดง [p.46] แถบขาวสลับแดงคือธงที่ใช้ค้าขาย",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"รัชกาลที่ 6 ทรงเพิ่มแถบสีใดลงในธงจนกลายเป็นธงไตรรงค์",choices:["แดง", "น้ำเงิน", "เหลือง", "ขาว"],ans:1,why:"เพิ่มแถบสีน้ำเงิน [p.46] สีแดงกับขาวมีอยู่ในธงเดิมแล้ว",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"สาเหตุที่เปลี่ยนธงชาติเป็นธงไตรรงค์คือข้อใด",choices:["แสดงชัยชนะเหนือกองทัพฝรั่งเศส", "แสดงความเสียใจต่อทหารที่เสียชีวิต", "แสดงความเป็นหนึ่งเดียวกับฝ่ายสัมพันธมิตร", "แสดงการเป็นสมาชิกสันนิบาตชาติ"],ans:2,why:"ธงชาติอังกฤษ ฝรั่งเศส และสหรัฐฯ มีสีแดง ขาว น้ำเงินทั้งหมด สยามจึงเพิ่มสีน้ำเงินให้เป็นหนึ่งเดียวกับฝ่ายสัมพันธมิตร [p.46]",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"ธงชาติของประเทศชุดใดเป็นแบบอย่างให้ธงไตรรงค์มีสีแดง ขาว น้ำเงิน",choices:["อังกฤษ เยอรมนี สหรัฐอเมริกา", "รัสเซีย เยอรมนี ฝรั่งเศส", "อังกฤษ ฝรั่งเศส สหรัฐอเมริกา", "ฝรั่งเศส อิตาลี ญี่ปุ่น"],ans:2,why:"อังกฤษ ฝรั่งเศส และสหรัฐอเมริกา ล้วนมีสีแดง ขาว น้ำเงิน [p.46] เยอรมนีเป็นฝ่ายตรงข้าม จึงเป็นแบบอย่างไม่ได้",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"ธงไตรรงค์ถูกใช้ครั้งแรกในฐานะใด",choices:["ธงประดับในที่ประชุมแวร์ซาย", "ธงชัยเฉลิมพลของกองทหารที่ไปรบ", "ธงประจำเรือสินค้าของสยาม", "ธงประจำโรงเรียนนายร้อย"],ans:1,why:"ใช้ครั้งแรกเป็นธงชัยเฉลิมพลประจำกองทหารที่ไปร่วมรบ ก่อนปรับมาเป็นธงชาติ [p.46]",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"ข้อใดเรียงลำดับเหตุการณ์ของสยามได้ถูกต้อง",choices:["วางตัวเป็นกลาง → ส่งทหารอาสา → ประกาศสงคราม → ประชุมที่แวร์ซาย", "วางตัวเป็นกลาง → ประกาศสงคราม → ประชุมที่แวร์ซาย → ส่งทหารอาสา", "วางตัวเป็นกลาง → ประกาศสงคราม → ส่งทหารอาสา → ประชุมที่แวร์ซาย", "ประกาศสงคราม → วางตัวเป็นกลาง → ส่งทหารอาสา → ประชุมที่แวร์ซาย"],ans:2,why:"เป็นกลางก่อน [p.23] ประกาศสงคราม ก.ค. 2460 [p.24] ส่งทหาร มิ.ย. 2461 [p.25] แล้วได้ที่นั่งประชุมหลังสงคราม [p.27]",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"tf",q:"คนสยามในช่วงต้นสงครามโลกครั้งที่ 1 มองชาวเยอรมันเป็นเพื่อนที่ดี",ans:true,why:"ใช่ และมองอังกฤษกับฝรั่งเศสเหมือนศัตรู [p.23] การตัดสินใจเข้ากับสัมพันธมิตรจึงเป็นเรื่องยากในตอนนั้น",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"tf",q:"ทหารอาสาสยามไปถึงฝรั่งเศสหลังจากสงครามสิ้นสุดแล้ว",ans:false,why:"ถึงฝรั่งเศส ก.ค. 2461 ก่อนสงครามจบใน พ.ย. 2461 ราว 4 เดือน [p.25]",topic:"p4",topicName:"④ สยามกับสงคราม"},
+{type:"choice",q:"สนธิสัญญาเบอร์นีย์ทำขึ้นในรัชกาลใด",choices:["รัชกาลที่ 2", "รัชกาลที่ 4", "รัชกาลที่ 5", "รัชกาลที่ 3"],ans:3,why:"รัชกาลที่ 3 พ.ศ. 2369 [p.29] รัชกาลที่ 2 เป็นสมัยที่จอห์น ครอว์ฟอร์ดมาเจรจาแต่ไม่สำเร็จ",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญาเบอร์นีย์มีความสำคัญอย่างไร",choices:["เป็นฉบับที่ทำให้สยามเสียมณฑลบูรพา", "เป็นฉบับที่ยกเลิกสิทธิสภาพนอกอาณาเขต", "เป็นฉบับที่ทำให้สยามเข้าร่วมสงครามโลก", "เป็นฉบับแรกที่ทำกับตะวันตกในสมัยรัตนโกสินทร์"],ans:3,why:"เป็นสัญญาพระราชไมตรี-พาณิชย์ฉบับแรกที่สยามทำกับประเทศตะวันตกในสมัยต้นรัตนโกสินทร์ [p.30]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"ตามสนธิสัญญาเบอร์นีย์ ชาวอังกฤษที่ทำผิดในสยามต้องถูกตัดสินอย่างไร",choices:["ให้กงสุลอังกฤษเป็นผู้ตัดสิน", "ตัดสินตามกฎหมายสยาม", "ส่งกลับไปขึ้นศาลที่อินเดีย", "ตัดสินตามกฎหมายอังกฤษ"],ans:1,why:"เบอร์นีย์ยังให้ใช้กฎหมายสยาม [p.30] สิทธิใช้กฎหมายอังกฤษเพิ่งมาในเบาว์ริง [p.33] เป็นจุดที่ออกหลอกบ่อย",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญาเบอร์นีย์กำหนดให้เก็บภาษีจากพ่อค้าอังกฤษอย่างไร",choices:["ตามความกว้างของปากเรือ", "ตามจำนวนลูกเรือ", "ตามน้ำหนักของสินค้า", "ร้อยละ 3 ของราคาสินค้า"],ans:0,why:"เก็บตามความกว้างของปากเรือ [p.32] ร้อยละ 3 เป็นของเบาว์ริงและมงติญี",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สินค้าใดที่สนธิสัญญาเบอร์นีย์ห้ามนำออกนอกสยาม",choices:["ข้าว", "น้ำตาล", "ไม้สัก", "เครื่องเทศ"],ans:0,why:"ห้ามนำข้าวสารหรือข้าวเปลือกออกนอกประเทศ [p.31] สินค้าอื่นนอกจากข้าวและอาวุธซื้อขายได้เสรี",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"ใครเป็นผู้แทนอังกฤษในการทำสนธิสัญญากับสยามสมัยรัชกาลที่ 3",choices:["ชาร์ล เดอ มงติญี", "จอห์น ครอว์ฟอร์ด", "เฮนรี เบอร์นีย์", "จอห์น เบาว์ริง"],ans:2,why:"ร้อยเอกเฮนรี เบอร์นีย์ [p.29] ครอว์ฟอร์ดมาสมัยรัชกาลที่ 2 แต่ไม่สำเร็จ เบาว์ริงมาสมัยรัชกาลที่ 4 ส่วนมงติญีเป็นคนฝรั่งเศส",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สาเหตุที่ทำให้อังกฤษต้องการทำสนธิสัญญาเบาว์ริงคือข้อใด",choices:["สยามเข้าร่วมกับเยอรมนี", "สยามขึ้นภาษีเป็นร้อยละ 30", "สยามกลับมาผูกขาดการค้า", "สยามยกดินแดนให้ฝรั่งเศส"],ans:2,why:"ปลายรัชกาลที่ 3 สยามกลับมาใช้นโยบายผูกขาด ถือว่าละเมิดสนธิสัญญาเบอร์นีย์ อังกฤษไม่พอใจจึงมาเจรจาใหม่ [p.32]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญาเบาว์ริงลงนามในรัชกาลใด",choices:["รัชกาลที่ 6", "รัชกาลที่ 3", "รัชกาลที่ 4", "รัชกาลที่ 5"],ans:2,why:"รัชกาลที่ 4 วันที่ 18 เมษายน 2398 [p.33]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญาเบาว์ริงกำหนดให้สยามเก็บภาษีได้ไม่เกินเท่าใด",choices:["ร้อยละ 10", "ร้อยละ 8", "ร้อยละ 5", "ร้อยละ 3"],ans:3,why:"ไม่เกินร้อยละ 3 และห้ามเก็บซ้ำซ้อน [p.33]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"ข้อใดเป็นสาระสำคัญของสนธิสัญญาเบาว์ริง",choices:["เปิดการค้าเสรีและให้สิทธิสภาพนอกอาณาเขต", "แลกมณฑลบูรพากับเมืองตราดและด่านซ้าย", "ห้ามพ่อค้าต่างชาติเข้ามาในกรุงเทพฯ", "ให้ฝรั่งเศสซื้อที่ดินรอบกรุงเทพฯ"],ans:0,why:"เบาว์ริงเน้นการค้าเสรี ภาษีไม่เกินร้อยละ 3 และสิทธิสภาพนอกอาณาเขต [p.33] แลกดินแดนคือ ร.ศ. 125 ซื้อที่ดินคือมงติญี",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สิทธิสภาพนอกอาณาเขตที่อังกฤษได้จากสนธิสัญญาเบาว์ริงหมายถึงข้อใด",choices:["ให้อังกฤษตั้งกองทัพถาวรในกรุงเทพฯ", "ใช้เงินปอนด์แทนเงินบาทในการค้าขาย", "ให้อังกฤษปกครองดินแดนชายฝั่งของสยาม", "ใช้กฎหมายอังกฤษกับคนในบังคับอังกฤษในสยาม"],ans:3,why:"คนในบังคับอังกฤษอยู่ในสยามแต่ใช้กฎหมายอังกฤษ [p.33] ไม่ได้แปลว่าอังกฤษได้ดินแดน",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"ผลของสนธิสัญญาเบาว์ริงต่อการค้าของรัฐบาลสยามคือข้อใด",choices:["การเก็บภาษีทุกชนิดถูกยกเลิก", "การค้ากับจีนและญี่ปุ่นต้องหยุด", "การส่งออกไปยุโรปถูกสั่งห้าม", "การผูกขาดสินค้าของรัฐสิ้นสุดลง"],ans:3,why:"การผูกขาดสินค้าของรัฐบาลสิ้นสุดลง รัฐจึงหารายได้จากภาษีอากรในประเทศแทน [p.35] ส่วนการค้ากลับขยายไปถึงยุโรปและออสเตรเลีย [p.34]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญามงติญีเป็นสนธิสัญญาระหว่างสยามกับประเทศใด",choices:["อังกฤษ", "เยอรมนี", "สหรัฐอเมริกา", "ฝรั่งเศส"],ans:3,why:"ทำกับจักรวรรดิฝรั่งเศสสมัยจักรพรรดินโปเลียนที่ 3 [p.37]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"หลักการที่มงติญีใช้เจรจากับสยามคือข้อใด",choices:["สองประเทศต้องลดภาษีให้กันเท่า ๆ กัน", "สยามเสียอะไร ฝรั่งเศสต้องชดใช้คืนให้ครบ", "ใครมาก่อน คนนั้นได้สิทธิการค้ามากที่สุด", "อังกฤษได้อะไร ฝรั่งเศสต้องได้เท่ากันหรือมากกว่า"],ans:3,why:"มงติญียึดหลักว่าอังกฤษได้อะไร ฝรั่งเศสต้องได้เท่ากับหรือมากกว่า [p.38] เนื้อหาจึงคล้ายเบาว์ริงมาก",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญามงติญีให้ชาวฝรั่งเศสซื้อที่ดินได้ในขอบเขตใด",choices:["เฉพาะในเมืองปากน้ำ", "เฉพาะริมแม่น้ำเจ้าพระยา", "รัศมี 20 กิโลเมตรรอบกรุงเทพฯ", "รัศมี 6 กิโลเมตรรอบกรุงเทพฯ"],ans:3,why:"ในรัศมี 6 กิโลเมตรรอบกรุงเทพฯ และต้องใช้ประโยชน์ภายใน 3 ปี [p.40] ปากน้ำคือที่จอดเรือรบ [p.41]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญามงติญีให้สิทธิแก่บาทหลวงฝรั่งเศสอย่างไร",choices:["สอนศาสนา สร้างโบสถ์และโรงเรียนได้", "เก็บภาษีจากชาวสยามที่นับถือคริสต์ได้", "ได้รับยกเว้นไม่ต้องทำตามกฎหมายสยาม", "ตัดสินคดีความของชาวสยามได้"],ans:0,why:"มีเสรีภาพเทศน์สั่งสอน สร้างโบสถ์และโรงเรียน แต่ต้องสอดคล้องกับกฎหมายสยาม [p.39]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญาสยาม-ฝรั่งเศส ร.ศ. 125 เกี่ยวข้องกับเรื่องใดเป็นหลัก",choices:["การลดภาษีสินค้า", "การห้ามส่งออกข้าว", "การเผยแผ่ศาสนา", "การแลกเปลี่ยนดินแดน"],ans:3,why:"เป็นช่วงที่สยามเผชิญหน้ากับฝรั่งเศสเรื่องดินแดน จึงแลกดินแดนกัน [p.43]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"ตามสนธิสัญญา ร.ศ. 125 สยามยกดินแดนใดให้ฝรั่งเศส",choices:["ด่านซ้าย ตราด เกาะกูด", "พระตะบอง เสียมราฐ ศรีโสภณ", "เชียงตุง เมืองพาน ปะลิส", "ไทรบุรี กลันตัน ตรังกานู"],ans:1,why:"สยามยกมณฑลบูรพา คือ พระตะบอง เสียมราฐ ศรีโสภณ [p.43–44] ชุดด่านซ้าย ตราด เกาะกูดคือสิ่งที่สยามได้ ส่วนไทรบุรีกับเชียงตุงเป็นเรื่องสงครามโลกครั้งที่ 2",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"ตามสนธิสัญญา ร.ศ. 125 สยามได้ดินแดนใดจากฝรั่งเศส",choices:["ด่านซ้าย เสียมราฐ ตราด", "ด่านซ้าย ตราด เกาะกูด", "พระตะบอง เสียมราฐ ศรีโสภณ", "ไทรบุรี ปะลิส เกาะกูด"],ans:1,why:"ได้ด่านซ้าย ตราด และเกาะใต้แหลมสิงห์ลงไปจนถึงเกาะกูด [p.43, 45]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญา ร.ศ. 125 ใช้ยืนยันสิทธิของสยามเหนือเกาะใด",choices:["เกาะสมุย", "เกาะพะงัน", "เกาะลันตา", "เกาะกูด"],ans:3,why:"เอกสารระบุว่ายืนยันสิทธิของสยามเหนือเกาะกูด [p.43]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญาสยาม-ฝรั่งเศส ร.ศ. 125 ทำขึ้นในรัชกาลใด",choices:["รัชกาลที่ 3", "รัชกาลที่ 4", "รัชกาลที่ 6", "รัชกาลที่ 5"],ans:3,why:"รัชกาลที่ 5 โปรดเกล้าฯ ให้กรมพระยาเทวะวงศ์วโรปการลงนามฝ่ายสยาม [p.44] มงติญีทำกับฝรั่งเศสเหมือนกันแต่อยู่รัชกาลที่ 4",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สิทธิสภาพนอกอาณาเขตปรากฏครั้งแรกในสนธิสัญญาใด",choices:["มงติญี", "แวร์ซาย", "เบอร์นีย์", "เบาว์ริง"],ans:3,why:"เริ่มที่เบาว์ริง [p.33] เบอร์นีย์ยังใช้กฎหมายสยาม [p.30] มงติญีมาทีหลังและให้ฝรั่งเศสได้สิทธิคล้ายกัน [p.39]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"ข้อใดเรียงลำดับการทำสนธิสัญญาของสยามจากก่อนไปหลังได้ถูกต้อง",choices:["มงติญี → ร.ศ. 125 → เบอร์นีย์ → เบาว์ริง", "เบาว์ริง → เบอร์นีย์ → มงติญี → ร.ศ. 125", "เบอร์นีย์ → เบาว์ริง → มงติญี → ร.ศ. 125", "เบอร์นีย์ → มงติญี → เบาว์ริง → ร.ศ. 125"],ans:2,why:"เบอร์นีย์ ร.3 เบาว์ริง ร.4 มงติญีหลังเบาว์ริงไม่นาน และ ร.ศ. 125 สมัย ร.5 [p.29, 33, 37, 44]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"ข้อใดจับคู่สนธิสัญญากับประเทศคู่สัญญาได้ถูกต้อง",choices:["ร.ศ. 125 กับ เยอรมนี", "เบอร์นีย์ กับ อังกฤษ", "มงติญี กับ อังกฤษ", "เบาว์ริง กับ ฝรั่งเศส"],ans:1,why:"สองฉบับแรก (เบอร์นีย์ เบาว์ริง) ทำกับอังกฤษ สองฉบับหลัง (มงติญี ร.ศ. 125) ทำกับฝรั่งเศส",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"choice",q:"สนธิสัญญาคู่ใดเก็บภาษีสินค้าในอัตราที่เกี่ยวกับร้อยละ 3 เหมือนกัน",choices:["มงติญี และ ร.ศ. 125", "เบอร์นีย์ และ เบาว์ริง", "เบาว์ริง และ มงติญี", "เบอร์นีย์ และ มงติญี"],ans:2,why:"เบาว์ริงไม่เกินร้อยละ 3 [p.33] มงติญีตายตัวร้อยละ 3 [p.41] ส่วนเบอร์นีย์เก็บตามความกว้างปากเรือ [p.32]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"tf",q:"สนธิสัญญาเบอร์นีย์ทำให้คนอังกฤษไม่ต้องอยู่ใต้กฎหมายสยาม",ans:false,why:"เบอร์นีย์ให้คนอังกฤษทำตามกฎหมายและธรรมเนียมสยาม [p.30] เบาว์ริงต่างหากที่ให้ใช้กฎหมายอังกฤษ [p.33]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"tf",q:"หลังสนธิสัญญาเบาว์ริง กรุงเทพฯ กลายเป็นศูนย์กลางการค้าของภูมิภาค",ans:true,why:"กรุงเทพฯ เป็นศูนย์กลางการค้าต่างประเทศของเอเชียตะวันออกเฉียงใต้และทะเลจีนใต้ [p.34]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"},
+{type:"tf",q:"สนธิสัญญา ร.ศ. 125 ทำให้สยามได้มณฑลบูรพาคืนจากฝรั่งเศส",ans:false,why:"กลับกัน สยามเป็นฝ่ายยกมณฑลบูรพาให้ฝรั่งเศส แล้วได้ด่านซ้าย ตราด เกาะกูด [p.43]",topic:"p5",topicName:"⑤ สนธิสัญญา 4 ฉบับ"}
+];
+(function(){
+var D=document;
+var $=function(s){return D.querySelector(s);};
+var $$=function(s){return [].slice.call(D.querySelectorAll(s));};
+var rnd=function(n){return Math.floor(Math.random()*n);};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+/* ⚠️ ค้นเฉพาะในกล่องของตัวเอง — หน้านี้มี .fb/.opt หลายชุด (ฝึกทีละข้อ + ชุดข้อสอบ)
+   ถ้าใช้ document.querySelector เฉย ๆ เฉลยจะไปโผล่ผิดกล่อง */
+var q1=function(s){return D.getElementById('quizbox').querySelector(s);};
+var qA=function(s){return [].slice.call(D.getElementById('quizbox').querySelectorAll(s));};
+
+/* ---------- แท็บ ---------- */
+$$('.tab').forEach(function(t){
+  t.onclick=function(){
+    $$('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+    var k=t.getAttribute('data-t');
+    $$('section[data-t]').forEach(function(s){ s.hidden = s.getAttribute('data-t')!==k; });
+    $('#findbar').style.display = (k==='quiz') ? 'none' : '';
+    $('#q').value=''; doFind();
+    window.scrollTo({top:Math.max(0,$('.tabs').offsetTop-4),behavior:'smooth'});
+  };
+});
+
+/* ---------- ค้นหาในหัวข้อ ---------- */
+function doFind(){
+  var kw=$('#q').value.trim().toLowerCase();
+  var sec=$$('section[data-t]').filter(function(s){return !s.hidden;})[0];
+  if(!sec||sec.getAttribute('data-t')==='quiz'){ $('#cnt').textContent=''; return; }
+  var blocks=[].slice.call(sec.children), hit=0;
+  blocks.forEach(function(b){
+    var ok=!kw||(b.textContent||'').toLowerCase().indexOf(kw)>-1;
+    b.hidden=!ok; if(ok&&kw) hit++;
+  });
+  $('#cnt').textContent = kw ? (hit+' ย่อหน้า') : '';
+}
+$('#q').oninput=doFind;
+
+/* ---------- คลังข้อสอบ ---------- */
+var TOPICS={};
+QUESTIONS.forEach(function(q){ TOPICS[q.topic]=q.topicName; });
+var sel=$('#topicsel');
+Object.keys(TOPICS).forEach(function(k){
+  var o=D.createElement('option'); o.value=k;
+  o.textContent=TOPICS[k]+' ('+QUESTIONS.filter(function(q){return q.topic===k;}).length+')';
+  sel.appendChild(o);
+});
+function pool(){
+  var t=sel.value;
+  return t==='all'?QUESTIONS.slice():QUESTIONS.filter(function(q){return q.topic===t;});
+}
+function optsOf(q){ return q.type==='tf' ? ['ถูก','ผิด'] : q.choices.slice(); }
+function ansOf(q){ return q.type==='tf' ? (q.ans?'ถูก':'ผิด') : q.choices[q.ans]; }
+
+/* ---------- สลับโหมด ---------- */
+var mode='drill';
+function setMode(m){
+  mode=m;
+  $('#m-drill').setAttribute('aria-pressed', m==='drill');
+  $('#m-exam').setAttribute('aria-pressed', m==='exam');
+  $('#drillwrap').hidden = m!=='drill';
+  $('#examwrap').hidden  = m!=='exam';
+}
+$('#m-drill').onclick=function(){setMode('drill');};
+$('#m-exam').onclick=function(){setMode('exam');};
+sel.onchange=function(){ if(mode==='drill') newQ(); };
+
+/* ================= โหมดฝึกทีละข้อ ================= */
+var KEY='history-1-1-32282-examkit-stats';
+var stats=(function(){try{return JSON.parse(localStorage.getItem(KEY))||null;}catch(e){return null;}})();
+if(!stats||!stats.t) stats={n:0,ok:0,streak:0,best:0,t:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(stats));}catch(e){}}
+function paint(){
+  $('#s-no').textContent=stats.n; $('#s-streak').textContent=stats.streak;
+  $('#s-best').textContent=stats.best;
+  $('#s-acc').textContent=stats.n?Math.round(stats.ok/stats.n*100)+'%':'–';
+}
+var cur=null, answered=false, curOpts=null;
+function newQ(){
+  var p=pool(); if(!p.length){ $('#quizbox').innerHTML='<div class="card">ไม่มีข้อสอบในหัวข้อนี้</div>'; return; }
+  cur=p[rnd(p.length)]; answered=false; curOpts=shuffle(optsOf(cur));
+  $('#result').innerHTML='';
+  var h='<div class="q"><div class="qhead"><span class="qtopic">'+cur.topicName+(cur.old?' · Quiz ในชั้น':'')+'</span>'+
+        '<span>ข้อที่ '+(stats.n+1)+'</span></div><div class="qtext">'+cur.q+'</div><div class="opts">'+
+        curOpts.map(function(x){return '<button class="opt" data-v="'+String(x).replace(/"/g,'&quot;')+'">'+x+'</button>';}).join('')+
+        '</div><div class="fb"></div></div>';
+  $('#quizbox').innerHTML=h;
+  $('#b-next').disabled=true; $('#b-hint').style.display='';
+}
+function grade(val){
+  if(answered) return; answered=true;
+  try{ gradeCore(val); }
+  finally{ $('#b-next').disabled=false; $('#b-hint').style.display='none'; }
+}
+function gradeCore(val){
+  var right=ansOf(cur), ok=(val===right);
+  qA('.opt').forEach(function(b){
+    var v=b.getAttribute('data-v');
+    /* ⚠️ ห้าม classList.add('') เด็ดขาด — โยน SyntaxError แล้วโค้ดตายกลางคัน */
+    var cls = (v===right)?'right':((v===val)?'wrong':'');
+    if(cls) b.classList.add(cls);
+    b.disabled=true;
+  });
+  stats.n++; if(ok){stats.ok++;stats.streak++;if(stats.streak>stats.best)stats.best=stats.streak;} else stats.streak=0;
+  var t=stats.t[cur.topic]||(stats.t[cur.topic]={n:0,ok:0}); t.n++; if(ok)t.ok++;
+  save(); paint();
+  var fb=q1('.fb');
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'✓ ถูกต้อง!':'✗ ยังไม่ใช่ — เฉลย: <b>'+right+'</b>')+'<div class="why">'+cur.why+'</div>';
+}
+D.getElementById('quizbox').addEventListener('click',function(e){
+  var b=e.target.closest('.opt');
+  if(b&&!b.disabled) grade(b.getAttribute('data-v'));
+});
+$('#b-next').onclick=newQ;
+$('#b-reset').onclick=function(){
+  if(!confirm('ล้างสถิติทั้งหมด?')) return;
+  stats={n:0,ok:0,streak:0,best:0,t:{}}; save(); paint(); $('#result').innerHTML=''; newQ();
+};
+$('#b-end').onclick=function(){
+  var rows=Object.keys(TOPICS).map(function(k){
+    var t=stats.t[k]||{n:0,ok:0};
+    return {name:TOPICS[k],n:t.n,ok:t.ok,p:t.n?t.ok/t.n:-1};
+  }).sort(function(a,b){return (a.p<0?2:a.p)-(b.p<0?2:b.p);});
+  var done=rows.filter(function(r){return r.n>0;});
+  var h='<h2>ผลรวม — เรียงจากบทที่อ่อนที่สุด</h2>';
+  if(!done.length){ h+='<div class="card">ยังไม่ได้ทำข้อไหนเลย</div>'; }
+  else{
+    h+='<div class="card">';
+    rows.forEach(function(r){
+      if(r.n===0){ h+='<div class="rrow"><div class="t"><span>'+r.name+'</span><span>ยังไม่ได้ทำ</span></div></div>'; return; }
+      var p=Math.round(r.p*100), c=p>=80?'var(--good)':p>=50?'var(--gd)':'var(--wrong)';
+      h+='<div class="rrow"><div class="t"><span>'+r.name+'</span><span><b>'+r.ok+'/'+r.n+'</b> ('+p+'%)</span></div>'+
+         '<div class="bar2"><i style="width:'+p+'%;background-image:linear-gradient('+c+','+c+')"></i></div></div>';
+    });
+    h+='</div><div class="verdict">ทำไป <b>'+stats.n+'</b> ข้อ ถูก <b>'+stats.ok+'</b> ('+
+       Math.round(stats.ok/stats.n*100)+'%)<br>ควรกลับไปอ่าน <b>'+done[0].name+'</b> ('+done[0].ok+'/'+done[0].n+') ก่อน</div>';
+  }
+  $('#result').innerHTML=h;
+};
+
+/* ================= โหมดชุดข้อสอบ ================= */
+var exam=null;
+var eb=function(){return D.getElementById('exambox');};
+function buildExam(n){
+  var p=shuffle(pool());
+  exam={qs:(n>0?p.slice(0,n):p).map(function(q){return {q:q,opts:shuffle(optsOf(q))};}),done:false};
+  $('#examsetup').hidden=true; $('#exambar').hidden=false; $('#exambtns').hidden=false;
+  eb().innerHTML=exam.qs.map(function(it,i){
+    return '<div class="q" data-q="'+i+'"><div class="qhead"><span class="qtopic">'+it.q.topicName+(it.q.old?' · Quiz ในชั้น':'')+'</span>'+
+      '<span>ข้อ '+(i+1)+' / '+exam.qs.length+'</span></div><div class="qtext">'+it.q.q+'</div><div class="opts">'+
+      it.opts.map(function(x){return '<button class="opt" data-i="'+i+'" data-v="'+String(x).replace(/"/g,'&quot;')+'">'+x+'</button>';}).join('')+
+      '</div><div class="fb"></div></div>';
+  }).join('');
+  $('#examresult').innerHTML=''; $('#e-total').textContent=exam.qs.length; prog();
+}
+function answered_(){ return eb().querySelectorAll('.opt.sel').length; }
+function prog(){
+  if(!exam||exam.done) return;
+  var a=answered_(), n=exam.qs.length;
+  $('#e-done').textContent=a; $('#e-left').textContent=n-a;
+  $('#e-prog').style.width=Math.round(a/n*100)+'%';
+}
+eb().addEventListener('click',function(e){
+  if(!exam||exam.done) return;
+  var b=e.target.closest('.opt'); if(!b||b.disabled) return;
+  var i=b.getAttribute('data-i');
+  [].slice.call(eb().querySelectorAll('.opt[data-i="'+i+'"]')).forEach(function(x){x.classList.remove('sel');});
+  b.classList.add('sel'); prog();
+});
+$$('#examsetup [data-len]').forEach(function(b){ b.onclick=function(){ buildExam(+b.getAttribute('data-len')); }; });
+$('#e-new').onclick=function(){
+  if(exam&&!exam.done&&answered_()>0&&!confirm('ทิ้งชุดนี้แล้วเริ่มใหม่?')) return;
+  exam=null; $('#examsetup').hidden=false; $('#exambar').hidden=true; $('#exambtns').hidden=true;
+  eb().innerHTML=''; $('#examresult').innerHTML='';
+};
+$('#e-submit').onclick=function(){
+  if(!exam||exam.done) return;
+  var left=exam.qs.length-answered_();
+  if(left>0&&!confirm('ยังไม่ได้ตอบ '+left+' ข้อ — ส่งเลยไหม? (นับว่าผิด)')) return;
+  exam.done=true;
+  var byT={}, score=0;
+  exam.qs.forEach(function(it,i){
+    var right=ansOf(it.q);
+    var s=eb().querySelector('.opt.sel[data-i="'+i+'"]');
+    var got=s?s.getAttribute('data-v'):null, ok=(got===right);
+    [].slice.call(eb().querySelectorAll('.opt[data-i="'+i+'"]')).forEach(function(x){
+      var v=x.getAttribute('data-v'); x.classList.remove('sel');
+      var cls=(v===right)?'right':((v===got)?'wrong':'');
+      if(cls) x.classList.add(cls);
+      x.disabled=true;
+    });
+    if(ok) score++;
+    var t=byT[it.q.topic]||(byT[it.q.topic]={n:0,ok:0}); t.n++; if(ok)t.ok++;
+    var fb=eb().querySelector('.q[data-q="'+i+'"] .fb');
+    fb.className='fb '+(ok?'ok':'bad');
+    fb.innerHTML=(ok?'✓ ถูก':'✗ ผิด — เฉลย: <b>'+right+'</b>')+'<div class="why">'+it.q.why+'</div>';
+  });
+  var n=exam.qs.length, pc=Math.round(score/n*100);
+  var rows=Object.keys(byT).map(function(k){var t=byT[k];
+    return {name:TOPICS[k],ok:t.ok,n:t.n,p:t.ok/t.n};}).sort(function(a,b){return a.p-b.p;});
+  var h='<h2>ผลสอบ</h2><div class="card"><div style="font-size:1.4rem;font-weight:700;color:var(--strong)">'+
+    score+' / '+n+' <span style="font-size:.95rem;color:var(--mut)">('+pc+'%)</span></div>';
+  rows.forEach(function(r){
+    var p=Math.round(r.p*100), c=p>=80?'var(--good)':p>=50?'var(--gd)':'var(--wrong)';
+    h+='<div class="rrow"><div class="t"><span>'+r.name+'</span><span><b>'+r.ok+'/'+r.n+'</b> ('+p+'%)</span></div>'+
+       '<div class="bar2"><i style="width:'+p+'%;background-image:linear-gradient('+c+','+c+')"></i></div></div>';
+  });
+  h+='</div><div class="verdict">เลื่อนลงไปดูเฉลยรายข้อได้เลย'+
+     (rows.length?'<br>บทที่ควรทบทวนก่อนคือ <b>'+rows[0].name+'</b> ('+rows[0].ok+'/'+rows[0].n+')':'')+'</div>';
+  $('#examresult').innerHTML=h;
+  $('#examresult').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+paint(); newQ(); $('#findbar').style.display='';
+})();
+</script>
+<!--KIT-UI v5.1 | แหล่งจริง: _kit/ui-controls.js — อย่าแก้ตรงนี้ ให้แก้ไฟล์นั้นแล้วรัน _kit/apply-ui.ps1-->
+<script>
+/* =============================================================================
+   _kit/ui-controls.js  —  KIT UI  v1.0
+   แถบเครื่องมือกลางของ widget ทุกตัวในวอลต์
+     🌙/☀️  โหมดมืด / สว่าง   (จำค่าไว้ใน localStorage)
+     A- / A+ ปรับขนาดตัวหนังสือ 5 ระดับ (จำค่าไว้)
+     ✏️  ที่ทด — เขียนด้วยปากกา/สไตลัส แบบ GoodNotes (หลายหน้า, undo, เซฟอัตโนมัติ)
+     🧮  เครื่องคิดเลขวิทยาศาสตร์ (parser จริง ไม่ใช้ eval)
+
+   ── วิธีใช้ ────────────────────────────────────────────────────────────────
+   ห้ามแก้โค้ดนี้ในไฟล์ widget!  แก้ที่ไฟล์นี้ไฟล์เดียว แล้วสั่ง:
+       pwsh -File _kit/apply-ui.ps1
+   สคริปต์จะฝัง/อัปเดตบล็อก KIT-UI (คั่นด้วย HTML comment) ในทุก widget ให้เอง
+   (ฝังแบบ inline เพื่อให้ยังเป็น "ไฟล์เดียวจบ" ส่งเพื่อนทางไลน์/เปิดออฟไลน์ได้)
+
+   !! ห้ามพิมพ์ลำดับอักขระเปิด-HTML-comment หรือ ปิด-script-tag ลงในไฟล์นี้เด็ดขาด
+      เพราะจะทำให้ตัวแยกวิเคราะห์ HTML หลุดออกจากบล็อก script แล้วหน้าเว็บพัง
+
+   ── เปิด/ปิดเครื่องมือรายไฟล์ ─────────────────────────────────────────────
+   ใส่แอตทริบิวต์ที่ tag body:  data-tools="pen,calc"  = บังคับเปิด
+                              data-tools="none"      = ปิดทั้งคู่ (เหลือธีม+ขนาดอักษร)
+   ไม่ใส่เลย = เปิดอัตโนมัติเมื่อ data-subject เป็น math / physics / chem
+              หรือไฟล์อยู่ในโฟลเดอร์ Physics / Math / Chemist
+   ============================================================================= */
+(function(){
+if(window.__KITUI__) return; window.__KITUI__='5.1';   /* ⚠️ เลขนี้ถูกใช้เป็น ?v= ของ ask-panel/feedback/tour ด้วย
+   -> แก้ไฟล์ลูกเมื่อไร **ต้องขยับเลขนี้ทุกครั้ง** ไม่งั้นเบราว์เซอร์เสิร์ฟของเก่าจากแคช */   /* 3.8 = เลื่อนปุ่ม "ข้อต่อไป" ที่เพิ่งโผล่มาให้เห็น (เพื่อนกดตอบแล้วนึกว่าเว็บค้าง) */   /* 3.7 = ปุ่มถาม AI เปิดเป็น "แผงข้าง" ไม่เด้งออกจากหน้า (site/ask-panel.js) · 3.6 = แถบพื้นหลังใต้ปุ่มลอย (กันเนื้อหาไหลผ่านช่องเหนือแท็บ) · 3.5 = tour.js · 3.4 = feedback.js */   /* เดิม 3.3 = ส่ง ?from= ไปด้วย ปุ่มกลับในหน้าถามจะได้กลับหน้าเดิม ไม่ใช่หน้ารวม · 3.2 = ปุ่ม 🔎 ถาม AI · 3.1 = ขยายปุ่มกลับ */
+
+/* ---------- helper ---------- */
+const D=document, R=D.documentElement;
+const get=k=>{try{return localStorage.getItem('kitui-'+k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem('kitui-'+k,v)}catch(e){}};
+const el=(t,c,h)=>{const e=D.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+
+/* =============================================================================
+   1) สไตล์: โทเคนโหมดมืด + หน้าตาแถบเครื่องมือ/แผง
+   ============================================================================= */
+const CSS=`
+/* ===== DARK TOKENS (คู่กับ _kit/design-tokens.css) ===== */
+:root[data-theme="dark"]{
+  --bg:#0f172a;--ink:#e5e9f0;--muted:#94a3b8;--line:#334155;--card:#1b2536;--soft:#151e2e;
+  --shadow:0 1px 4px rgba(0,0,0,.45);--ok:#34d399;--bad:#f87171;
+  --warn-bg:#33230f;--warn-bd:#f97316;--tip-bg:#0f2b22;--tip-bd:#10b981;
+  --info-bg:#132840;--info-bd:#60a5fa;--steps-bg:#2a2410;--steps-bd:#a16207;--steps-dash:#4d4218;
+  --hot-bg:#45191c;--hot-ink:#fca5a5;--badge-bg:#3c3512;--badge-ink:#fde68a;
+}
+:root[data-theme="dark"] body{--accent:#818cf8;--accent-head:#c7d2fe;--accent-ink:#a5b4fc;--accent-soft:#1e1b4b;--accent-bd:#3f3a8f;--accent-chip:#2b2870;--accent-ghost:#4f46e5;--bg:#0f172a}
+:root[data-theme="dark"] body[data-subject="physics"]{--accent:#818cf8;--accent-head:#c7d2fe;--accent-ink:#a5b4fc;--accent-soft:#1e1b4b;--accent-bd:#3f3a8f;--accent-chip:#2b2870;--accent-ghost:#4f46e5;--bg:#0f1220}
+:root[data-theme="dark"] body[data-subject="bio"]{--accent:#4ade80;--accent-head:#bbf7d0;--accent-ink:#86efac;--accent-soft:#0f2a1a;--accent-bd:#256b41;--accent-chip:#14532d;--accent-ghost:#15803d;--bg:#0d1912}
+:root[data-theme="dark"] body[data-subject="chem"]{--accent:#fb923c;--accent-head:#fed7aa;--accent-ink:#fdba74;--accent-soft:#2b1a0c;--accent-bd:#8a3d12;--accent-chip:#6d2c10;--accent-ghost:#c2410c;--bg:#1a130c}
+:root[data-theme="dark"] body[data-subject="christ"]{--accent:#a78bfa;--accent-head:#ddd6fe;--accent-ink:#c4b5fd;--accent-soft:#241a3d;--accent-bd:#5b21b6;--accent-chip:#4c1d95;--accent-ghost:#6d28d9;--bg:#16121f}
+:root[data-theme="dark"] body[data-subject="islam"]{--accent:#2dd4bf;--accent-head:#99f6e4;--accent-ink:#5eead4;--accent-soft:#0d2b28;--accent-bd:#12615a;--accent-chip:#134e4a;--accent-ghost:#0f766e;--bg:#0c1917}
+:root[data-theme="dark"] body[data-subject="history"]{--accent:#fbbf24;--accent-head:#fde68a;--accent-ink:#fcd34d;--accent-soft:#2a1f0a;--accent-bd:#8a4b0c;--accent-chip:#6d3a0a;--accent-ghost:#b45309;--bg:#191509}
+:root[data-theme="dark"] body[data-subject="math"]{--accent:#38bdf8;--accent-head:#bae6fd;--accent-ink:#7dd3fc;--accent-soft:#0c2434;--accent-bd:#0b5a80;--accent-chip:#0c4a6e;--accent-ghost:#0369a1;--bg:#0b1620}
+:root[data-theme="dark"] body[data-subject="eng"]{--accent:#f472b6;--accent-head:#fbcfe8;--accent-ink:#f9a8d4;--accent-soft:#2e1122;--accent-bd:#8d1748;--accent-chip:#731839;--accent-ghost:#be185d;--bg:#1c0f16}
+:root[data-theme="dark"] body[data-subject="thai"]{--accent:#f87171;--accent-head:#fecaca;--accent-ink:#fca5a5;--accent-soft:#2d1414;--accent-bd:#8d2020;--accent-chip:#7f1d1d;--accent-ghost:#b91c1c;--bg:#1a0f0f}
+:root[data-theme="dark"] body[data-subject="hindu"]{--accent:#facc15;--accent-head:#fef08a;--accent-ink:#fde047;--accent-soft:#2a2408;--accent-bd:#7a6410;--accent-chip:#5c4b0c;--accent-ghost:#a16207;--bg:#191708}
+:root[data-theme="dark"] img,:root[data-theme="dark"] .svg-box{filter:brightness(.92)}
+/* ช่องกรอก/ดรอปดาวน์ที่ widget เก่ากำหนดพื้นขาวตายตัวไว้ */
+:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color])
+{background-color:var(--soft);color:var(--ink);border-color:var(--line)}
+
+/* ===== แถบเครื่องมือลอย ===== */
+#kitui-bar{position:fixed;right:10px;bottom:10px;z-index:99990;display:flex;gap:6px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 7px;
+  box-shadow:0 4px 16px rgba(0,0,0,.18);font-family:var(--font,system-ui);max-width:calc(100vw - 20px)}
+#kitui-bar button{border:0;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;
+  font-size:15px;line-height:1;padding:8px;border-radius:999px;min-width:38px;min-height:38px;display:flex;
+  align-items:center;justify-content:center;font-weight:700}
+#kitui-bar button:hover{background:var(--soft)}
+#kitui-bar button:active{transform:scale(.93)}
+#kitui-bar button.on{background:var(--accent);color:#fff}
+#kitui-bar .kitui-sep{width:1px;height:22px;background:var(--line);flex:0 0 1px}
+#kitui-bar .kitui-fs{font-size:11px;color:var(--muted);min-width:34px;text-align:center;font-weight:700}
+#kitui-bar.hidden > *:not(#kitui-grip):not(#kitui-home){display:none}
+#kitui-grip{font-size:17px}
+
+/* ===== แผงลอย (ที่ทด / เครื่องคิดเลข) ===== */
+.kitui-sheet{position:fixed;left:0;right:0;bottom:0;z-index:99991;background:var(--card);
+  border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 26px rgba(0,0,0,.22);
+  display:none;flex-direction:column;font-family:var(--font,system-ui);color:var(--ink);
+  height:52vh;max-height:92vh;min-height:180px}
+.kitui-sheet.open{display:flex}
+.kitui-sheet.full{height:100vh;border-radius:0}
+.kitui-head{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);
+  flex-wrap:wrap;touch-action:none;cursor:ns-resize}
+.kitui-head b{font-size:.9rem;color:var(--accent-ink);margin-right:2px;white-space:nowrap}
+.kitui-head button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;
+  padding:6px 9px;font-size:.82rem;cursor:pointer;font-family:inherit;min-height:34px;font-weight:600}
+.kitui-head button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kitui-head .kitui-spacer{flex:1}
+.kitui-sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;min-height:0}
+.kitui-sw.on{border-color:var(--ink);transform:scale(1.12)}
+.kitui-padwrap{flex:1;position:relative;overflow:hidden;background:var(--soft)}
+.kitui-padwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+:root[data-theme="dark"] .kitui-padwrap{background:#0c1220}
+
+/* ===== เครื่องคิดเลข ===== */
+#kitui-calc{height:auto;max-height:90vh}
+.kitui-disp{padding:8px 12px;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);
+  border-bottom:1px solid var(--line)}
+.kitui-disp .ex{font-size:.95rem;color:var(--muted);min-height:1.3em;word-break:break-all}
+.kitui-disp .rs{font-size:1.6rem;font-weight:700;color:var(--accent-ink);word-break:break-all}
+.kitui-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px}
+.kitui-keys button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;
+  font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;min-height:44px;padding:2px}
+.kitui-keys button:active{transform:scale(.95)}
+.kitui-keys button.fn{font-size:.8rem;color:var(--accent-ink)}
+.kitui-keys button.op{background:var(--accent-soft);color:var(--accent-ink)}
+.kitui-keys button.eq{background:var(--accent);color:#fff;grid-row:span 2}
+.kitui-keys button.del{background:var(--hot-bg);color:var(--hot-ink)}
+.kitui-keys button.w3{grid-column:span 3}
+@media(max-width:420px){.kitui-keys button{font-size:.88rem;min-height:40px}.kitui-keys button.fn{font-size:.72rem}}
+@media(min-width:760px){
+  .kitui-sheet{left:auto;right:12px;bottom:12px;width:430px;border-radius:16px;border:1px solid var(--line)}
+  .kitui-sheet.full{left:0;right:0;width:auto;height:100vh;border-radius:0}
+  #kitui-pad{width:560px}
+}
+#kitui-nav{position:fixed;top:8px;left:8px;z-index:99992;display:flex;gap:8px;align-items:center}
+#kitui-ask{border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;
+  padding:0 16px 0 13px;height:44px;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 14px rgba(15,23,42,.22);line-height:1;display:flex;align-items:center;gap:6px;
+  text-decoration:none;white-space:nowrap}
+#kitui-ask .ar{font-size:18px;line-height:1}
+#kitui-ask:active{transform:scale(.95)}
+#kitui-back{display:flex;align-items:center;gap:7px;
+  border:1.5px solid var(--accent-bd,var(--line));background:var(--card);color:var(--ink);
+  border-radius:999px;padding:0 18px 0 14px;height:44px;font-family:inherit;font-size:15.5px;
+  font-weight:700;cursor:pointer;box-shadow:0 3px 14px rgba(15,23,42,.22);line-height:1}
+#kitui-back .ar{font-size:20px;line-height:1;margin-top:-1px}
+#kitui-back{white-space:nowrap}
+#kitui-back:active{transform:scale(.95)}
+#kitui-back:hover{background:var(--soft)}
+/* แท็บเป็น sticky top:0 ถ้าไม่ดันลงมาปุ่มจะทับแท็บแรกจนกดไม่ได้
+   ตัวเลขนี้ผูกกับความสูงปุ่ม (8 บน + 44 ปุ่ม + ระยะห่าง) แก้ความสูงปุ่มต้องแก้ตรงนี้ด้วย */
+body.kitui-hasback .tabs{top:60px}
+body.kitui-hasback .wrap{padding-top:56px}
+/* พื้นหลังทึบใต้ปุ่มลอย — พอดันแท็บ sticky ลงมา 60px จะเกิดช่องว่างเหนือมัน
+   แล้วเนื้อหาที่เลื่อนผ่านช่องนั้นจะโผล่ให้เห็น ดูเหมือนมีแถบลอยซ้อนกันสองชั้น
+   ใช้ element จริงไม่ใช่ body::before เพราะหน้า Unit18 ใช้ ::before ของตัวเองอยู่แล้ว */
+#kitui-topbg{position:fixed;top:0;left:0;right:0;height:60px;background:var(--bg);
+  z-index:99988;pointer-events:none}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   โหมดเรียบง่าย (minimal) — เจ้าของเลือกจากแคนวาสออกแบบ 2026-09-09
+   ---------------------------------------------------------------------------
+   หลัก: ลด "ชั้นของภาพ" ไม่ใช่ลดข้อมูล
+     ① เงาใต้การ์ดออก -> ใช้เส้นขอบบาง ๆ แทน (ไม่งั้นการ์ดจะกลืนพื้นจนหาขอบไม่เจอ)
+     ② พื้นหลังเป็นสีกลางสีเดียวทุกวิชา -> เดิมย้อมคนละเฉด 11 แบบ
+        สีประจำวิชายังอยู่ครบที่ตัวเน้น (หัวข้อ ปุ่ม ป้าย) จึงยังแยกวิชาออก
+   ทำงานทั้งโหมดสว่างและโหมดมืด — ทดสอบวัดค่าความต่างสีแล้วทั้งสองโหมด
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{--shadow:none}
+:root[data-theme="dark"]{--shadow:none}
+
+/* การ์ดต้องมีเส้นขอบแทนเงา ไม่งั้นพื้น #f8fafc กับการ์ด #fff แทบแยกไม่ออก
+   (.card.sh ของหน้า EAP มี specificity สูงกว่า จึงยังคงกรอบหนา 2px ของตัวเองไว้) */
+.card{border:1px solid var(--line)}
+
+/* พื้นหลังสีกลาง — ตัวเลือกนี้ specificity เท่ากับของหน้าเป๊ะ แต่มาทีหลังจึงชนะ */
+body[data-subject]{--bg:#f8fafc}
+:root[data-theme="dark"] body[data-subject]{--bg:#0f172a}
+
+/* ③ สถานะ "ถูกเลือก" — เลิกใช้พื้นทึบสี --accent
+   เดิม: background:var(--accent) + color:#fff
+     โหมดมืดวัดได้ 2.98 (accent เป็นสีอ่อน ขาวทับแล้วจม)
+     โหมดสว่างของวิชาโทนอุ่น (เคมี ส้ม / ประวัติ น้ำตาล / ฮินดู เหลือง) ก็ได้แค่ ~3.0
+   ลองเปลี่ยนตัวหนังสือเป็น --accent-soft แล้ว หน้าเคมีกลับแย่ลงเป็น 1.59
+   -> ใช้คู่ที่ระบบสีออกแบบมาให้ตัดกันจริง: พื้น --accent-chip + ตัวหนังสือ --accent-head
+      พลิกด้านเองทั้งสองโหมด · วัดครบทุกวิชาแล้วต่ำสุด 8.4 · ดูเรียบกว่าพื้นทึบด้วย */
+.tab-btn.active,.seg button.on,.chip.on{
+  background:var(--accent-chip);color:var(--accent-head);border-color:var(--accent)}
+
+/* ④ หัวตาราง — --accent-ink บนพื้น --accent-soft ของวิชาโทนอุ่นได้ 4.27 ไม่ถึงเกณฑ์
+   --accent-head เข้มกว่าอีกขั้น ใช้แล้วผ่านทุกวิชา */
+table.ref th{color:var(--accent-head)}
+
+/* ⑧ วิชาโทนอุ่น (เคมี ส้ม · ประวัติ น้ำตาล · ฮินดู เหลือง · ดนตรี เขียวมะกอก)
+   --accent-ink / --accent บนพื้นอ่อน ยังตกเกณฑ์ในโหมดสว่าง วัดหน้าพอลิเมอร์ 2026-09-30 ได้:
+       .chip 3.96 · .formula 4.27 · .big-val 3.02   (เกณฑ์ 4.5)
+   --accent-head เข้มกว่าอีกขั้น ใช้แล้วผ่านทุกวิชาทั้งสองโหมด (ต่ำสุด 9.0)
+   ⚠️ ใช้ "header .chip" ไม่ใช่ ".chip" เฉย ๆ — ชิปตัวกรองของหน้าแรกไม่ได้อยู่ใน <header>
+      ถ้าเขียนกว้างจะไปเปลี่ยนหน้าแรกด้วยทั้งที่หน้าแรกไม่มีปัญหา */
+header .chip{color:var(--accent-head)}
+.formula{color:var(--accent-head)}
+.big-val{color:var(--accent-head)}
+
+/* ⑤ ปุ่ม — เลิกฝัง #fff บนพื้นสีทึบ (วัดได้ 1.92–3.02 ตกเกณฑ์ทั้งสองโหมด)
+   ปุ่มหลักใช้ head+soft ซึ่งพลิกด้านเอง · ปุ่มถูก/ผิดใช้พื้นอ่อน + ตัวหนังสือ --ink
+   + กรอบสีความหมาย (เครื่องหมาย ✔/✘ บนปุ่มบอกความหมายอยู่แล้ว) */
+.btn{background:var(--accent-head);color:var(--accent-soft)}
+.btn.ghost{background:var(--card);color:var(--accent-ink);border:1.5px solid var(--accent-ghost)}
+.btn.green{background:var(--tip-bg);color:var(--ink);border:1.5px solid var(--tip-bd)}
+.btn.red{background:var(--hot-bg);color:var(--ink);border:1.5px solid var(--bad)}
+
+/* ⑥ เคยลองขยับ --muted ให้เข้มขึ้น (#64748b -> #5f6e85) เพื่อไล่ค่า 4.48 ให้ถึงเกณฑ์
+   **ถอยกลับแล้ว 2026-09-09** — วัดหน้าคณิต (สื่อตัวแปรสุ่มต่อเนื่อง) แล้วแย่ลงเป็น 3.54
+   เพราะหน้ารุ่นเก่าบางหน้าเป็น "ธีมเข้มในตัวเอง" ไม่ได้ติด data-theme="dark"
+   ค่า --muted ฝั่งสว่างจึงไปตกบนพื้นเข้ม = ยิ่งจม
+   -> ยอมทิ้งส่วนต่าง 0.02 ดีกว่าทำหน้าอื่นพัง ถ้าจะแก้จริงต้องแก้ทีละหน้าที่พื้นอุ่น */
+
+/* ⑦ ป้ายที่ใช้ "สีเส้นขอบ" มาเป็นสีตัวหนังสือ — เช่นป้าย "ตรวจอีกที" ในหน้าประวัติศาสตร์
+   --warn-bd (#f97316 ส้มสด) บนพื้น --warn-bg วัดได้ 2.64 อ่านยากมาก
+   โทเคน *-bd ออกแบบมาเป็น "เส้นขอบ" ไม่ใช่ตัวหนังสือ -> ใช้ --ink แล้วคงสีไว้ที่กรอบแทน */
+.pill.unsure,[class*="pill"][class*="unsure"]{color:var(--ink);border:1px solid var(--warn-bd)}
+
+@media print{#kitui-bar,.kitui-sheet,#kitui-back{display:none!important}}
+`;
+const st=el('style'); st.id='kitui-style'; st.textContent=CSS; D.head.appendChild(st);
+
+/* -----------------------------------------------------------------------------
+   1.5) ซ่อมโหมดมืดให้ widget รุ่นเก่า
+   widget หลายไฟล์เขียนสีพื้นตายตัวไว้ (background:#fff, #ecfdf5, #fef2f2 ฯลฯ)
+   พอสลับเป็นโหมดมืด ตัวหนังสือจะกลายเป็นสีอ่อนบนพื้นอ่อน = อ่านไม่ออก
+   แก้แบบทั่วไป: ไล่อ่านทุกกฎ CSS ในหน้า หากพื้นหลัง "สว่างมาก" ให้สร้างกฎทับ
+   เฉพาะตอนโหมดมืด โดยคงเฉดสีเดิมไว้แต่ทำให้เข้ม (ไม่ต้องไปแก้ทีละไฟล์)
+----------------------------------------------------------------------------- */
+/* สีพาสเทลสว่าง -> สีเข้มที่ยังคง "เฉดเดิม" ไว้ (เขียว=ถูก / แดง=ผิด ต้องยังแยกออก)
+   ทำผ่าน HSL: คง H, ดัน S ขึ้นให้ยังเห็นสี, กด L ลงให้เข้ม */
+function darken(cr,cg,cb){
+  const r=cr/255,g=cg/255,b=cb/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  let h=0; if(d){ h = mx===r ? ((g-b)/d+(g<b?6:0)) : mx===g ? ((b-r)/d+2) : ((r-g)/d+4); h*=60; }
+  /* ⚠️ ห้ามใช้ saturation ของ HSL ตรง ๆ ตัดสิน: ที่ความสว่างเกือบ 1 ตัวหารจะเล็กมาก
+     ทำให้สีที่แทบเป็นสีขาว (เช่น #fdf8f4) ได้ค่าอิ่มสีสูงลิ่ว แล้วกลายเป็นสีน้ำตาลจัดตอนกดให้เข้ม
+     ให้ดูจาก "ช่วงห่างของแม่สี" (chroma) แทน แล้วแปลงเป็นความอิ่มสีแบบไล่ระดับ */
+  const s = Math.min(.45, Math.max(.08, d*4));
+  const l = d<.02 ? .13 : .17;                       /* เทา/ขาวล้วนให้เข้มกว่าสีนิดหน่อย */
+  const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m2=l-c/2;
+  let rr,gg,bb;
+  if(h<60){rr=c;gg=x;bb=0}else if(h<120){rr=x;gg=c;bb=0}else if(h<180){rr=0;gg=c;bb=x}
+  else if(h<240){rr=0;gg=x;bb=c}else if(h<300){rr=x;gg=0;bb=c}else{rr=c;gg=0;bb=x}
+  return 'rgb('+Math.round((rr+m2)*255)+','+Math.round((gg+m2)*255)+','+Math.round((bb+m2)*255)+')';
+}
+function darkFix(){
+  const out=[], seen=new Set();
+  const take=r=>{
+    if(!r.style || !r.selectorText) return;
+    if(r.selectorText.indexOf('kitui')>-1) return;               /* ของเราเองใช้ token อยู่แล้ว */
+    const bg=r.style.backgroundColor;
+    if(!bg || bg.indexOf('var(')>-1) return;
+    const m=bg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+    if(!m) return;
+    if(m[4]!==undefined && +m[4]<0.6) return;                    /* โปร่งใสอยู่แล้ว ปล่อยไว้ */
+    const cr=+m[1], cg=+m[2], cb=+m[3];
+    if((0.2126*cr+0.7152*cg+0.0722*cb)/255 < 0.82) return;       /* ไม่สว่างพอ ไม่ต้องยุ่ง */
+    const key=r.selectorText+'|'+bg; if(seen.has(key)) return; seen.add(key);
+    const repl = (cr>250&&cg>250&&cb>250) ? 'var(--card)' : darken(cr,cg,cb);
+    let css='background-color:'+repl;
+    /* ถ้ากฎนั้นกำหนดสีตัวอักษรเข้มไว้ด้วย ต้องพลิกเป็นสีอ่อน ไม่งั้นดำบนดำ */
+    const fg=r.style.color, fm=fg&&fg.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if(fm && (0.2126*+fm[1]+0.7152*+fm[2]+0.0722*+fm[3])/255 < 0.5) css+=';color:var(--ink)';
+    out.push(':root[data-theme="dark"] '+r.selectorText+'{'+css+'}');
+  };
+  /* ⚠️ กฎธรรมดาก็มี .cssRules เป็น list "ว่าง" ได้ (รองรับ CSS nesting)
+        ห้ามใช้ if(r.cssRules) แล้ว continue ไม่งั้นข้ามทุกกฎ */
+  const visit=rules=>{
+    for(let i=0;i<rules.length;i++){
+      const r=rules[i];
+      if(r.selectorText) take(r);
+      if(r.cssRules && r.cssRules.length) visit(r.cssRules);     /* @media / @supports / nesting */
+    }
+  };
+  for(let i=0;i<D.styleSheets.length;i++){
+    let rr; try{ rr=D.styleSheets[i].cssRules; }catch(e){ continue; }   /* ข้ามชีตข้ามโดเมน */
+    if(rr) visit(rr);
+  }
+  if(out.length){ const s=el('style'); s.id='kitui-darkfix'; s.textContent=out.join('\n'); D.head.appendChild(s); }
+  return out.length;
+}
+try{ window.__KITUI_DARKFIX__ = (D.body.getAttribute('data-kit-theme')==='off') ? 'locked' : darkFix(); }
+catch(e){ window.__KITUI_DARKFIX__='err:'+e.message; }
+
+/* darkFix ข้างบนซ่อมได้เฉพาะสีที่เขียนตายตัวในไฟล์ CSS
+   แต่ยังมีอีกกรณี: widget ใช้ตัวแปรธีมเป็น "พื้นหลัง" เช่น background:var(--accent-head)
+   ซึ่งในโหมดมืดตัวแปรนั้นกลายเป็นสีอ่อน (เพราะปกติใช้เป็นสีหัวข้อ) -> อ่อนบนอ่อน
+   จับกรณีนี้ตอนรันจริง: ถ้าพื้นหลัง "สว่าง" และตัวหนังสือก็ "สว่าง" = อ่านไม่ออกแน่นอน ให้กดพื้นให้เข้ม */
+const rgbOf=c=>{const m=c&&c.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null;};
+const lumOf=v=>v?(0.2126*v[0]+0.7152*v[1]+0.0722*v[2])/255:null;
+/* ตรงข้ามกับ darken(): ดึงสีตัวอักษรเข้ม ๆ ให้สว่างขึ้นแต่คงเฉดเดิม
+   (เช่น สูตรสีน้ำเงินเข้ม -> ฟ้าอ่อน ไม่ใช่กลายเป็นขาวหมดจนแยกไม่ออก) */
+function lighten(cr,cg,cb){
+  const r=cr/255,g=cg/255,b=cb/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  if(d<0.04) return 'var(--ink)';                    /* เทา/ดำล้วน -> ใช้สีตัวอักษรของธีม */
+  let h = mx===r ? ((g-b)/d+(g<b?6:0)) : mx===g ? ((b-r)/d+2) : ((r-g)/d+4); h*=60;
+  const l0=(mx+mn)/2, s0=d/(1-Math.abs(2*l0-1));
+  const s=Math.min(.92,Math.max(.55,s0)), l=.72;
+  const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m2=l-c/2;
+  let rr,gg,bb;
+  if(h<60){rr=c;gg=x;bb=0}else if(h<120){rr=x;gg=c;bb=0}else if(h<180){rr=0;gg=c;bb=x}
+  else if(h<240){rr=0;gg=x;bb=c}else if(h<300){rr=x;gg=0;bb=c}else{rr=c;gg=0;bb=x}
+  return 'rgb('+Math.round((rr+m2)*255)+','+Math.round((gg+m2)*255)+','+Math.round((bb+m2)*255)+')';
+}
+const SKIP={CANVAS:1,IMG:1,VIDEO:1,SVG:1,IFRAME:1,PICTURE:1,OBJECT:1};
+const OBS_OPT={childList:true,subtree:true,attributes:true,attributeFilter:['class','style']};
+let patched=[], obs=null;
+function elementFix(){
+  /* ⚠️ ตัวเราเองแก้ inline style => MutationObserver จะเด้งกลับมาเรียกซ้ำไม่รู้จบ (กินแบตมือถือ)
+        ต้องปลดการเฝ้าดูระหว่างทำงาน แล้วค่อยต่อกลับ */
+  if(obs) obs.disconnect();
+  try{ elementFixCore(); } finally { if(obs) obs.observe(D.body,OBS_OPT); }
+}
+function elementFixCore(){
+  if(D.body.getAttribute('data-kit-theme')==='off') return;   /* หน้าที่ล็อกธีมไว้ ห้ามไปยุ่งสี */
+  /* ⚠️ ห้ามลบสีเดิมทิ้งทุกครั้งที่สแกน! หน้าที่มี transition จะเริ่มไล่สีใหม่ทุกๆ รอบ = กะพริบไม่หยุด
+     ตอนอยู่โหมดมืดให้ "ทาเฉพาะตัวที่ยังสว่าง" เท่านั้น ตัวที่ทาไปแล้วจะคำนวณได้ค่าเข้ม -> ถูกข้ามเอง
+     จะลบสีที่เราทาไว้ ก็ต่อเมื่อสลับกลับเป็นโหมดสว่างเท่านั้น */
+  if(R.getAttribute('data-theme')!=='dark'){
+    patched.forEach(e=>{ e.style.removeProperty('background-color'); e.style.removeProperty('color'); });
+    patched=[];
+    return;
+  }
+  /* ไล่ทั้งหน้า: อะไรที่พื้นยัง "สว่าง" อยู่ในโหมดมืด ให้กดให้เข้ม (คงเฉดสีเดิม)
+     ครอบคลุมทั้งกรณีสีเขียนตายตัว, สีจากตัวแปรธีม, และไฟล์ CSS แยกที่อ่านกฎไม่ได้ */
+  /* ต้องรวม html/body ด้วย บาง widget ตั้งพื้นหลังหน้าไว้ที่สองตัวนี้ (querySelectorAll ไม่นับ) */
+  const all=[R, D.body].concat([].slice.call(D.body.querySelectorAll('*')));
+  for(let i=0;i<all.length;i++){
+    const e=all[i];
+    if(e.id&&e.id.indexOf('kitui')===0) continue;
+    if(e.closest&&(e.closest('#kitui-bar')||e.closest('.kitui-sheet'))) continue;
+    if(SKIP[e.tagName]) continue;                      /* พื้นที่วาดภาพ/สื่อ อย่าไปยุ่ง */
+    const s=getComputedStyle(e);
+    const bg=rgbOf(s.backgroundColor);
+    if(!bg || bg[3]<0.6) continue;                     /* โปร่งใส = เห็นพื้นข้างหลังอยู่แล้ว */
+    if(lumOf(bg)<0.72) continue;                       /* เข้มพออยู่แล้ว */
+    /* ต้องใส่ important เพราะบาง widget ประกาศ background ... !important ไว้ ซึ่งชนะ inline ธรรมดา */
+    e.style.setProperty('background-color', darken(bg[0],bg[1],bg[2]), 'important');
+    const fg=rgbOf(s.color);
+    if(fg && lumOf(fg)<0.5) e.style.setProperty('color','var(--ink)','important');  /* ตัวหนังสือเข้ม -> พลิกเป็นอ่อน */
+    patched.push(e);
+  }
+  /* รอบสอง: ตัวอักษรสีเข้มที่ "ตกอยู่บนพื้นเข้ม" (พื้นมาจาก element แม่ที่เพิ่งถูกกดให้มืด)
+     ถ้าไม่พลิกด้วย จะกลายเป็นเข้มบนเข้ม อ่านไม่ออก — คงเฉดสีเดิมไว้ให้ยังแยกความหมายได้ */
+  const bgCache=new Map();
+  const effBg=n=>{
+    for(let p=n;p;p=p.parentElement){
+      if(bgCache.has(p)) return bgCache.get(p);
+      const b=rgbOf(getComputedStyle(p).backgroundColor);
+      if(b && b[3]>0.5){ bgCache.set(n,b); return b; }
+    }
+    return null;
+  };
+  for(let i=2;i<all.length;i++){
+    const e=all[i];
+    if(SKIP[e.tagName] || (e.id&&e.id.indexOf('kitui')===0)) continue;
+    if(e.closest&&(e.closest('#kitui-bar')||e.closest('.kitui-sheet'))) continue;
+    if(e.style.color) continue;                         /* จัดการไปแล้วในรอบแรก */
+    if(!e.textContent || !e.textContent.trim()) continue;
+    const fg=rgbOf(getComputedStyle(e).color);
+    if(!fg || lumOf(fg)>=0.45) continue;                 /* ตัวอักษรสว่างอยู่แล้ว */
+    const bg=effBg(e);
+    if(!bg || lumOf(bg)>=0.5) continue;                  /* พื้นยังสว่าง อ่านออกอยู่ */
+    e.style.setProperty('color', lighten(fg[0],fg[1],fg[2]), 'important');
+    patched.push(e);
+  }
+}
+let efT=0;
+const scheduleFix=()=>{ clearTimeout(efT); efT=setTimeout(elementFix,220); };
+try{
+  obs=new MutationObserver(scheduleFix);
+  obs.observe(D.body,OBS_OPT);
+}catch(e){}
+
+/* =============================================================================
+   2) ธีม + ขนาดตัวอักษร
+   ============================================================================= */
+const FS=[.85,1,1.15,1.3,1.5], FSNAME=['เล็กสุด','เล็ก','ปกติ','ใหญ่','ใหญ่สุด'];
+let fsIdx=parseInt(get('fs')); if(isNaN(fsIdx)||fsIdx<0||fsIdx>4) fsIdx=1;
+let theme=get('theme') || (matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+
+/* หน้าที่ออกแบบธีมมาเองครบแล้ว (เช่น "หนังสือทบทวน" พื้นเข้มทั้งเล่ม) ให้ปิดระบบธีมของ KIT UI
+   ไม่งั้นโทเคน --bg/--ink ของเราจะไปทับสีที่หน้านั้นตั้งไว้ แล้วหน้าเพี้ยน
+   ใส่ที่ tag body:  data-kit-theme="off"   (ปุ่มปรับขนาดตัวอักษรยังใช้ได้ตามปกติ) */
+const themeLock = D.body.getAttribute('data-kit-theme')==='off';
+
+function applyTheme(){
+  if(themeLock) return;
+  R.setAttribute('data-theme',theme);
+  R.style.colorScheme = theme==='dark'?'dark':'light';   /* ให้ select/input เป็นสีเข้มด้วย */
+  const b=D.getElementById('kitui-theme'); if(b){b.textContent=theme==='dark'?'☀️':'🌙';b.title=theme==='dark'?'สลับเป็นโหมดสว่าง':'สลับเป็นโหมดมืด';}
+  set('theme',theme);
+  clearTimeout(efT);                                   /* ยกเลิกคิวเก่าที่ค้างจากธีมก่อนหน้า */
+  if(typeof elementFix==='function') elementFix();
+  /* ⚠️ ห้ามอ้างถึงตัวแปรของส่วน "ที่ทด" ตรงนี้!
+     applyTheme() ถูกเรียกก่อนที่ `let pad` ในส่วนที่ 4 จะทำงาน → ชน temporal dead zone
+     แล้ว ReferenceError จะทำให้สคริปต์ตายทั้งก้อน (ปุ่มขนาดอักษร/ที่ทด/เครื่องคิดเลขหายหมด)
+     ใช้วิธียิง event แทน ใครสนใจค่อยไปดักฟังเอง */
+  try{ D.dispatchEvent(new CustomEvent('kitui-theme')); }catch(e){}
+}
+function applyFS(){
+  R.style.fontSize=(16*FS[fsIdx])+'px';
+  const l=D.getElementById('kitui-fslabel'); if(l)l.textContent=FSNAME[fsIdx];
+  set('fs',fsIdx);
+}
+
+/* =============================================================================
+   3) แถบเครื่องมือ
+   ============================================================================= */
+const subj=(D.body.getAttribute('data-subject')||'').toLowerCase();
+/* หลาย widget ไม่ได้ใส่ data-subject ที่ <body> → เดาจากโฟลเดอร์ที่ไฟล์อยู่ด้วย */
+const inPath=/\/(physics|math|chemist)\//i.test(decodeURIComponent(location.pathname));
+const tAttr=D.body.getAttribute('data-tools');
+const wantTools = tAttr!=null ? tAttr.toLowerCase()
+                : ((['math','physics','chem'].includes(subj) || inPath) ? 'pen,calc' : '');
+const hasPen  = wantTools.includes('pen');
+const hasCalc = wantTools.includes('calc');
+
+/* ปุ่มกลับหน้าหลัก — โผล่เฉพาะตอนเปิดจากเว็บห้องติว (พาธมี /app/ อยู่)
+   เปิดไฟล์จากเครื่องตรง ๆ จะไม่มีปุ่มนี้ เพราะไม่มีหน้าหลักให้กลับ ลิงก์จะเสียเปล่า ๆ */
+const homeHref = (()=>{
+  const attr = D.body.getAttribute('data-home');     /* หน้าไหนไม่ได้อยู่ใต้ /app/ ให้ระบุเองได้ */
+  if(attr) return attr;
+  try{
+    const p = decodeURIComponent(location.pathname);
+    const i = p.indexOf('/app/');
+    return i < 0 ? null : p.slice(0, i+1) + 'index.html';
+  }catch(e){ return null; }
+})();
+
+const bar=el('div'); bar.id='kitui-bar';
+bar.innerHTML =
+  `<button id="kitui-grip" title="ย่อ/ขยายแถบเครื่องมือ">⚙️</button>`+
+  (homeHref ? `<button id="kitui-home" title="กลับหน้าหลัก">🏠</button><span class="kitui-sep"></span>` : '')+
+  (themeLock ? '' : `<button id="kitui-theme" title="สลับโหมดมืด/สว่าง">🌙</button><span class="kitui-sep"></span>`)+
+  `<button id="kitui-fsdown" title="ตัวหนังสือเล็กลง">A−</button>`+
+  `<span class="kitui-fs" id="kitui-fslabel">ปกติ</span>`+
+  `<button id="kitui-fsup" title="ตัวหนังสือใหญ่ขึ้น">A+</button>`+
+  (hasPen ? `<span class="kitui-sep"></span><button id="kitui-penbtn" title="ที่ทด (เขียนด้วยปากกา)">✏️</button>`:'')+
+  (hasCalc? `<button id="kitui-calcbtn" title="เครื่องคิดเลขวิทยาศาสตร์">🧮</button>`:'');
+D.body.appendChild(bar);
+
+if(!themeLock) D.getElementById('kitui-theme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();};
+D.getElementById('kitui-fsup').onclick=()=>{if(fsIdx<4){fsIdx++;applyFS();}};
+D.getElementById('kitui-fsdown').onclick=()=>{if(fsIdx>0){fsIdx--;applyFS();}};
+D.getElementById('kitui-grip').onclick=()=>bar.classList.toggle('hidden');
+if(homeHref) D.getElementById('kitui-home').onclick=()=>{ location.href=homeHref; };
+
+/* ปุ่มกลับแบบลอยมุมซ้ายบน — มีคำว่า "กลับ" เต็ม ๆ ไม่ใช่ไอคอนเปล่า
+   (ของเดิมเป็น 🏠 เล็ก ๆ ปนอยู่ในแถบมุมขวาล่าง เพื่อนหาไม่เจอเลยไม่กด) */
+if(homeHref){
+  const back=el('button'); back.id='kitui-back';
+  back.type='button'; back.title='กลับหน้ารวมวิชา';
+  back.innerHTML='<span class="ar">←</span><span>กลับ</span>';
+  back.onclick=()=>{ location.href=homeHref; };
+  const nav=el('div'); nav.id='kitui-nav';
+  nav.appendChild(back);
+
+  /* ปุ่มถาม AI — เจ้าของทักว่าไม่มีใครย้อนกลับไปหน้ารวมเพื่อกดถาม ต้องถามจากหน้าที่เรียนอยู่ได้เลย
+     ส่งวิชาของหน้านี้ไปด้วย (?s=) หน้าถามจะได้เลือกวิชาให้เอง ไม่ต้องมากดซ้ำ
+     v3.7: site/ask-panel.js จะมาดักปุ่มนี้ให้เปิดเป็น "แผงข้าง" แทนการเด้งออกจากหน้า
+     ถ้าไฟล์นั้นโหลดไม่ได้ ปุ่มก็ยังเป็นลิงก์ธรรมดาใช้ได้เหมือนเดิม (ไม่พังทั้งคู่) */
+  const onAsk = /(^|\/)ask\.html$/.test(location.pathname);
+  if(!onAsk){
+    const subj = D.body.getAttribute('data-subject') || '';
+    const a=el('a'); a.id='kitui-ask';
+    /* ส่งหน้าปัจจุบันไปด้วย หน้าถามจะได้ทำปุ่มกลับให้ย้อนมาที่หน้านี้ ไม่ใช่เด้งไปหน้ารวม */
+    const q=[];
+    if(subj) q.push('s='+encodeURIComponent(subj));
+    q.push('from='+encodeURIComponent(location.pathname));
+    a.href = homeHref.replace(/index\.html$/,'ask.html') + '?' + q.join('&');
+    a.title='ถาม AI เรื่องที่กำลังอ่านอยู่';
+    a.innerHTML='<span class="ar">🔎</span><span>ถาม AI</span>';
+    nav.appendChild(a);
+  }
+  const tb=el('div'); tb.id='kitui-topbg'; D.body.appendChild(tb);
+  D.body.appendChild(nav);
+  D.body.classList.add('kitui-hasback');
+
+  /* ปุ่ม 💬 ส่งความเห็น — เก็บโค้ดไว้ที่ site/feedback.js ไฟล์เดียว ไม่ฝังซ้ำใน 200 กว่าไฟล์
+     ⚠️ เดิมคิดจาก homeHref โดยสมมติว่าลงท้าย index.html เสมอ (ตัด 10 ตัว)
+        แต่หน้า ask.html ที่มากับ ?from= จะตั้ง data-home เป็น "พาธของหน้าที่มา" ซึ่งไม่ได้ลงท้ายแบบนั้น
+        ตัด 10 ตัวจึงได้พาธเพี้ยน กลายเป็น ".../ชื่อไฟล์.hfeedback.js" แล้วสคริปต์โหลดไม่ขึ้นเงียบ ๆ
+        (เจอ 2026-09-05 ตอนทำแผงถาม AI) → คิดรากเว็บจาก location เองแทน ไม่พึ่ง data-home */
+  const rootURL = (function(){
+    try{
+      const p = decodeURIComponent(location.pathname);
+      const i = p.indexOf('/app/');
+      if(i >= 0) return p.slice(0, i+1);            /* หน้าเรียนใต้ /app/ -> รากเว็บ */
+    }catch(e){}
+    return location.pathname.replace(/[^/]*$/, '');  /* หน้าอื่น (เช่น ask.html ที่ราก) */
+  })();
+  /* ask-panel.js ไว้หน้าสุด จะได้ผูกปุ่ม "ถาม AI" ให้เปิดแผงได้เร็วที่สุด
+     ถ้าผู้ใช้กดก่อนสคริปต์มาถึง ปุ่มก็ยังเป็นลิงก์ธรรมดา เด้งไปหน้าถามเต็มจอ ไม่พัง */
+  /* ต่อ ?v=<เวอร์ชัน KIT UI> ท้ายชื่อไฟล์ — ไม่งั้นเบราว์เซอร์เสิร์ฟไฟล์เก่าจากแคช
+     เจอ 2026-09-07: อัปเดต feedback.js เป็น 2.1 แล้ว แต่หน้าเว็บยังได้ 1.0 อยู่
+     เพราะสคริปต์ตัวที่ KIT UI โหลด (ไม่มี ?v=) ชิงทำงานก่อน แล้วตัวที่มี ?v= ก็ถูกกันด้วย
+     ยามกันโหลดซ้ำ (if(window.__FB__) return) -> ของใหม่ไม่มีวันได้ทำงานเลย */
+  ['ask-panel.js','feedback.js','tour.js'].forEach(function(n){
+    const s=el('script'); s.src=rootURL+n+'?v='+window.__KITUI__; s.defer=true; D.body.appendChild(s);
+  });
+}
+applyTheme(); applyFS();
+
+/* ปิดแผงด้วยปุ่ม Esc */
+D.addEventListener('keydown',e=>{ if(e.key==='Escape') D.querySelectorAll('.kitui-sheet.open').forEach(s=>s.classList.remove('open')); });
+
+/* ลากหัวแผงเพื่อปรับความสูง */
+function makeResizable(sheet){
+  const head=sheet.querySelector('.kitui-head'); let y0=0,h0=0,drag=false;
+  head.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    drag=true;y0=e.clientY;h0=sheet.getBoundingClientRect().height;head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const h=Math.min(innerHeight*.95,Math.max(180,h0+(y0-e.clientY)));
+    sheet.classList.remove('full'); sheet.style.height=h+'px';
+    if(sheet.id==='kitui-pad') fitPad();
+  });
+  head.addEventListener('pointerup',e=>{drag=false;try{head.releasePointerCapture(e.pointerId)}catch(x){}});
+}
+
+/* =============================================================================
+   4) ที่ทด — ปากกา / ปากกาเน้น / ยางลบ  หลายหน้า  เซฟอัตโนมัติ
+   ============================================================================= */
+let pad,padCv,padCx,pages=[[]],pg=0,undone=[],histo=[];
+let tool='pen',color='#111827',width=2.4,penSeen=0;
+const COLORS=['#111827','#2563eb','#dc2626','#16a34a','#f59e0b'];
+const PADKEY='pad-'+location.pathname.split('/').pop();
+
+function buildPad(){
+  pad=el('div','kitui-sheet'); pad.id='kitui-pad';
+  pad.innerHTML=
+   `<div class="kitui-head">
+      <b>✏️ ที่ทด</b>
+      <button data-t="pen" class="on">🖊️</button>
+      <button data-t="hl">🖍️</button>
+      <button data-t="er">🧽</button>
+      ${COLORS.map((c,i)=>`<button class="kitui-sw${i===0?' on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}
+      <button data-w="1.2">เส้นบาง</button><button data-w="2.4" class="on">กลาง</button><button data-w="4.5">หนา</button>
+      <span class="kitui-spacer"></span>
+      <button id="kitui-undo">↶</button><button id="kitui-redo">↷</button>
+      <button id="kitui-pgprev">‹</button><span id="kitui-pgnum" style="font-size:.82rem;font-weight:700">1/1</span><button id="kitui-pgnext">›</button>
+      <button id="kitui-pgadd">+ หน้า</button>
+      <button id="kitui-clear">ล้างหน้านี้</button>
+      <button id="kitui-full">⛶</button>
+      <button id="kitui-padclose">✕</button>
+    </div>
+    <div class="kitui-padwrap"><canvas></canvas></div>`;
+  D.body.appendChild(pad);
+  padCv=pad.querySelector('canvas'); padCx=padCv.getContext('2d');
+  makeResizable(pad);
+
+  pad.querySelector('.kitui-head').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    if(b.dataset.t){tool=b.dataset.t;pad.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));}
+    if(b.dataset.c){color=b.dataset.c;pad.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));}
+    if(b.dataset.w){width=+b.dataset.w;pad.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));}
+  });
+  D.getElementById('kitui-undo').onclick=()=>{ if(histo.length){ undone.push(pages[pg]); pages[pg]=histo.pop(); draw(); save(); } };
+  D.getElementById('kitui-redo').onclick=()=>{ if(undone.length){ histo.push(pages[pg]); pages[pg]=undone.pop(); draw(); save(); } };
+  D.getElementById('kitui-clear').onclick=()=>{ snap(); pages[pg]=[]; draw(); save(); };
+  D.getElementById('kitui-pgadd').onclick=()=>{ pages.splice(pg+1,0,[]); pg++; histo=[];undone=[]; draw(); save(); };
+  D.getElementById('kitui-pgprev').onclick=()=>{ if(pg>0){pg--;histo=[];undone=[];draw();} };
+  D.getElementById('kitui-pgnext').onclick=()=>{ if(pg<pages.length-1){pg++;histo=[];undone=[];draw();} };
+  D.getElementById('kitui-full').onclick=()=>{ pad.classList.toggle('full'); pad.style.height=''; fitPad(); };
+  D.getElementById('kitui-padclose').onclick=()=>pad.classList.remove('open');
+
+  /* ---- วาด ---- */
+  let cur=null;
+  padCv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='pen') penSeen=Date.now();
+    if(e.pointerType==='touch' && Date.now()-penSeen<1500) return;   /* กันฝ่ามือแตะตอนใช้สไตลัส */
+    const p=pt(e);
+    if(tool==='er'){ snap(); erase(p); return; }
+    snap();
+    cur={c:color,w:width,hl:tool==='hl',pts:[p]};
+    pages[pg].push(cur); draw();
+    try{ padCv.setPointerCapture(e.pointerId); }catch(x){}  /* บางเบราว์เซอร์/ปากกาโยน error ตรงนี้ ห้ามให้ล้มทั้งเส้น */
+  });
+  padCv.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch' && Date.now()-penSeen<1500) return;
+    if(tool==='er'&&e.buttons){ erase(pt(e)); return; }
+    if(!cur||!e.buttons)return;
+    /* getCoalescedEvents ให้ลายลื่นขึ้นตอนลากเร็ว แต่บางกรณีคืนอาร์เรย์ว่าง → ต้อง fallback ไม่งั้นเส้นหาย */
+    let evs=[e];
+    if(e.getCoalescedEvents){ const c=e.getCoalescedEvents(); if(c&&c.length) evs=c; }
+    evs.forEach(ev=>cur.pts.push(pt(ev)));
+    draw();
+  });
+  const end=()=>{ if(cur){cur=null;save();} };
+  padCv.addEventListener('pointerup',end); padCv.addEventListener('pointercancel',end);
+  padCv.addEventListener('pointerleave',end);
+
+  addEventListener('resize',()=>{ if(pad.classList.contains('open')) fitPad(); });
+  D.addEventListener('kitui-theme',()=>draw());   /* สลับธีมแล้ววาดลายใหม่ เส้นดำ<->ขาวตามพื้น */
+  load(); fitPad();
+}
+function pt(e){
+  const r=padCv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height,
+          p:(e.pointerType==='pen'&&e.pressure>0)?e.pressure:0.5};   /* เก็บเป็นสัดส่วน 0-1 → resize แล้วลายไม่เพี้ยน */
+}
+function snap(){ histo.push(pages[pg].slice()); if(histo.length>60)histo.shift(); undone=[]; }
+function erase(p){
+  const r=padCv.getBoundingClientRect(), rad=18/r.width;
+  const keep=pages[pg].filter(s=>!s.pts.some(q=>Math.hypot(q.x-p.x,(q.y-p.y)*(r.height/r.width))<rad));
+  if(keep.length!==pages[pg].length){ pages[pg]=keep; draw(); save(); }
+}
+function fitPad(){
+  const w=pad.querySelector('.kitui-padwrap').clientWidth, h=pad.querySelector('.kitui-padwrap').clientHeight;
+  const dpr=Math.min(devicePixelRatio||1,2.5);
+  padCv.width=Math.max(1,w*dpr); padCv.height=Math.max(1,h*dpr);
+  draw();
+}
+function draw(){
+  const W=padCv.width,H=padCv.height,dpr=Math.min(devicePixelRatio||1,2.5);
+  padCx.clearRect(0,0,W,H);
+  /* เส้นตารางจาง ๆ ให้เขียนตรง */
+  const dark=R.getAttribute('data-theme')==='dark';
+  padCx.strokeStyle=dark?'rgba(148,163,184,.14)':'rgba(100,116,139,.13)'; padCx.lineWidth=1;
+  for(let y=28*dpr;y<H;y+=28*dpr){padCx.beginPath();padCx.moveTo(0,y);padCx.lineTo(W,y);padCx.stroke();}
+  padCx.lineCap='round'; padCx.lineJoin='round';
+  pages[pg].forEach(s=>{
+    padCx.globalAlpha=s.hl?0.32:1;
+    padCx.strokeStyle=(dark&&s.c==='#111827')?'#e5e9f0':s.c;
+    for(let i=1;i<s.pts.length;i++){
+      const a=s.pts[i-1],b=s.pts[i];
+      padCx.lineWidth=(s.hl?s.w*4:s.w*(0.55+b.p))*dpr;
+      padCx.beginPath(); padCx.moveTo(a.x*W,a.y*H); padCx.lineTo(b.x*W,b.y*H); padCx.stroke();
+    }
+    if(s.pts.length===1){ /* จุดเดียว */
+      padCx.fillStyle=padCx.strokeStyle; padCx.beginPath();
+      padCx.arc(s.pts[0].x*W,s.pts[0].y*H,(s.hl?s.w*2:s.w)*dpr,0,7); padCx.fill();
+    }
+  });
+  padCx.globalAlpha=1;
+  const n=D.getElementById('kitui-pgnum'); if(n)n.textContent=(pg+1)+'/'+pages.length;
+}
+function save(){ try{ localStorage.setItem('kitui-'+PADKEY, JSON.stringify(pages)); }catch(e){} }
+function load(){
+  try{ const j=JSON.parse(localStorage.getItem('kitui-'+PADKEY)); if(Array.isArray(j)&&j.length){pages=j;pg=0;} }catch(e){}
+}
+
+if(hasPen){
+  buildPad();
+  D.getElementById('kitui-penbtn').onclick=()=>{
+    const o=pad.classList.toggle('open');
+    D.getElementById('kitui-penbtn').classList.toggle('on',o);
+    if(o) fitPad();
+  };
+}
+
+/* =============================================================================
+   5) เครื่องคิดเลขวิทยาศาสตร์  (tokenizer → shunting-yard → RPN  ไม่ใช้ eval)
+   ============================================================================= */
+const FN={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,ln:1,log:1,sqrt:1,abs:1,exp:1};
+const PREC={'+':1,'-':1,'*':2,'/':2,'^':4,'u-':3};
+function tokenize(s){
+  s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/√/g,'sqrt').replace(/π/g,'PI');
+  const out=[]; const re=/(\d+\.?\d*|\.\d+|[A-Za-z]+|\*\*|[+\-*/^%!()])/g; let m;
+  while((m=re.exec(s))) out.push(m[1]);
+  return out;
+}
+function toRPN(tk){
+  const out=[],op=[]; let prev=null;
+  for(let t of tk){
+    if(t==='**')t='^';
+    if(/^[\d.]+$/.test(t)){ out.push(parseFloat(t)); }
+    else if(t==='PI'){ out.push(Math.PI); }
+    else if(t==='e'||t==='E'){ out.push(Math.E); }
+    else if(t==='ANS'){ out.push(ANS); }
+    else if(FN[t]){ op.push(t); }
+    else if(t==='('){ op.push(t); }
+    else if(t===')'){
+      while(op.length&&op[op.length-1]!=='(') out.push(op.pop());
+      if(!op.length) throw 0; op.pop();
+      if(op.length&&FN[op[op.length-1]]) out.push(op.pop());
+    }
+    else if(t==='!'||t==='%'){ out.push(t==='!'?'fact':'pct'); }
+    else if('+-*/^'.includes(t)){
+      let o=t;
+      const unary = (prev===null||prev==='('||'+-*/^'.includes(prev));
+      if(t==='-'&&unary) o='u-';
+      else if(t==='+'&&unary){ prev=t; continue; }
+      while(op.length){
+        const top=op[op.length-1];
+        if(top==='('||FN[top])break;
+        const rightAssoc=(o==='^'||o==='u-');
+        if(PREC[top]>PREC[o] || (PREC[top]===PREC[o]&&!rightAssoc)) out.push(op.pop()); else break;
+      }
+      op.push(o);
+    }
+    else throw 0;
+    prev=t;
+  }
+  while(op.length){ const o=op.pop(); if(o==='(')throw 0; out.push(o); }
+  return out;
+}
+function evalRPN(rpn,deg){
+  const st=[], D2R=deg?Math.PI/180:1, R2D=deg?180/Math.PI:1;
+  const pop=()=>{ if(!st.length)throw 0; return st.pop(); };
+  for(const t of rpn){
+    if(typeof t==='number'){ st.push(t); continue; }
+    if(t==='fact'){ const n=pop(); if(n<0||n>170||n!==Math.floor(n))throw 0; let r=1; for(let i=2;i<=n;i++)r*=i; st.push(r); continue; }
+    if(t==='pct'){ st.push(pop()/100); continue; }
+    if(t==='u-'){ st.push(-pop()); continue; }
+    if(FN[t]){
+      const a=pop();
+      st.push( t==='sin'?Math.sin(a*D2R) : t==='cos'?Math.cos(a*D2R) : t==='tan'?Math.tan(a*D2R)
+             : t==='asin'?Math.asin(a)*R2D : t==='acos'?Math.acos(a)*R2D : t==='atan'?Math.atan(a)*R2D
+             : t==='ln'?Math.log(a) : t==='log'?Math.log10(a) : t==='sqrt'?Math.sqrt(a)
+             : t==='abs'?Math.abs(a) : Math.exp(a) );
+      continue;
+    }
+    const b=pop(),a=pop();
+    st.push( t==='+'?a+b : t==='-'?a-b : t==='*'?a*b : t==='/'?a/b : Math.pow(a,b) );
+  }
+  if(st.length!==1) throw 0;
+  return st[0];
+}
+function calc(src,deg){ return evalRPN(toRPN(tokenize(src)),deg); }
+
+let ANS=0, expr='', calcSheet, isDeg=true;
+const KEYS=[
+ ['DEG','deg','fn'],['(','(',''],[')',')',''],['⌫','del','del'],['AC','ac','del'],
+ ['sin','sin(','fn'],['cos','cos(','fn'],['tan','tan(','fn'],['π','π','fn'],['÷','÷','op'],
+ ['sin⁻¹','asin(','fn'],['cos⁻¹','acos(','fn'],['tan⁻¹','atan(','fn'],['e','e','fn'],['×','×','op'],
+ ['ln','ln(','fn'],['log','log(','fn'],['√','√(','fn'],['xʸ','^','fn'],['−','−','op'],
+ ['7','7',''],['8','8',''],['9','9',''],['x!','!','fn'],['+','+','op'],
+ ['4','4',''],['5','5',''],['6','6',''],['%','%','fn'],['ANS','ANS','fn'],
+ ['1','1',''],['2','2',''],['3','3',''],['.','.',''],['=','eq','eq'],
+ ['0','0','w3'],['x²','^2','fn']
+];
+function buildCalc(){
+  calcSheet=el('div','kitui-sheet'); calcSheet.id='kitui-calc';
+  calcSheet.innerHTML=
+   `<div class="kitui-head"><b>🧮 เครื่องคิดเลขวิทยาศาสตร์</b><span class="kitui-spacer"></span>
+      <button id="kitui-calcclose">✕</button></div>
+    <div class="kitui-disp"><div class="ex" id="kitui-ex">&nbsp;</div><div class="rs" id="kitui-rs">0</div></div>
+    <div class="kitui-keys" id="kitui-keys">
+      ${KEYS.map(k=>`<button class="${k[2]}" data-k="${k[1].replace(/"/g,'&quot;')}">${k[0]}</button>`).join('')}
+    </div>`;
+  D.body.appendChild(calcSheet);
+  D.getElementById('kitui-calcclose').onclick=()=>calcSheet.classList.remove('open');
+  const ex=D.getElementById('kitui-ex'), rs=D.getElementById('kitui-rs');
+  const show=()=>{ ex.textContent=expr||' ';
+    try{ rs.textContent = expr? fmt(calc(expr,isDeg)) : '0'; rs.style.opacity=.62; }
+    catch(e){ rs.style.opacity=.35; }
+  };
+  D.getElementById('kitui-keys').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return; const k=b.dataset.k;
+    if(k==='ac'){ expr=''; rs.textContent='0'; ex.textContent=' '; return; }
+    if(k==='del'){ expr=expr.slice(0,-1); show(); return; }
+    if(k==='deg'){ isDeg=!isDeg; b.textContent=isDeg?'DEG':'RAD'; b.classList.toggle('on',!isDeg); show(); return; }
+    if(k==='eq'){
+      rs.style.opacity=1;
+      try{
+        const v=calc(expr,isDeg);
+        if(Number.isNaN(v)){ rs.textContent='ไม่นิยาม (โดเมนไม่ถูก)'; return; }
+        if(!isFinite(v)){ rs.textContent='หารด้วย 0 ไม่ได้'; return; }
+        ANS=v; ex.textContent=expr+' ='; rs.textContent=fmt(v); expr=String(v);
+      }catch(err){ rs.textContent='รูปแบบไม่ถูกต้อง'; }
+      return;
+    }
+    expr+=k; show();
+  });
+}
+function fmt(v){
+  if(!isFinite(v)) return v>0?'∞':(v<0?'-∞':'ไม่นิยาม');
+  if(Math.abs(v)>=1e12||(Math.abs(v)<1e-9&&v!==0)) return v.toExponential(8).replace(/e/,'×10^');
+  return String(Math.round(v*1e10)/1e10);
+}
+if(hasCalc){
+  buildCalc();
+  D.getElementById('kitui-calcbtn').onclick=()=>{
+    const o=calcSheet.classList.toggle('open');
+    D.getElementById('kitui-calcbtn').classList.toggle('on',o);
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ปุ่ม "ข้อต่อไป" ที่เพิ่งโผล่ ต้องเลื่อนมาให้เห็นเอง
+   ---------------------------------------------------------------------------
+   เจอ 2026-09-07: เจ้าของแจ้งว่า **เพื่อนหลายคนทำข้อสอบไทยในเว็บไม่ได้ทั้งชุด**
+   อาการ "กดตอบแล้วไม่ไป"
+
+   ต้นเหตุ (วัดจริงบนจอ 360x640 ซึ่งเป็นขนาดมือถือที่พบบ่อย):
+     พอกดตัวเลือก คำอธิบายเฉลยยาว ~200px ถูกแทรกเข้ามา ดันปุ่ม "ข้อถัดไป →"
+     ลงไปอยู่ที่ y=711 ขณะที่จอสูงแค่ 640  ->  **ปุ่มอยู่นอกจอสนิท**
+     ผู้ใช้เห็นแค่เฉลยโผล่มา ไม่มีอะไรบอกว่ายังมีปุ่มอยู่ข้างล่าง เลยนึกว่าเว็บค้าง
+     (ยิ่งเมื่อวานเปลี่ยนจาก "เด้งเอง" เป็น "กดเอง" อาการนี้ยิ่งชัด)
+
+   แก้ที่นี่ที่เดียวเพราะหน้าข้อสอบแต่ละหน้าเขียนคนละแบบ ตามแก้ทีละไฟล์แล้วหลุดแน่
+   ทำงานกับปุ่ม/ลิงก์ที่ข้อความมีคำว่า "ข้อต่อไป" หรือ "ข้อถัดไป" เท่านั้น
+   และจะเลื่อน **หลังผู้ใช้แตะหน้าจอแล้วเท่านั้น** จะได้ไม่มีการเลื่อนเองตอนเปิดหน้า
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  /* 2026-09-09 หน้า EAP เปลี่ยนเป็นภาษาอังกฤษล้วน ปุ่มเลยเขียนว่า "Next question"
+     ถ้าจับแต่คำไทย ปุ่มบนหน้าอังกฤษจะหลุดนอกจอแล้วไม่มีอะไรเลื่อนให้ = อาการ "เว็บค้าง" เดิมกลับมา */
+  const NEXT_RE = /ข้อ\s*(ต่อ|ถัด)ไป|\bnext\s+(question|item)\b/i;
+  let interacted = false;
+  const seen = new WeakSet();
+
+  function isVisible(el){
+    return el.offsetParent !== null && el.getBoundingClientRect().height > 0;
+  }
+  function bringIntoView(el){
+    const r = el.getBoundingClientRect();
+    const bar = D.getElementById('kitui-bar');
+    /* กันไม่ให้ปุ่มไปหลบอยู่ใต้แถบเครื่องมือลอยด้านล่าง */
+    const barH = bar ? bar.getBoundingClientRect().height + 14 : 14;
+    if (r.top >= 0 && r.bottom <= innerHeight - barH) return;   /* เห็นอยู่แล้ว ไม่ต้องขยับ */
+    try { el.scrollIntoView({block:'center', behavior:'smooth'}); }
+    catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+  }
+  function scan(){
+    D.querySelectorAll('button,a').forEach(function(el){
+      if(!NEXT_RE.test(el.textContent || '')) return;
+      if(!isVisible(el)){ seen.delete(el); return; }   /* ซ่อนแล้ว -> รอบหน้าถือว่า "เพิ่งโผล่" */
+      if(seen.has(el)) return;
+      seen.add(el);
+      if(interacted) bringIntoView(el);
+    });
+  }
+  let t = 0;
+  const mo = new MutationObserver(function(){ clearTimeout(t); t = setTimeout(scan, 90); });
+  try{
+    mo.observe(D.body, {childList:true, subtree:true, attributes:true,
+                        attributeFilter:['style','class','hidden']});
+  }catch(e){}
+  D.addEventListener('click', function(){ interacted = true; setTimeout(scan, 140); }, true);
+  setTimeout(scan, 600);      /* จับสถานะตั้งต้น แต่ยังไม่เลื่อน เพราะ interacted ยัง false */
+})();
+
+})();
+
+</script>
+<!--/KIT-UI-->
+</body>
+</html>
