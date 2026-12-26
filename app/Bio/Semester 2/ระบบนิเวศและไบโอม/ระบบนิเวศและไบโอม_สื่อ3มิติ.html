@@ -78,6 +78,12 @@ svg.gr{width:100%;height:auto;display:block;margin:.5em 0;font-family:var(--font
 /* บนเว็บเรียน ชุดปุ่มวางแถบ "กลับ" สูง 60px ไว้บนสุด */
 body.kitui-hasback .top{padding-top:62px}
 body.wide #app{grid-template-columns:1fr}body.wide #panel{display:none}
+/* ปุ่มหมุน เลื่อน ซูม: มีเฉพาะจอสัมผัส เว้นล่าง 66px ให้แถบเครื่องมือ และอยู่กลางเพื่อหลบปุ่ม ❓ 💬 ของเว็บที่มุมซ้าย */
+#tctl{display:none;position:absolute;left:8px;right:8px;bottom:66px;justify-content:center;gap:10px;pointer-events:none}
+.tm{display:flex;pointer-events:auto;background:rgba(8,20,36,.72);border:1px solid rgba(160,200,230,.35);border-radius:999px;overflow:hidden}
+.tm button{min-width:50px;height:44px;padding:0 15px;background:none;border:0;color:#e6f3ff;font-size:.88rem;font-weight:600;line-height:1.4;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tm button[aria-pressed="true"]{background:#12476b;color:#fff}#bIn,#bOut{font-size:1.35rem;padding:0}#bIn:active,#bOut:active{background:#12476b}
+@media(pointer:coarse){#tctl{display:flex}#info{bottom:122px}}
 /* แถบเครื่องมือของวอลต์ย้ายมาอยู่มุมขวาล่างของฉาก ไม่ให้ทับปุ่มต่อไป */
 @media(min-width:821px){body:not(.wide) #kitui-bar{right:calc(var(--pw) + 10px)}}
 @media(max-width:820px){:root{--hh:0px}
@@ -88,6 +94,7 @@ body.wide #app{grid-template-columns:1fr}body.wide #panel{display:none}
  .lb{font-size:.76rem;padding:1px 7px}.lb.big{font-size:.86rem;padding:2px 9px}#info{max-width:calc(100% - 20px);width:calc(100% - 20px);bottom:8px;font-size:.88rem}#sbtn{right:8px;top:8px}#sbtn button{padding:4px 10px;font-size:.76rem}
  body.wide #stage{height:100vh;height:100dvh}
  body.kitui-hasback #stage{top:60px;height:40vh;height:40dvh}body.kitui-hasback #pnav{top:calc(40vh + 60px);top:calc(40dvh + 60px)}body.kitui-hasback.wide #stage{height:calc(100vh - 60px);height:calc(100dvh - 60px)}}
+@media(pointer:coarse) and (max-width:820px){body:not(.wide) #tctl{bottom:8px;justify-content:space-between}#hint{bottom:58px}#info{bottom:58px}body.wide #hint,body.wide #info{bottom:118px}}
 
 </style>
 </head>
@@ -100,9 +107,10 @@ body.wide #app{grid-template-columns:1fr}body.wide #panel{display:none}
   <section id="stage" aria-label="ฉาก 3 มิติ">
     <canvas id="cv" tabindex="0" aria-label="ฉาก 3 มิติของระบบนิเวศ ลากเพื่อหมุน เลื่อนล้อเพื่อซูม"></canvas>
     <div id="labels"></div>
-    <div id="hint">ลากเพื่อหมุน · ล้อหรือสองนิ้วเพื่อซูม · แตะสิ่งที่สงสัยเพื่ออ่าน</div>
+    <div id="hint">ลากเพื่อหมุน · กด Shift แล้วลากเพื่อเลื่อน · ล้อเพื่อซูม · คลิกสิ่งที่สงสัยเพื่ออ่าน</div>
     <div id="info" role="status"></div>
     <div id="sbtn"><button id="bHome" title="กลับมุมกล้องของขั้นนี้">มุมเดิม</button><button id="bMove" title="หยุดหรือเล่นการเคลื่อนไหว">หยุดภาพ</button><button id="bFull" title="ขยายฉากเต็มจอ">ขยายฉาก</button></div>
+    <div id="tctl"><div class="tm" role="group" aria-label="ลากนิ้วเดียวเพื่อ"><button id="bRot" aria-pressed="true">หมุน</button><button id="bPan" aria-pressed="false">เลื่อน</button></div><div class="tm" role="group" aria-label="ซูม"><button id="bOut" aria-label="ซูมออก">−</button><button id="bIn" aria-label="ซูมเข้า">+</button></div></div>
     <div id="load"><b>กำลังปลูกป่า…</b><span>ครั้งแรกใช้เวลาราว 5 วินาที มือถืออาจนานกว่านี้</span></div>
   </section>
   <section id="panel" aria-live="polite"><div id="pbody"></div>
@@ -245,6 +253,7 @@ function flyTo(c,ms=1500){S.cam=c;let az=c[3]*Math.PI/180;const cur=C.az;az=cur+
   if(ms<=0){C.t.copy(to.t);C.az=to.az;C.el=to.el;C.d=to.d;C.to=null;return;}
   C.to={f:{t:C.t.clone(),az:C.az,el:C.el,d:C.d},to,s:performance.now(),ms,hop:REDUCED?0:clamp(C.t.distanceTo(to.t)*.45,0,90)};}
 function camStep(now,dt){
+  if(P.z){C.to=null;C.d*=Math.exp(-P.z*1.3*dt);}   // กดปุ่ม + หรือ − ค้างไว้
   if(C.to){const k=clamp((now-C.to.s)/C.to.ms,0,1),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,{f,to,hop}=C.to;
     C.t.lerpVectors(f.t,to.t,e);C.az=lerp(f.az,to.az,e);C.el=lerp(f.el,to.el,e);C.d=lerp(f.d,to.d,e)+Math.sin(Math.PI*e)*hop;if(k>=1)C.to=null;}
   else if(!P.n&&(Math.abs(C.vel[0])+Math.abs(C.vel[1])>1e-5)){C.az+=C.vel[0];C.el+=C.vel[1];C.vel[0]*=Math.pow(.02,dt);C.vel[1]*=Math.pow(.02,dt);}
@@ -253,11 +262,11 @@ function camStep(now,dt){
   const W=S.w;if(W&&W.H&&W.H.in(cam.position.x,cam.position.z))cam.position.y=Math.max(cam.position.y,W.H(cam.position.x,cam.position.z)+.7);
   cam.lookAt(C.t);cam.near=clamp(C.d*.03,.15,2);cam.updateProjectionMatrix();cam.updateMatrixWorld();}
 /* ---- เมาส์และนิ้ว ---- */
-const P={n:0,m:new Map(),mv:0,pin:0};
+const P={n:0,m:new Map(),mv:0,pin:0,pan:false,z:0};
 const panBy=(dx,dy)=>{const k=C.d*.0016,sx=Math.cos(C.az),sz=-Math.sin(C.az),fx=-Math.sin(C.az),fz=-Math.cos(C.az),sn=Math.max(.35,Math.sin(C.el));C.t.x-=dx*k*sx-dy*k*fx*sn;C.t.z-=dx*k*sz-dy*k*fz*sn;C.t.y+=dy*k*Math.cos(C.el)*.6;};
 /* ฟังที่กรอบฉาก ไม่ใช่ที่ canvas เพราะป้ายชื่อลอยทับอยู่ ลาก/ซูมจากบนป้ายต้องได้เหมือนกัน */
 const onLb=e=>e.target.closest&&e.target.closest('.lb');
-stageEl.addEventListener('pointerdown',e=>{if(e.target===cv){try{cv.setPointerCapture(e.pointerId)}catch(_){}}else if(!onLb(e))return;P.tm=performance.now();P.m.set(e.pointerId,[e.clientX,e.clientY]);P.n=P.m.size;if(P.n===1){P.mv=0;P.btn=e.button;P.sh=e.shiftKey||e.button===2;}else P.mv=99;P.pin=0;C.to=null;C.vel=[0,0];});
+stageEl.addEventListener('pointerdown',e=>{if(e.target===cv){try{cv.setPointerCapture(e.pointerId)}catch(_){}}else if(!onLb(e))return;P.tm=performance.now();P.m.set(e.pointerId,[e.clientX,e.clientY]);P.n=P.m.size;if(P.n===1){P.mv=0;P.btn=e.button;P.sh=e.shiftKey||e.button===2||P.pan;}else P.mv=99;P.pin=0;C.to=null;C.vel=[0,0];});
 stageEl.addEventListener('pointermove',e=>{const o=P.m.get(e.pointerId);if(!o){if(e.target===cv)hover(e);return;}P.tm=performance.now();const dx=e.clientX-o[0],dy=e.clientY-o[1];P.m.set(e.pointerId,[e.clientX,e.clientY]);P.mv+=Math.abs(dx)+Math.abs(dy);
   if(P.n===1){if(P.sh)panBy(dx,dy);else{C.az-=dx*.0055;C.el+=dy*.0045;C.vel=[clamp(-dx*.0016,-.02,.02),clamp(dy*.0011,-.012,.012)];}}
   else if(P.n===2){const[a,b]=[...P.m.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(P.pin)C.d*=P.pin/q;P.pin=q;panBy(dx*.5,dy*.5);}});
@@ -1200,13 +1209,17 @@ function index(){const miss=PMAP.map((m,i)=>m.length?0:i+1).filter(Boolean);
 $('#bHome').onclick=()=>S.cam&&flyTo(S.cam,900);
 const mvT=()=>{$('#bMove').textContent=MOTION?'หยุดภาพ':'เล่นภาพ';};if(store.get('eco-motion')==='off')MOTION=false;mvT();$('#bMove').onclick=()=>{MOTION=!MOTION;store.set('eco-motion',MOTION?'on':'off');mvT();};
 $('#bFull').onclick=()=>{const w=document.body.classList.toggle('wide');$('#bFull').textContent=w?'ย่อฉาก':'ขยายฉาก';if(MOB.matches)scrollTo(0,w?$('#stage').offsetTop:0);};
+/* ปุ่มบนจอสัมผัส: สองนิ้วซูมและเลื่อนได้อยู่แล้ว แต่ฉากบนมือถือเตี้ย นิ้วที่สองมักหลุดนอกฉาก จึงให้ทำด้วยนิ้วเดียวได้ */
+if(matchMedia('(pointer:coarse)').matches)$('#hint').textContent='สองนิ้วซูมและเลื่อนได้ · แตะสิ่งที่สงสัยเพื่ออ่าน';
+const setPan=v=>{P.pan=v;$('#bRot').setAttribute('aria-pressed',!v);$('#bPan').setAttribute('aria-pressed',v);};$('#bRot').onclick=()=>setPan(false);$('#bPan').onclick=()=>setPan(true);
+[['#bIn',1],['#bOut',-1]].forEach(([s,z])=>{const b=$(s),step=()=>{C.to=null;C.vel=[0,0];C.d*=z>0?.88:1.14;};b.addEventListener('pointerdown',()=>{step();P.z=z;});for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,()=>P.z=0);b.onclick=e=>{if(!e.detail)step();};b.oncontextmenu=e=>e.preventDefault();});
 cv.addEventListener('pointerdown',()=>setTimeout(()=>$('#hint').style.opacity=0,2500),{once:true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeInfo();if(document.body.classList.contains('wide'))$('#bFull').click();}});
 const hh=()=>{if(!MOB.matches)document.documentElement.style.setProperty('--hh',Math.ceil($('#app').getBoundingClientRect().top+scrollY)+'px');else document.documentElement.style.removeProperty('--hh');};new ResizeObserver(hh).observe($('.top'));addEventListener('resize',hh);
 window.addEventListener('hashchange',()=>{const m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash);if(m&&(+m[1]!==cur[0]||+(m[2]||1)!==cur[1]))go(+m[1],+(m[2]||1));});
 fit();{const m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash);if(m)go(+m[1],+(m[2]||1));else go(0,1);}
 </script>
-<!--KIT-UI v5.1 | แหล่งจริง: _kit/ui-controls.js — อย่าแก้ตรงนี้ ให้แก้ไฟล์นั้นแล้วรัน _kit/apply-ui.ps1-->
+<!--KIT-UI v5.2 | แหล่งจริง: _kit/ui-controls.js — อย่าแก้ตรงนี้ ให้แก้ไฟล์นั้นแล้วรัน _kit/apply-ui.ps1-->
 <script>
 /* =============================================================================
    _kit/ui-controls.js  —  KIT UI  v1.0
@@ -1232,7 +1245,7 @@ fit();{const m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash);if(m)go(+m[1],+(m[2]||
               หรือไฟล์อยู่ในโฟลเดอร์ Physics / Math / Chemist
    ============================================================================= */
 (function(){
-if(window.__KITUI__) return; window.__KITUI__='5.1';   /* ⚠️ เลขนี้ถูกใช้เป็น ?v= ของ ask-panel/feedback/tour ด้วย
+if(window.__KITUI__) return; window.__KITUI__='5.2';   /* ⚠️ เลขนี้ถูกใช้เป็น ?v= ของ ask-panel/feedback/tour ด้วย
    -> แก้ไฟล์ลูกเมื่อไร **ต้องขยับเลขนี้ทุกครั้ง** ไม่งั้นเบราว์เซอร์เสิร์ฟของเก่าจากแคช */   /* 3.8 = เลื่อนปุ่ม "ข้อต่อไป" ที่เพิ่งโผล่มาให้เห็น (เพื่อนกดตอบแล้วนึกว่าเว็บค้าง) */   /* 3.7 = ปุ่มถาม AI เปิดเป็น "แผงข้าง" ไม่เด้งออกจากหน้า (site/ask-panel.js) · 3.6 = แถบพื้นหลังใต้ปุ่มลอย (กันเนื้อหาไหลผ่านช่องเหนือแท็บ) · 3.5 = tour.js · 3.4 = feedback.js */   /* เดิม 3.3 = ส่ง ?from= ไปด้วย ปุ่มกลับในหน้าถามจะได้กลับหน้าเดิม ไม่ใช่หน้ารวม · 3.2 = ปุ่ม 🔎 ถาม AI · 3.1 = ขยายปุ่มกลับ */
 
 /* ---------- helper ---------- */
@@ -1344,6 +1357,10 @@ const CSS=`
 /* แท็บเป็น sticky top:0 ถ้าไม่ดันลงมาปุ่มจะทับแท็บแรกจนกดไม่ได้
    ตัวเลขนี้ผูกกับความสูงปุ่ม (8 บน + 44 ปุ่ม + ระยะห่าง) แก้ความสูงปุ่มต้องแก้ตรงนี้ด้วย */
 body.kitui-hasback .tabs{top:60px}
+/* แท็บเยอะเกินความกว้าง: หน้าส่วนใหญ่ให้เลื่อนข้างและซ่อนแถบเลื่อน ใช้นิ้วปัดได้ แต่ใช้เมาส์ไปไม่ถึงแท็บขวาสุด
+   (เจอ 2026-12-26 หน้าไตรภูมิ) จอที่ใช้เมาส์หรือจอใหญ่จึงขึ้นบรรทัดใหม่แทน · มือถือยังปัดข้างเหมือนเดิม
+   ต้องสูง 600px ขึ้นไปด้วย ไม่งั้นมือถือแนวนอนแท็บหลายแถวจะกินจอ */
+@media (hover:hover) and (pointer:fine),(min-width:760px) and (min-height:600px){.tabs{flex-wrap:wrap}}
 body.kitui-hasback .wrap{padding-top:56px}
 /* พื้นหลังทึบใต้ปุ่มลอย — พอดันแท็บ sticky ลงมา 60px จะเกิดช่องว่างเหนือมัน
    แล้วเนื้อหาที่เลื่อนผ่านช่องนั้นจะโผล่ให้เห็น ดูเหมือนมีแถบลอยซ้อนกันสองชั้น
