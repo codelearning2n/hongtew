@@ -313,7 +313,7 @@ function mkWorld(opt){
 function reg(W,m,o={}){const t=m.userData.tag;if(o.pick!==false)W.picks.push(m);if(m.material.userData.u){W.mats.push(m);}(W.by[t]=W.by[t]||[]).push(m);if(o.zone)m.userData.zone=o.zone;}
 function actor(W,parent,name,x,y,z,o,own){
   const m=new T3.Mesh(geo(name),mat());m.position.set(x,y,z);m.rotation.set(o.rx||0,(o.r||0),o.rz||0);m.scale.setScalar(o.s||1);m.castShadow=!!o.cast;m.receiveShadow=!!o.recv;m.userData.tag=o.tag||name;m.userData.b={x,y,z,r:o.r||0,s:o.s||1,ph:o.ph!==undefined?o.ph:(x*1.7+z*2.3)%6.28};
-  if(o.mv)m.userData.mv=o.mv;parent.add(m);reg(own,m,o);own.acts.push(m);return m;}
+  if(o.mv)m.userData.mv=SWIM.has(name)?(m,t,b)=>{o.mv(m,t,b);if(S.w.swim)S.w.swim(m);}:o.mv;parent.add(m);reg(own,m,o);own.acts.push(m);return m;}
 /* ท่าเคลื่อนไหว: ว่ายวน บินวน ลอยขึ้นลง เล็มหญ้า */
 const MV={
   circle:(R0,sp,h=.25,face=Math.PI)=>(m,t,b)=>{const a=t*sp+b.ph;m.position.set(b.x+Math.cos(a)*R0,b.y+Math.sin(t*.9+b.ph)*h,b.z+Math.sin(a)*R0);m.rotation.y=-a-Math.PI/2*Math.sign(sp)+(face===Math.PI?0:face);m.rotation.z=Math.sin(t*2.1+b.ph)*.05;},
@@ -405,6 +405,8 @@ function wgeo(d){const b=b64(d.b),P=new Int16Array(b,0,d.nv*3),n=d.nv*3*2,I=new 
   g.setIndex(new T3.BufferAttribute(new Uint16Array(I),1));g.computeVertexNormals();return g;}
 function heightOf(h){const a=new Int16Array(b64(h.b)),{nx,nz}=h,[x0,x1]=h.x,[z0,z1]=h.z;
   const f=(x,z)=>{const u=clamp((x-x0)/(x1-x0),0,.99999)*(nx-1),v=clamp((z-z0)/(z1-z0),0,.99999)*(nz-1),i=u|0,k=v|0,p=u-i,q=v-k,o=i*nz+k;return lerp(lerp(a[o],a[o+1],q),lerp(a[o+nz],a[o+nz+1],q),p)/400;};
+  /* ผิวสามเหลี่ยมจริงแบ่งช่องได้สองแบบ เอาค่าที่สูงกว่า ใช้วางของแนบพื้นโดยไม่จม */
+  f.max=(x,z)=>{const u=clamp((x-x0)/(x1-x0),0,.99999)*(nx-1),v=clamp((z-z0)/(z1-z0),0,.99999)*(nz-1),i=u|0,k=v|0,p=u-i,q=v-k,o=i*nz+k,A=a[o],B=a[o+nz],C=a[o+1],E=a[o+nz+1];return Math.max(q<p?A+p*(B-A)+q*(E-B):A+q*(C-A)+p*(E-C),p+q<1?A+p*(B-A)+q*(C-A):E+(1-p)*(C-E)+(1-q)*(B-E))/400;};
   f.in=(x,z)=>x>x0&&x<x1&&z>z0&&z<z1;f.x=h.x;f.z=h.z;
   const t=new Uint16Array(nx*nz);for(let k=0;k<nz;k++)for(let i=0;i<nx;i++)t[k*nx+i]=T3.DataUtils.toHalfFloat(a[i*nz+k]/400);
   const tx=new T3.DataTexture(t,nx,nz,T3.RedFormat,T3.HalfFloatType);tx.minFilter=tx.magFilter=T3.LinearFilter;tx.needsUpdate=true;f.tex=tx;return f;}
@@ -432,22 +434,25 @@ function ground(W,D,H,tex,o={}){
   return t;}
 /* ผิวน้ำ: สีตามความลึกจริงของพื้นใต้น้ำ + คลื่น + ฟองริมฝั่ง */
 function water(W,d,H,o={}){
-  const un=Object.assign({uT:U.uTime,hT:{value:H.tex},hB:{value:new T3.Vector4(H.x[0],H.x[1],H.z[0],H.z[1])},wv:{value:o.wave===undefined?.14:o.wave},c0:{value:linC(o.c0||'#5fd3cf')},c1:{value:linC(o.c1||'#0b3f74')},dm:{value:o.dm||12},a0:{value:o.a0===undefined?.34:o.a0},a1:{value:o.a1||.86},sal:{value:0},ts:{value:0},tide:{value:0},lvl:{value:o.lvl||0},ice:{value:o.ice||0},sun:{value:V(-.5,.75,.45).normalize()}},o.un||{});
+  const un=Object.assign({uT:U.uTime,hT:{value:H.tex},hB:{value:new T3.Vector4(H.x[0],H.x[1],H.z[0],H.z[1])},wv:{value:o.wave===undefined?.14:o.wave},c0:{value:linC(o.c0||'#5fd3cf')},c1:{value:linC(o.c1||'#0b3f74')},dm:{value:o.dm||12},a0:{value:o.a0===undefined?.34:o.a0},a1:{value:o.a1||.86},sal:{value:0},ts:{value:0},tide:{value:0},lvl:{value:o.lvl||0},ice:{value:o.ice||0},chT:{value:o.ch||null},mx:{value:0},sun:{value:V(-.5,.75,.45).normalize()}},o.un||{});
   const m=new T3.ShaderMaterial({transparent:true,depthWrite:false,side:o.side||T3.FrontSide,uniforms:un,
     vertexShader:'uniform float uT,wv,tide;varying vec3 w;varying vec3 nn;void main(){vec4 p=modelMatrix*vec4(position,1.);float f=step(.5,normal.y);p.y+=(sin(p.x*.55+uT*1.1)+sin(p.z*.7-uT*.8+p.x*.2))*wv*.5*f+tide*f;w=p.xyz;nn=normal;gl_Position=projectionMatrix*viewMatrix*p;}',
-    fragmentShader:`uniform float uT,dm,a0,a1,sal,ts,ice,lvl;uniform sampler2D hT;uniform vec4 hB;uniform vec3 c0,c1,sun;varying vec3 w;varying vec3 nn;
+    fragmentShader:`uniform float uT,dm,a0,a1,sal,ts,ice,lvl,mx;uniform sampler2D hT,chT;uniform vec4 hB;uniform vec3 c0,c1,sun;varying vec3 w;varying vec3 nn;
       float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
       float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
       void main(){float g=texture2D(hT,vec2((w.x-hB.x)/(hB.y-hB.x),(w.z-hB.z)/(hB.w-hB.z))).r;vec3 fn=normalize(cross(dFdx(w),dFdy(w)));bool tp=abs(fn.y)>.5;float d=tp?max(w.y-g,0.):max(lvl-w.y,0.);
         vec3 n;if(tp){vec2 q=w.xz*.9+vec2(uT*.35,-uT*.22);float e=.18;float a=ns(q)+.5*ns(q*2.3+uT*.3),b=ns(q+vec2(e,0))+.5*ns((q+vec2(e,0))*2.3+uT*.3),c=ns(q+vec2(0,e))+.5*ns((q+vec2(0,e))*2.3+uT*.3);n=normalize(vec3((a-b)*1.1,1.,(a-c)*1.1));}else n=normalize(cameraPosition-w);
         vec3 v=normalize(cameraPosition-w);float k=smoothstep(0.,1.,d/dm);vec3 c=mix(c0,c1,k);
-        c=mix(c,mix(vec3(.10,.42,.20),mix(vec3(.75,.62,.18),vec3(.05,.22,.62),smoothstep(6.,24.,w.x+ts*7.)),smoothstep(-14.,4.,w.x+ts*7.)),sal*.85);
-        float fr=pow(1.-max(dot(n,v),0.),4.);c=mix(c,vec3(.62,.80,.93),fr*.55);
+        c=mix(c,mix(vec3(.10,.42,.20),mix(vec3(.75,.62,.18),vec3(.05,.22,.62),smoothstep(9.,16.,w.x+ts*7.)),smoothstep(-14.,4.,w.x+ts*7.)),sal*.85);
+        float fr=pow(1.-max(dot(n,v),0.),4.);c=mix(c,vec3(.62,.80,.93),fr*(.55-.33*sal));
         float sp=tp?pow(max(dot(reflect(-sun,n),v),0.),90.):0.;c+=vec3(1.,.93,.78)*sp*1.2;
         float al=mix(a0,a1,k)+fr*.25;if(!tp){float ks=smoothstep(-.15,.9,d/dm);c=mix(vec3(.10,.40,.46),c1*.8,ks);c=mix(c,vec3(.55,.9,1.),smoothstep(.16,.0,d)*.8);al=mix(.62,.93,ks);}
-        if(tp){float fo=smoothstep(.55,.0,d+(.5-ns(w.xz*1.6+uT*.25))*.5)*.75;c=mix(c,vec3(.93,.98,1.),fo);al=max(al,fo);
+        if(tp){float fo=smoothstep(.55,.0,d+(.5-ns(w.xz*1.6+uT*.25))*.5)*.75;
+          ${o.ch?'vec2 e=vec2(1.8/(hB.y-hB.x),1.8/(hB.w-hB.z)),u=vec2((w.x-hB.x)/(hB.y-hB.x),(w.z-hB.z)/(hB.w-hB.z));float sl=length(vec2(texture2D(hT,u+vec2(e.x,0.)).r-texture2D(hT,u-vec2(e.x,0.)).r,texture2D(hT,u+vec2(0.,e.y)).r-texture2D(hT,u-vec2(0.,e.y)).r))/3.6;fo=smoothstep(1.25,.0,d/max(sl,.07)+(.5-ns(w.xz*1.6+uT*.25))*1.1)*.62;':''}c=mix(c,vec3(.93,.98,1.),fo);al=max(al,fo);
           float ic=ice*smoothstep(.46,.5,ns(w.xz*.23+3.)*.7+ns(w.xz*.7)*.3)*smoothstep(-6.,-16.,w.x)*smoothstep(30.,10.,w.z);c=mix(c,vec3(.86,.94,.98),ic);al=mix(al,.97,ic);}
-        al=max(al,sal*.72);gl_FragColor=vec4(c,clamp(al,0.,1.));
+        al=max(al,sal*.72);
+        ${o.ch?'if(tp){vec2 r=texture2D(chT,vec2((w.x+14.)/42.,.5)).rg;al*=mix(step(-3.9,w.x),smoothstep(mx-1.5,mx+2.5,w.x),1.-smoothstep(.72,1.,abs(w.z-r.x)/r.y));}':''}
+        gl_FragColor=vec4(c,clamp(al,0.,1.));
         #include <tonemapping_fragment>
         #include <encodings_fragment>
       }`});
@@ -472,6 +477,50 @@ function drops(X,n,o){const g=new T3.BufferGeometry(),p=new Float32Array(n*3),s=
     fragmentShader:'uniform vec3 c;uniform float op,st;varying float f;void main(){vec2 q=gl_PointCoord-.5;float r=st>.5?smoothstep(.09,.0,abs(q.x))*smoothstep(.5,.2,abs(q.y)):smoothstep(.5,.12,length(q));if(r<.02)discard;gl_FragColor=vec4(c,r*op*smoothstep(0.,.12,f)*smoothstep(1.,.75,f));}'});
   const q=new T3.Points(g,m);q.frustumCulled=false;q.userData.own=1;q.renderOrder=7;(X.sc||X.g).add(q);return q;}
 
+/* แม่น้ำ: แผ่นเดียวต่อเนื่องจากยอดเขาถึงทะเล วางแนบพื้นจริงทุกจุด ขอบจางหาย จึงไม่มีดินแทรกกลางน้ำ
+   ปลายน้ำค่อย ๆ จางส่งต่อให้ผิวทะเล ณ จุดที่ระดับน้ำเท่ากัน (mx) จุดนี้เลื่อนตามน้ำขึ้นน้ำลง จึงไม่เห็นน้ำสองแผ่นซ้อนกัน */
+function river(W,riv,H,o={}){
+  const Q=riv.map(q=>q.slice());for(let x=15.5;x<=27.5;x+=1.5)Q.push([x,-.11-(x-14)*.12,2,11+(x-14)*.45]);   // [x, ระดับน้ำ, z, กว้าง] ต่อปลายออกไปบนหาดเลน
+  const N=SMALL?300:420,K=14,cu=new T3.CatmullRomCurve3(Q.map(q=>V(q[0],0,q[2]))),row=[];
+  for(let i=0;i<=N;i++){const u=i/N,f=u*(Q.length-1),k=Math.min(Q.length-2,f|0),q=f-k,p=cu.getPoint(u),t=cu.getTangent(u),a=Q[k],b=Q[k+1],l=Math.hypot(t.x,t.z);
+    row.push({x:p.x,z:p.z,nx:-t.z/l,nz:t.x/l,L:p.x<21?lerp(a[1],b[1],q)-.06:-9,w:(lerp(a[3],b[3],q)/2+.8)*lerp(.4,1,sstep(0,7,p.x-Q[0][0]))});}
+  /* ระดับน้ำต้องไม่ต่ำกว่าท้องน้ำ และไม่ไหลย้อนขึ้น ไล่จากปลายน้ำขึ้นไปต้นน้ำ */
+  for(let i=N,m=-99;i>=0;i--){const r=row[i];let g=-99;for(const e of[-.45,-.2,0,.2,.45])g=Math.max(g,H.max(r.x+r.nx*e*r.w,r.z+r.nz*e*r.w)+(r.x>14&&e?-.25:.08));m=Math.max(m,r.L,g);r.y=m;}
+  const P=[],T=[],A=[],I=[];let s=0;
+  row.forEach((r,i)=>{const q=row[Math.max(0,i-1)],n=row[Math.min(N,i+3)],c=row[Math.max(0,i-3)];s+=Math.hypot(r.x-q.x,r.y-q.y,r.z-q.z);r.s=s;const st=sstep(.18,.75,(c.y-n.y)/Math.max(.1,Math.hypot(c.x-n.x,c.z-n.z)));
+    for(let j=0;j<=K;j++){const t=j/K*2-1,x=r.x+r.nx*t*r.w,z=r.z+r.nz*t*r.w,h=H.max(x,z)+.06,y=Math.max(h,lerp(r.y,h,sstep(.72,1,Math.abs(t))));P.push(x,y,z);T.push(t,s);A.push(st,y-r.y,r.w);
+      if(i<N&&j<K){const a=i*(K+1)+j;I.push(a,a+K+1,a+1,a+1,a+K+1,a+K+2);}}});
+  const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(P,3));g.setAttribute('uv',new T3.Float32BufferAttribute(T,2));g.setAttribute('aR',new T3.Float32BufferAttribute(A,3));g.setIndex(I);g.computeVertexNormals();
+  /* แนวร่องน้ำสำหรับผิวทะเล: x -14 ถึง 28 เก็บ z กลางร่องกับครึ่งความกว้าง */
+  const M=128,tx=new Uint16Array(M*4);for(let i=0;i<M;i++){const x=-14+42*(i+.5)/M,r=row.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a);tx.set([r.z,r.w/Math.max(.5,Math.abs(r.nz)),0,1].map(v=>T3.DataUtils.toHalfFloat(v)),i*4);}
+  const ch=new T3.DataTexture(tx,M,1,T3.RGBAFormat,T3.HalfFloatType);ch.minFilter=ch.magFilter=T3.LinearFilter;ch.needsUpdate=true;
+  const mouth=v=>{const r=row.find(r=>r.x>-12&&r.y<=v+.05);return r?r.x:27;};
+  const m=new T3.ShaderMaterial({transparent:true,depthWrite:false,side:T3.DoubleSide,uniforms:{uT:U.uTime,c0:{value:linC(o.c0||'#66bdb8')},c1:{value:linC(o.c1||'#17677f')},sal:{value:0},ts:{value:0},tide:{value:0},mx:{value:mouth(0)},sun:{value:V(-.5,.75,.45).normalize()}},
+    vertexShader:`attribute vec3 aR;uniform float tide;varying vec3 w;varying vec3 r;varying vec2 q;
+      void main(){vec4 p=modelMatrix*vec4(position,1.);r=vec3(aR.x,aR.y,aR.z);q=uv;float y=max(p.y,tide);r.y=min(r.y,p.y-y+r.y);p.y=y;w=p.xyz;vec4 e=viewMatrix*p;gl_Position=projectionMatrix*e;
+        vec4 n=projectionMatrix*(e+vec4(0.,0.,.12+aR.x*.45,0.));gl_Position.z=n.z/n.w*gl_Position.w;}`,
+    fragmentShader:`uniform float uT,sal,ts,mx;uniform vec3 c0,c1,sun;varying vec3 w;varying vec3 r;varying vec2 q;
+      float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+      float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+      float wv(vec2 p){return ns(p)+.5*ns(p*2.3+7.);}
+      void main(){float st=r.x,t=abs(q.x),dn=1.-t*t;vec2 f=vec2(q.x*r.z*1.15,q.y*.55-uT*(.45+1.6*st))+20.;float e=.18,a=wv(f);vec3 n=normalize(vec3((a-wv(f+vec2(e,0.)))*.9,1.,(a-wv(f+vec2(0.,e)))*.9)),v=normalize(cameraPosition-w);
+        vec3 c=mix(c0,c1,smoothstep(.1,1.,dn))*(.9+.16*a);
+        c=mix(c,mix(vec3(.10,.42,.20),mix(vec3(.75,.62,.18),vec3(.05,.22,.62),smoothstep(9.,16.,w.x+ts*7.)),smoothstep(-14.,4.,w.x+ts*7.)),sal*.85);
+        c=mix(c,vec3(.62,.80,.93),pow(1.-max(dot(n,v),0.),4.)*(.42-.27*sal));c+=vec3(1.,.93,.78)*pow(max(dot(reflect(-sun,n),v),0.),90.)*.9;
+        float fo=st*smoothstep(.68,1.05,ns(vec2(f.x*2.6,q.y*.8-uT*2.4))*.7+ns(vec2(f.x*5.2,q.y*1.9-uT*3.4))*.55)*.75;fo=max(fo,smoothstep(.45,.8,t)*smoothstep(.5,.8,ns(vec2(q.x*3.,q.y*1.3-uT*.6)))*(.14+.3*st));
+        c=mix(c,vec3(.90,.96,1.),fo);
+        float al=max(mix(.66,.92,dn),fo)*(1.-smoothstep(.72,1.,t))*(1.-smoothstep(.06,.5,r.y))*(1.-smoothstep(mx-1.5,mx+2.5,w.x))*smoothstep(0.,2.5,q.y);
+        gl_FragColor=vec4(c,clamp(al,0.,1.));
+        #include <tonemapping_fragment>
+        #include <encodings_fragment>
+      }`});
+  const me=new T3.Mesh(g,m);me.renderOrder=3;me.userData.tag=o.tag||'river';W.sc.add(me);me.userData.ch=ch;me.userData.mouth=mouth;return me;}
+/* สัตว์ทะเลต้องอยู่ระหว่างพื้นกับผิวน้ำเสมอ */
+const SWIM=new Set(['fish','damsel','smallfish','tuna','shark','turtle','whale','orca','jelly','squid','angler','eel','remora','copepod']);
+function swimIn(m,H,top){const g=m.geometry;if(!g.boundingBox)g.computeBoundingBox();const s=m.scale.x,p=m.position;p.y=Math.min(Math.max(p.y,H(p.x,p.z)-g.boundingBox.min.y*s+.1),top-g.boundingBox.max.y*s*.8-.05);}
+/* จุดที่ใกล้บ้าน (b.x) ที่สุดซึ่งว่ายเข้าไปถึงได้จากทะเลโดยน้ำลึกพอตลอดทาง */
+function swimReach(H,b,R,need,top){let x=30;for(let q=30;q>=b.x;q-=.25){for(let i=0;i<9;i++){const a=i*Math.PI/4,k=i<8?R:0;if(top-H.max(q+Math.cos(a)*k,b.z+Math.sin(a)*k)<need)return x;}x=q;}return b.x;}
+
 /* ===== โลก A: จากยอดเขาถึงก้นทะเล ===== */
 WB.A=()=>{
   const D=WORLDS.A,H=heightOf(D.H),W=mkWorld({box:[150,75],sun:[-70,120,95],sunT:[0,0,0],hemi:.72,sunI:2.25});
@@ -491,8 +540,9 @@ WB.A=()=>{
     if(x<12){const q=rd(x,z);c=mixc(c,mud,sstep(2.4,.2,q)*.6*(x>-1?.6:1));}const lq=lakeQ(x,z);if(lq<1.25)c=mixc(c,mud,sstep(1.2,1,lq)*.55);return c;});
   ground(W,D,H,tex,{key:'A',wf:'if(vWP.z>41.5&&vWP.x>-30.&&vWP.x<3.){float cl=smoothstep(6.3,6.42,dd)*smoothstep(7.7,7.55,dd)*smoothstep(-30.,-24.,vWP.x)*smoothstep(3.,-2.,vWP.x);cc=mix(cc,vec3(.012,.012,.014),cl);}'});
   /* น้ำ */
-  W.sea=water(W,D.sea,H,{dm:14,c0:'#59d5cc',c1:'#0d4d86',a0:.30,a1:.80});
-  W.river=water(W,D.river,H,{dm:1.6,wave:.03,c0:'#8fd3c9',c1:'#2f86a0',a0:.55,a1:.85,tag:'z_river'});
+  W.river=river(W,D.riv,H,{tag:'z_river'});
+  W.sea=water(W,D.sea,H,{dm:14,c0:'#59d5cc',c1:'#0d4d86',a0:.30,a1:.80,ch:W.river.userData.ch});
+  {const p=W.sea.geometry.attributes.position;for(let i=0;i<p.count;i++)if(p.getX(i)<-3.9)p.setX(i,-14);}   // น้ำขึ้นสูงสุดทะเลหนุนเข้าไปในร่องแม่น้ำ (นอกร่องยังตัดที่ -4)
   W.lake=water(W,D.lake,H,{dm:7,wave:0,c0:'#7ccfca',c1:'#1c6b93',a0:.34,a1:.74,lvl:4.4,tag:'z_lake'});
   W.peat=water(W,D.peat,H,{dm:1.2,wave:0,c0:'#6d5228',c1:'#2a1a0c',a0:.6,a1:.92,lvl:1.55,tag:'z_peat'});
   [W.river,W.lake,W.peat].forEach(q=>W.picks.push(q));
@@ -522,10 +572,12 @@ WB.A=()=>{
   each(1.9*k,0,24,(x,z,h,zn,q)=>{const u=r();
     if(zn==='mangrove'&&q>-1&&h>-1.3&&u<.72)put('mangrove','f_mangrove',{},P0(x,z,Math.max(h,-.7)+.2,.72+r()*.45));
     if(zn==='sandy'&&x<5&&u<.2&&!inC(x,z))put('palm','palm_beach',{},P0(x,z,h,.9+r()*.4,{rz:(r()-.5)*.2}));});
-  each(2.1,3,33,(x,z,h,zn)=>{const u=r();if(zn!=='rocky')return;if(u<.5)put('rock','z_rocky',{},P0(x,z,h,.5+r()*1.3,{rx:r(),y:h+.1}));else if(u<.62&&h<.3)put('anemone','rockpool',{},P0(x,z,h,.7+r()*.4));else if(u<.72&&h<1)put('starfish','starfish',{},P0(x,z,h+.1,.7+r()*.5));else if(u<.82&&h<-1)put('kelp','kelp',{},P0(x,z,h,.9+r()));});
+  /* เคลป์สูงได้ไม่เกินผิวน้ำตอนน้ำลงต่ำสุด */
+  const kelp=(x,z,h,k)=>{const g=geo('kelp');if(!g.boundingBox)g.computeBoundingBox();k=Math.min(k,(-1.45-h)/g.boundingBox.max.y);if(k>.45)put('kelp','kelp',{},P0(x,z,h,k));};
+  each(2.1,3,33,(x,z,h,zn)=>{const u=r();if(zn!=='rocky')return;if(u<.5)put('rock','z_rocky',{},P0(x,z,h,.5+r()*1.3,{rx:r(),y:h+.1}));else if(u<.62&&h<.3)put('anemone','rockpool',{},P0(x,z,h,.7+r()*.4));else if(u<.72&&h<1)put('starfish','starfish',{},P0(x,z,h+.1,.7+r()*.5));else if(u<.82&&h<-1)kelp(x,z,h,.9+r());});
   each(1.75*k,27,63,(x,z,h,zn)=>{if(zn!=='reef'||h>-1.3)return;const u=r(),d=fbm(x/6+2,z/6+8);if(d<.36&&u>.18)return;
     if(u<.2)put('coral_branch','coral',{},P0(x,z,h,.8+r()*1.1));else if(u<.36)put('coral_brain','coral',{},P0(x,z,h,.7+r()*1.1));else if(u<.5)put('coral_table','coral',{},P0(x,z,h,.9+r()*1.2));else if(u<.64)put('coral_tube','coral',{},P0(x,z,h,.8+r()));else if(u<.72)put('pinkanem','anemone',{},P0(x,z,h,.8+r()*.6));else if(u<.76)put('starfish','starfish',{},P0(x,z,h+.05,.8));});
-  each(2.4*k,20,74,(x,z,h,zn)=>{if((zn==='shelf'||zn==='slope')&&h>-15&&r()<.3)put('kelp','kelp',{},P0(x,z,h,1.1+r()*1.2));});
+  each(2.4*k,20,74,(x,z,h,zn)=>{if((zn==='shelf'||zn==='slope')&&h>-15&&r()<.3)kelp(x,z,h,1.1+r()*1.2);});
   each(4.4,62,128,(x,z,h,zn)=>{const u=r();if(zn==='volcano'){if(u<.7)put('rock','z_volcano',{},P0(x,z,h,.7+r()));}else if(u<.34)put('rock','z_deep',{},P0(x,z,h,.5+r()*1.4));else if(u<.4&&h<-34)put('starfish','starfish',{},P0(x,z,h+.1,1.1));});
   Object.values(L).forEach(q=>W.scatter(q.n,q.p,Object.assign({tag:q.tag},q.o)));
   /* บัวในทะเลสาบ */
@@ -565,7 +617,8 @@ WB.A=()=>{
   [[78,-9,34],[92,-13,30],[100,-17,34],[86,-16,16]].forEach((p,i)=>W.act('jelly',...p,{s:1.1+i*.15,tag:'jelly',mv:MV.sway(.8,.5)}));
   W.act('squid',98,-24,32,{s:1.9,mv:MV.circle(5,.2,.8)});W.act('angler',112,-44,34,{s:1.7,mv:MV.circle(4,-.15,.6)});W.act('eel',104,-39,37,{s:1.6,mv:MV.circle(4,.18,.5)});W.act('angler',122,-51,33,{s:1.3,mv:MV.circle(3,.2,.4)});
   /* ช่วงรีเซ็ต */
-  W.tide=v=>{W.sea.material.uniforms.tide.value=v;U.uSea.value=v;W.pane.position.y=v;W.sea.material.uniforms.ts.value=W.river.material.uniforms.ts.value=v;};
+  W.tide=v=>{W.sea.material.uniforms.tide.value=v;U.uSea.value=v;W.pane.position.y=v;const s=W.sea.material.uniforms,r=W.river.material.uniforms;s.ts.value=r.ts.value=r.tide.value=v;s.mx.value=r.mx.value=W.river.userData.mouth(v);};
+  W.swim=m=>{if(m.position.x>2)swimIn(m,H,U.uSea.value);};
   W.reset=()=>{W.tide(0);W.sea.material.uniforms.sal.value=0;W.river.material.uniforms.sal.value=0;W.sea.material.uniforms.tide.value=0;W.light.value=0;W.fac(false);};
   /* โรงงานเปิดเฉพาะขั้นที่พูดถึงกิจกรรมของมนุษย์ */
   W.fac=v=>{W.by.factory.forEach(m=>m.visible=v);W.smokes[0].visible=W.smokes[1].visible=v;};
@@ -863,7 +916,9 @@ CH.push({n:'แหล่งน้ำ',t:'ระบบนิเวศแหล่
 {t:'น้ำกร่อย: ความเค็มที่ไม่เคยหยุดนิ่ง',p:[33],w:'A',c:[4,0,0,22,36,80],run(X,W){X.focus(t=>/^f_mang|crab/.test(t),.2);X.val(W.sea.material.uniforms.sal,'value',1);X.val(W.river.material.uniforms.sal,'value',1);X.label('น้ำจืด',V(-18,5,1),{pr:5});X.label('น้ำกร่อย',V(6,5,0),{pr:5});X.label('น้ำเค็ม',V(34,3,0),{pr:5});},
  h:`<p>สีในน้ำคือความเค็ม: <b style="color:#15803d">เขียว = จืด</b> · <b style="color:#a16207">เหลือง = กร่อย</b> · <b style="color:#1d4ed8">น้ำเงิน = เค็ม</b></p>`,
  ui(b){tide(b,v=>v>.4?'น้ำขึ้น: น้ำทะเลดันเข้ามา แถบกร่อยขยับ<b>เข้าไปในแม่น้ำ</b> จุดเดิมเค็มขึ้น':v<-.4?'น้ำลง: น้ำจืดไหลออกได้ไกล แถบกร่อยขยับ<b>ออกทะเล</b> จุดเดิมจืดลง':'ระดับน้ำกลาง');b.append(el(`<div class="tip">ค่าความเข้มข้นของเกลือ<b>แปรผันตามน้ำขึ้นน้ำลง</b> สิ่งมีชีวิตที่นี่จึงต้องทนความเค็มได้กว้าง</div>`));}},
-{t:'ป่าชายเลน',p:[34],w:'A',c:[12,1.5,0,58,14,38],run(X){X.hide('kelp');X.focus(t=>/f_mang|crab|z_mang/.test(t),0);X.label('รากค้ำยันในเลน',V(14,2.2,6),{pr:5});const r=rng(8);for(let i=0;i<16;i++){const x=15+r()*8,z=(r()-.5)*22;X.act('smallfish',x,-.5-r()*.4,z,{s:.38,tag:'nursery',mv:MV.circle(.7+r()*.8,.7,.05)});}INFO.nursery={n:'ตัวอ่อนสัตว์น้ำ',r:'O',d:'ป่าชายเลนเป็นแหล่งอนุบาลตัวอ่อน รากไม้ช่วยให้หลบผู้ล่าได้'};},
+{t:'ป่าชายเลน',p:[34],w:'A',c:[12,1.5,0,58,14,38],run(X){X.hide('kelp');X.focus(t=>/f_mang|crab|z_mang/.test(t),0);X.label('รากค้ำยันในเลน',V(14,2.2,6),{pr:5});const r=rng(8);for(let i=0;i<16;i++){const x=15+r()*8,z=(r()-.5)*22,dy=.3+r()*.4,R=.5+r()*.6,c=MV.circle(R,.7,.05);let lv=null,to=x;
+   /* น้ำลงปลาถอยตามน้ำ น้ำขึ้นว่ายกลับเข้ามาหารากไม้ */
+   X.act('smallfish',x,0,z,{s:.38,tag:'nursery',mv:(m,t,b)=>{const v=U.uSea.value;if(v!==lv){to=swimReach(S.w.H,{x,z},R+.3,.5,v);if(lv===null)b.x=to;lv=v;}b.x+=(to-b.x)*.12;b.y=v-dy;c(m,t,b);}});}INFO.nursery={n:'ตัวอ่อนสัตว์น้ำ',r:'O',d:'ป่าชายเลนเป็นแหล่งอนุบาลตัวอ่อน รากไม้ช่วยให้หลบผู้ล่าได้'};},
  h:kv(['ที่ตั้ง','<b>รอยต่อระหว่างบกกับทะเล</b>'],['ความสำคัญ','แหล่งอนุบาลตัวอ่อนสัตว์น้ำ'],['พืชเด่น','โกงกาง แสม ลำพู'],['ตัวอย่าง','จังหวัดระนอง'])+`<div class="tip">ลองซูมลงไปที่ระดับน้ำ จะเห็นปลาตัวเล็กว่ายอยู่ระหว่างรากโกงกาง</div>`,ui(b){tide(b,v=>v>.4?'น้ำขึ้น ท่วมโคนราก ปลาเข้ามาหลบได้':v<-.4?'น้ำลง เลนโผล่ ปูออกหากิน':'ระดับน้ำกลาง');}}
 ]});
 
